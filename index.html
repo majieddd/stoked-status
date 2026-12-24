@@ -17,6 +17,7 @@
  --ok:#0b7d58;--ok-i:#ffffff;--warn:#a86200;--warn-i:#ffffff;--bad:#c62839;--bad-i:#ffffff;--info:#1273b0;--info-i:#ffffff;
  --old:#5a6699;--old2:#4a5585;--old-i:#ffffff;--goal:#c2185b;--note:#fff4d6;--note-fg:#4a3500}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:break-word}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
@@ -29,6 +30,7 @@ h1{font-size:34px;line-height:1.08;margin:12px 0 0;font-weight:800;letter-spacin
 .chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;padding:7px 14px}
 .chip i{width:12px;height:12px;border-radius:50%;border:2.5px solid #b2bbdc;flex:none}
 .chip.on i{background:#35e0a1;border-color:#35e0a1}
+.chip.mid i{background:#ffc04d;border-color:#ffc04d}
 h2{font-size:22px;line-height:1.2;margin:30px 0 12px;font-weight:750}
 h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
 p{margin:10px 0 0}
@@ -172,6 +174,7 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
 <main class="wrap">
  <noscript><p class="note">This page needs scripts switched on to draw its charts.</p></noscript>
  <p class="note" id="stale" hidden></p>
+ <div id="all" hidden>
  <div class="glance" id="glance" aria-label="At a glance"></div>
 
  <h2 id="h-road">The road</h2>
@@ -196,6 +199,7 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
  <div class="card you" id="you"></div>
 
  <div class="lg" id="legend"></div>
+ </div>
  <footer>The numbers on this page reload by themselves every minute. Charts only, drawn from numbers.</footer>
 </main>
 <script>
@@ -225,11 +229,12 @@ function squares(states, total, cls) {
 function head(d) {
   $('title').textContent = d.title || 'Where we are';
   $('headline').textContent = d.headline || '';
-  const a = d.auto || {};
+  const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {};
+  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || (cr.started && !cr.crashed && cr.clean < 59);
   const chip = $('chip');
   chip.hidden = false;
-  chip.className = 'chip' + (a.flying ? ' on' : '');
-  chip.innerHTML = `<i aria-hidden="true"></i>${a.flying ? 'A test is in the air' : 'No test in the air right now'}`;
+  chip.className = 'chip' + (a.flying ? ' on' : series ? ' mid' : '');
+  chip.innerHTML = `<i aria-hidden="true"></i>${a.flying ? 'A test is in the air' : series ? 'A test series is under way' : 'No test in the air right now'}`;
 }
 
 function glance(d) {
@@ -383,6 +388,7 @@ function tick() {
 }
 
 function render(d) {
+  $('all').hidden = false;
   [head, glance, road, running, speed, crashes, works, timeline, you].forEach(part => {
     try { part(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
   });

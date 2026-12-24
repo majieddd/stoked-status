@@ -77,7 +77,8 @@
   {"day": "2026-12-23", "at": "17:04", "kind": "done", "text": "The police clear holds in the street downtown."},
   {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
   {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
-  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."}
+  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."},
+  {"day": "2026-12-23", "at": "18:57", "kind": "done", "text": "From now on this page brings itself up to date after every test run."}
  ],
  "next": ["Judge the picture fixes from recorded frames", "Final build", "59 crash runs, best at night", "Three full play sessions: standing, driving, walking, police", "Your play-test"],
  "needs": {
@@ -86,16 +87,16 @@
   "later": "Later, after the crash runs: one administrator click and a graphics driver update."
  },
  "auto": {
-  "flying": true,
-  "newest": {"kind": "screen", "n": 13, "state": "air", "start": "18:51", "end": null},
+  "flying": false,
+  "newest": {"kind": "screen", "n": 14, "state": "ok", "start": "18:57", "end": "19:03"},
   "screen": {
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none"],
-   "done": 12,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "none", "none"],
+   "done": 14,
    "total": 16,
    "run_min": 6.0,
-   "left_min": 24
+   "left_min": 12
   },
   "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
  },
- "updated": "2026-12-24T00:52:11Z"
+ "updated": "2026-12-24T01:03:28Z"
 }
