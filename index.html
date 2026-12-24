@@ -264,11 +264,12 @@ function road(d) {
 
 function running(d) {
   const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {}, n = a.newest;
+  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || (cr.started && !cr.crashed && cr.clean < 59);
   const what = !n ? '' : n.kind === 'screen' ? `speed screening, run ${n.n} of 16` : n.kind === 'crash' ? `crash series, run ${n.n}${n.scene ? ' (' + esc(n.scene.toLowerCase()) + ')' : ''}` : 'a single test run';
   let top, sub = '';
   if (a.flying && n && n.state === 'air') { top = `In the air: ${what}`; sub = `It started at ${esc(n.start)}.`; }
   else if (a.flying) { top = 'The next run is starting'; }
-  else if (n && n.state === 'ok') { top = 'Between runs'; sub = `Last finished: ${what}${n.end ? ', at ' + esc(n.end) : ''}. The next run starts by itself when nobody uses the PC.`; }
+  else if (n && n.state === 'ok') { top = series ? 'Between runs' : 'No test in the air'; sub = `Last finished: ${what}${n.end ? ', at ' + esc(n.end) : ''}.${series ? ' The next run starts by itself when nobody uses the PC.' : ''}`; }
   else if (n) { top = 'No test in the air'; sub = `The last run did not finish: ${what}.`; }
   else { top = 'No test in the air'; }
   const st = sc.states || [];
