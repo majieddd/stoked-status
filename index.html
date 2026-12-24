@@ -380,7 +380,11 @@ function timeline(d) {
   const item = x => { const k = K[x.kind] ? x.kind : 'done'; return `<li class="${k}"><span class="tt">${esc(x.at)}</span><i title="${K[k][1]}">${K[k][0]}</i><div>${esc(x.text)}</div></li>`; };
   const block = ([day, list]) => `<div class="day">${esc(name(day))}</div><ol class="tl">${list.map(item).join('')}</ol>`;
   const old = days.slice(0, -1), last = days.slice(-1);
-  const one = `<div class="card">${old.length ? `<details><summary>Earlier days (${old.length})</summary>${old.map(block).join('')}</details>` : ''}${last.map(block).join('') || '<p class="dim">No news yet.</p>'}
+  // The last day shows its newest lines; what came before them that day is folded.
+  const SHOWN = 8;
+  const fold = ([day, list]) => list.length <= SHOWN + 2 ? block([day, list])
+    : `<details><summary>Earlier ${day === today ? 'today' : 'that day'} (${list.length - SHOWN})</summary><ol class="tl">${list.slice(0, -SHOWN).map(item).join('')}</ol></details>${block([day, list.slice(-SHOWN)])}`;
+  const one = `<div class="card">${old.length ? `<details><summary>Earlier days (${old.length})</summary>${old.map(block).join('')}</details>` : ''}${last.map(fold).join('') || '<p class="dim">No news yet.</p>'}
    <div class="leg kleg">${['done', 'found', 'problem', 'plan'].map(k => `<span class="${k}"><i aria-hidden="true">${K[k][0]}</i>${K[k][1]}</span>`).join('')}</div></div>`;
   const two = `<div class="card"><div class="day">Next, in this order</div><ol class="nx">${(d.next || []).map((t, n) => `<li><i aria-hidden="true">${n + 1}</i><div>${esc(t)}</div></li>`).join('')}</ol></div>`;
   $('time').innerHTML = one + two;

@@ -1,7 +1,7 @@
 {
  "title": "Where we are",
- "headline": "The new engine is about 1.8 times as fast as our old one (measured), and 59 crash runs in a row ended clean. What is left is your play-test.",
- "now_note": "Your turn: the play-test. Meanwhile the next version flies test runs while nobody uses the PC. They stop at once when you start playing.",
+ "headline": "The new engine is about 1.8 times as fast as our old one (measured). Your version is ready for the play-test. The next one, with a button for more speed, is in its crash runs.",
+ "now_note": "Your turn: the play-test. Meanwhile the next version flies test runs while nobody uses the PC. They stop at once when you start playing. After the crash runs come about 3 hours of other tests.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
@@ -9,14 +9,18 @@
   "cpu": {
    "name": "Processor speed",
    "state": "started",
-   "note": "A Windows power plan with even clocks made police fights about 10 % and driving about 11 % faster in two full tests. One more flight picks between two versions of it. Then you decide with one button in the launcher."
+   "note": "Power button done, in the next version. Over three test flights: police fights 32 to 35, driving 36 to 41 real frames a second."
   },
   "picture": {
    "name": "Picture",
    "state": "started",
-   "note": "Clear reflections work, but cost 7 to 16 % of the frames and once lost the graphics card. They become a choice, off by default. In one picture her hair was silver: more than 800 looks since then, all dark. The coming test runs film her walks."
+   "note": "Clear reflections become a choice, off by default. Her silver hair: seen once, then 1,480 close-ups, all dark."
   },
-  "smooth": {"name": "Smoothness", "state": "started", "note": "No frame took longer than a tenth of a second in 22 measured minutes of play."},
+  "smooth": {
+   "name": "Smoothness",
+   "state": "started",
+   "note": "Your version: no frame over a tenth of a second in 22 measured minutes. The next one: 14 in 23 minutes, while other work ran on this PC."
+  },
   "ship": {"name": "Ship", "state": "todo", "note": "Not started. Ends with your play-test."}
  },
  "flights": {
@@ -69,56 +73,26 @@
    "label": "f",
    "note": "The chase ends every time. A gun in her hand in front of officers used to start a new one, in 2 of 2 tries with officers fighting nearby. The build now keeps the police away for 12 seconds: 0 of 2 so far. Few tries, so still a first look."
   },
-  "punch": {"name": "Plain punch", "state": "open", "note": "Still open. With empty hands, no button we tried throws a punch."}
+  "punch": {"name": "Plain punch", "state": "open", "note": "Still open. With empty hands, no button we tried throws a punch."},
+  "power": {
+   "name": "Power button for more speed (next version)",
+   "state": "works",
+   "label": "f",
+   "note": "One flight in the real game: on after 4 seconds, your own plan back at the end. Off until you press it."
+  },
+  "reflections": {
+   "name": "Clear reflections (next version)",
+   "state": "fixing",
+   "note": "Shop signs become readable, but at 7 to 16 % fewer frames, and the graphics card dropped out once in five runs. Your choice, off by default."
+  },
+  "lamp": {
+   "name": "Lamp shadow after changing a picture setting",
+   "state": "fixing",
+   "label": "f",
+   "note": "It sometimes disappears until you leave the place. The next test changes a setting 13 times in a row."
+  }
  },
  "news": [
-  {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
-  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."},
-  {"day": "2026-12-23", "at": "18:57", "kind": "done", "text": "From now on this page brings itself up to date after every test run."},
-  {
-   "day": "2026-12-23",
-   "at": "18:13",
-   "kind": "done",
-   "text": "A possible crash while loading, known from another team, is fixed in our engine too. It goes into the next build."
-  },
-  {"day": "2026-12-23", "at": "19:18", "kind": "found", "text": "All 16 speed runs finished without a crash. One switch looks faster, not proven yet."},
-  {
-   "day": "2026-12-23",
-   "at": "19:44",
-   "kind": "problem",
-   "text": "The new build stopped at its own checks. Both faults were in our tests, not in the game or the engine. Repaired, building again."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "19:57",
-   "kind": "done",
-   "text": "The new build passed all its checks and a 7-minute test run without a crash. The picture runs have started."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "20:00",
-   "kind": "problem",
-   "text": "Ending a police chase works, but once a new star came back 18 seconds later. The cause gets its own test tonight."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "21:12",
-   "kind": "found",
-   "text": "The speed switch that looked 9 percent faster was chance. In the stricter test it changed nothing, so it stays off."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "21:20",
-   "kind": "found",
-   "text": "Why a star came back after ending a chase: officers saw the gun in her hand. The next build keeps the police away for 12 seconds."
-  },
-  {"day": "2026-12-23", "at": "21:16", "kind": "found", "text": "The six picture runs are read. No new fault, but no proof for the fixes either."},
-  {
-   "day": "2026-12-23",
-   "at": "22:24",
-   "kind": "found",
-   "text": "The build tuned with real play is not proven faster: the drives differ too much from run to run. It stays out."
-  },
   {
    "day": "2026-12-23",
    "at": "22:38",
@@ -286,17 +260,89 @@
    "at": "14:40",
    "kind": "done",
    "text": "Five more switches for the processor tested in four full sessions: the best gains 0.6 %. None goes in."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "15:22",
+   "kind": "done",
+   "text": "The power plan is decided. Over three test flights: police fights 32 to 35, driving 36 to 41 real frames a second, and the processor takes 66 watts instead of 76. The button for it in the launcher is being tested."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "15:22",
+   "kind": "problem",
+   "text": "A lamp at the police station loses its shadow after you change a picture setting. The first try to record why slowed the game to one frame a second, so that test does not count. A lighter one follows."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "15:22",
+   "kind": "done",
+   "text": "The next version now flies its own 59 crash runs, half of them with the new power plan."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "15:47",
+   "kind": "found",
+   "text": "The lamp again: two flights show that a change of a picture setting does not always take its shadow, and my first explanation was wrong. A flight with 13 changes in a row comes after the crash runs."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "16:13",
+   "kind": "found",
+   "text": "Why the game stutters for two seconds every ten minutes on this PC: another project starts a Linux machine that takes half the processor. A higher priority for the game does not help, I tested it. The new power plan does: in the same bursts 4 of 1,511 frames were long, with your plan 230 of 1,280."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "16:53",
+   "kind": "done",
+   "text": "The power button is finished. I tested it on your Windows: your own plan came back after a normal end and after the launcher was killed. It comes with the next version and stays off until you press it."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "16:53",
+   "kind": "found",
+   "text": "Where the graphics card spends its time: it is finished with a frame in 15 to 18 milliseconds and then waits for the processor. So more speed in police fights has to come from the processor side."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "17:43",
+   "kind": "found",
+   "text": "I had the code read for the lost graphics card. No cause is proven, but most suspects are ruled out. Two things are left that the engine asks for and this PC does not have: more shader memory and a newer NVIDIA driver. We do that together after your play-test."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "17:49",
+   "kind": "problem",
+   "text": "Correction: the graphics card sets the pace only with frame generation on, and not in police fights. There it is still the processor."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "17:49",
+   "kind": "problem",
+   "text": "Correction: the new power plan kept frames short in a test with artificial bursts. Whether it helps against the stutter every ten minutes in real play is still open: only 3 cases so far."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "17:49",
+   "kind": "found",
+   "text": "Her silver hair: quick turns are ruled out as the cause, and 160 screenshots did not bring it back. 1,480 close-ups since that one picture, all dark."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "17:49",
+   "kind": "done",
+   "text": "A repair is ready in case changing a picture setting with frame generation on can lose the graphics card. A flight with 13 such changes decides whether the next version needs it."
   }
  ],
- "next": ["Your play-test", "Last test of the power plan, then 59 crash runs of the next version", "Next version: small speed savers and picture fixes", "Find places that show the picture fixes"],
+ "next": ["Your play-test", "The rest of the 59 crash runs of the next version", "Full play sessions with it: your Windows power plan against the new one", "The lamp's shadow, and 13 changes of a picture setting with frame generation on", "The lost graphics card: up to six long runs that record the reason", "After your play-test: more shader memory and a newer NVIDIA driver, both together"],
  "needs": {
-  "lead": "Two things, whenever you like.",
-  "text": "1. Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. 2. Please leave the processor power limit as it is: more power did not make the game faster.",
-  "later": "Later, after the crash runs: one administrator click and a graphics driver update."
+  "lead": "One thing to do and two questions.",
+  "text": "Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. Please do not update the NVIDIA driver before that, and leave the processor power limit as it is. The questions: may your other project's Linux machine wait while you play? Does the laptop lie flat on the table, or on a stand?",
+  "later": "Later, after your play-test: one administrator click for more shader memory, together with the NVIDIA driver."
  },
  "auto": {
   "flying": false,
-  "newest": {"kind": "next", "n": 2, "scene": "Driving", "state": "ok", "start": "15:17", "end": "15:21"},
+  "newest": {"kind": "next", "n": 27, "scene": "Walking", "state": "ok", "start": "17:53", "end": "17:56"},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -324,7 +370,16 @@
     {"name": "Police", "fg": "on", "runs": 7, "fps": 37.0, "low": 34.8, "high": 39.5}
    ]
   },
-  "next": {"started": true, "states": ["ok", "ok"], "clean": 2, "void": 0, "crashed": false, "total": 59, "run_min": 3.8, "left_min": 218}
+  "next": {
+   "started": true,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 27,
+   "void": 0,
+   "crashed": false,
+   "total": 59,
+   "run_min": 3.8,
+   "left_min": 122
+  }
  },
- "updated": "2026-12-24T21:21:45Z"
+ "updated": "2026-12-24T23:56:59Z"
 }
