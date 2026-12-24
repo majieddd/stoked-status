@@ -88,15 +88,15 @@
  },
  "auto": {
   "flying": false,
-  "newest": {"kind": "screen", "n": 14, "state": "ok", "start": "18:57", "end": "19:03"},
+  "newest": {"kind": "screen", "n": 15, "state": "ok", "start": "19:04", "end": "19:10"},
   "screen": {
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "none", "none"],
-   "done": 14,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "none"],
+   "done": 15,
    "total": 16,
    "run_min": 6.0,
-   "left_min": 12
+   "left_min": 6
   },
   "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
  },
- "updated": "2026-12-24T01:03:28Z"
+ "updated": "2026-12-24T01:10:29Z"
 }
