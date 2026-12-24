@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Stoked: where we are</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark light;
+ --bg:#0c1024;--card:#151b36;--line:#28305a;--fg:#f3f5ff;--dim:#b2bbdc;--soft:#222a52;--ring:#4a5590;
+ --ok:#35e0a1;--ok-i:#062a1d;--warn:#ffc04d;--warn-i:#2b1b00;--bad:#ff5a6e;--bad-i:#2a0008;--info:#58c8ff;--info-i:#04202f;
+ --old:#5d6aa8;--old2:#4c5892;--old-i:#ffffff;--goal:#ff6fa3;--note:#2c2612;--note-fg:#f1e6c4}
+@media (prefers-color-scheme:light){:root{
+ --bg:#f3f4fb;--card:#ffffff;--line:#d3d8ec;--fg:#141a36;--dim:#4a5376;--soft:#e6e9f6;--ring:#8f99c4;
+ --ok:#0b7d58;--ok-i:#ffffff;--warn:#a86200;--warn-i:#ffffff;--bad:#c62839;--bad-i:#ffffff;--info:#1273b0;--info-i:#ffffff;
+ --old:#5a6699;--old2:#4a5585;--old-i:#ffffff;--goal:#c2185b;--note:#fff4d6;--note-fg:#4a3500}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(rgba(12,16,36,.3),rgba(12,16,36,.3)),linear-gradient(100deg,#7a3cff 0%,#ff4d8d 52%,#ff9a4d 100%);color:#fff;padding:18px 0 22px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px}
+.upd,.chip{background:rgba(12,16,36,.74);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+h1{font-size:34px;line-height:1.08;margin:12px 0 0;font-weight:800;letter-spacing:-.5px}
+.lead{font-size:18px;line-height:1.35;font-weight:600;margin:10px 0 0;max-width:900px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;padding:7px 14px}
+.chip i{width:12px;height:12px;border-radius:50%;border:2.5px solid #b2bbdc;flex:none}
+.chip.on i{background:#35e0a1;border-color:#35e0a1}
+h2{font-size:22px;line-height:1.2;margin:30px 0 12px;font-weight:750}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dim{color:var(--dim)}.sm{font-size:14px}
+.g2{display:grid;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;font-weight:700;border-radius:999px;padding:1px 9px 2px;border:1.5px solid currentColor;white-space:nowrap;vertical-align:2px;margin-left:4px}
+.tag i{font-style:normal}
+.tag.m{color:var(--ok)}.tag.f{color:var(--warn);border-style:dashed}.tag.e{color:var(--info);border-style:dotted}
+.note{background:var(--note);color:var(--note-fg);border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
+
+.road{list-style:none;margin:0;padding:0}
+.road li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:0 0 16px}
+.road li::before{content:"";position:absolute;left:19px;top:46px;bottom:2px;width:6px;border-radius:3px;background:var(--soft)}
+.road li.done::before{background:var(--ok)}
+.road li:last-child{padding-bottom:0}.road li:last-child::before{display:none}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;font-weight:800;border:4px solid var(--ring);background:var(--card);color:var(--dim)}
+.done .dot{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}
+.here .dot{border-color:var(--warn);color:var(--fg);box-shadow:0 0 0 6px rgba(255,192,77,.25)}
+.started .dot{border-style:dashed;border-color:var(--info);color:var(--fg)}
+.stxt b{display:block;font-size:17px;line-height:1.25;padding-top:2px}
+.stxt span{display:block;color:var(--dim);font-size:14.5px;line-height:1.35;margin-top:3px}
+.stxt .here-t,.stxt .st-t{display:inline-block;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 8px;margin-top:4px}
+.stxt .here-t{background:var(--warn);color:var(--warn-i)}
+.stxt .st-t{border:1.5px dashed var(--info);color:var(--info)}
+
+.now-h{display:flex;gap:10px;align-items:flex-start}
+.now-h i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;border:2.5px solid var(--ring);color:var(--dim)}
+.now-h.on i{background:var(--warn);border-color:var(--warn);color:var(--warn-i)}
+.now-h b{font-size:19px;line-height:1.25;display:block}
+.sq{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.sq.s16{grid-template-columns:repeat(8,1fr)}.sq.s59{grid-template-columns:repeat(10,1fr)}.sq.s6{grid-template-columns:repeat(6,32px)}
+.q{aspect-ratio:1;min-width:0;display:grid;place-items:center;border-radius:7px;font-size:12px;font-weight:700;border:1.5px solid var(--ring);color:var(--dim)}
+.q.ok{background:var(--ok);border-color:var(--ok);color:var(--ok-i);font-size:15px;font-weight:800}
+.q.bad{background:var(--bad);border-color:var(--bad);color:var(--bad-i);font-size:15px;font-weight:800}
+.q.air{background:var(--warn);border-color:var(--warn);color:var(--warn-i);font-size:13px}
+.cnt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px}
+.cnt b{font-size:22px;font-weight:800}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13.5px;color:var(--dim)}
+.sub{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+
+.swatch{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--dim)}
+.swatch i{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.o-fill{background:repeating-linear-gradient(135deg,var(--old) 0 5px,var(--old2) 5px 10px)}.n-fill{background:var(--info)}
+.fr{display:grid;grid-template-columns:1fr;gap:1px;margin-top:9px}
+.fn{font-weight:600;font-size:15px}
+.fb{position:relative}
+.bar{height:22px;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;margin:3px 0;font-size:13.5px;font-weight:800;min-width:40px}
+.bar.old{background:repeating-linear-gradient(135deg,var(--old) 0 5px,var(--old2) 5px 10px);color:var(--old-i)}
+.bar.new{background:var(--info);color:var(--info-i);height:26px;font-size:15px}
+.goal{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2.5px dashed var(--goal);z-index:2}
+.gh{margin-top:6px}.gh .fb{height:20px}
+.goal-l{position:absolute;top:0;transform:translateX(-50%);color:var(--goal);font-weight:800;font-size:13.5px;white-space:nowrap}
+.pr{padding:10px 0 4px;border-top:1px solid var(--line)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pn{font-weight:600;padding-top:3px}
+.pv{text-align:right;white-space:nowrap}.pv b{font-size:22px;line-height:1.1;font-weight:800;display:block}.pv small{display:block;font-size:13px;color:var(--dim)}
+.pt{position:relative;height:44px;margin-top:4px}
+.pt::before{content:"";position:absolute;left:0;right:0;top:13px;height:4px;border-radius:2px;background:var(--soft)}
+.pt .goal{top:0;bottom:16px}
+.rng{position:absolute;top:9px;height:12px;border-radius:6px;background:var(--info);opacity:.4;min-width:2px}
+.dm{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--info);border:2px solid var(--card);z-index:3}
+.om{position:absolute;top:8px;z-index:3}
+.om i{display:block;width:12px;height:12px;margin:1px 0 0 -6px;transform:rotate(45deg);border:2.5px solid var(--old);background:var(--card)}
+.om em{position:absolute;top:19px;left:0;transform:translateX(-50%);font-style:normal;font-size:12.5px;font-weight:600;color:var(--dim);white-space:nowrap}
+.fg{display:flex;align-items:center;gap:6px;margin-top:12px}
+.fg span{width:34px;height:26px;border-radius:5px;display:grid;place-items:center;font-size:12px;font-weight:800;border:1.5px dashed var(--info);color:var(--info)}
+.fg span.real{background:var(--info);border-style:solid;color:var(--info-i)}
+.fg em{font-style:normal;font-size:13.5px;color:var(--dim);margin-left:4px}
+
+.ct{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.ct:first-of-type{border-top:0;padding-top:4px}
+.ct .sq{margin-top:4px}
+.ctv b{font-size:22px;font-weight:800}
+.pb{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.pb i{display:block;height:100%;background:var(--ok);min-width:0}
+
+.sum{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:6px;font-size:15px}
+.sum b{font-size:20px;font-weight:800}
+.wl,.tl,.nx{list-style:none;margin:0;padding:0}
+.w{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.w>i,.sum i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;border:2.5px solid var(--ring);color:var(--dim)}
+.sum i{display:inline-grid;width:22px;height:22px;font-size:12px;vertical-align:-4px;margin-right:4px}
+.w.works>i,.sum .works{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}
+.w.fixing>i,.sum .fixing{border-color:var(--warn);color:var(--warn)}
+.w b{font-weight:600}
+.w .wst{display:block;font-size:13.5px;color:var(--dim)}
+.w .wn{display:block;font-size:14.5px;margin-top:3px}
+
+.day{font-weight:750;font-size:16px;margin:4px 0 12px}
+.tl li{position:relative;display:grid;grid-template-columns:58px 26px 1fr;gap:10px;padding:0 0 14px}
+.tl li::before{content:"";position:absolute;left:79px;top:24px;bottom:-2px;width:4px;border-radius:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .tt{text-align:right;font-weight:700;font-size:14px;color:var(--dim);padding-top:3px}
+.tl i,.kleg i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;position:relative;z-index:1}
+.done>i{background:var(--ok);color:var(--ok-i)}.found>i{background:var(--info);color:var(--info-i)}.problem>i{background:var(--bad);color:var(--bad-i)}.plan>i{background:var(--warn);color:var(--warn-i)}
+.kleg span{display:inline-flex;align-items:center;gap:5px}.kleg i{display:inline-grid;width:20px;height:20px;font-size:10.5px}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;color:var(--dim);margin-bottom:10px}
+.nx li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:0 0 14px;font-weight:600}
+.nx li::before{content:"";position:absolute;left:13px;top:30px;bottom:0;border-left:4px dotted var(--ring)}
+.nx li:last-child{padding-bottom:0}.nx li:last-child::before{display:none}
+.nx i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;border:2.5px dashed var(--ring);color:var(--fg)}
+.you{border:2px solid var(--goal)}
+.lg{display:grid;gap:8px;margin-top:22px;font-size:14.5px;color:var(--dim)}
+.lg .tag{margin-left:0;margin-right:6px}
+footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
+@media (prefers-reduced-motion:no-preference){.chip.on i{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(53,224,161,.3)}}}
+@media (min-width:860px){
+ body{font-size:18px}h1{font-size:50px}.lead{font-size:23px}h2{font-size:27px;margin-top:38px}h3{font-size:20px}
+ header{padding:28px 0 30px}.wrap{padding:0 28px}.card{padding:20px 22px}.brand{font-size:20px}.upd{font-size:15px}
+ .g2{grid-template-columns:1.25fr 1fr;gap:18px}.g2.even{grid-template-columns:1fr 1fr}
+ .road{display:grid;grid-template-columns:repeat(7,1fr)}
+ .road li{display:block;text-align:center;padding:0 6px}
+ .road li::before{left:calc(50% + 36px);top:27px;bottom:auto;width:calc(100% - 72px);height:6px}
+ .dot{width:60px;height:60px;margin:0 auto 10px;font-size:24px}
+ .stxt b{font-size:18px}.stxt span{font-size:15px}
+ .sq.s16{grid-template-columns:repeat(8,1fr);max-width:420px}.sq.s59{grid-template-columns:repeat(15,1fr)}.q{font-size:13px}
+ .fr{grid-template-columns:150px 1fr;align-items:center}
+ .wl{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+ .tl li{grid-template-columns:76px 26px 1fr}.tl li::before{left:97px}.tl .tt{font-size:15px}
+ .lg{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="brand">Stoked</span><span class="upd" id="upd">Loading the numbers</span></div>
+ <h1 id="title">Where we are</h1>
+ <p class="lead" id="headline"></p>
+ <div class="chip" id="chip" hidden></div>
+</div></header>
+<main class="wrap">
+ <noscript><p class="note">This page needs scripts switched on to draw its charts.</p></noscript>
+ <p class="note" id="stale" hidden></p>
+
+ <h2 id="h-road">The road</h2>
+ <ol class="road" id="road" aria-labelledby="h-road"></ol>
+
+ <h2 id="h-now">Running now</h2>
+ <div class="g2 even" id="now"></div>
+
+ <h2 id="h-speed">Speed, without frame generation</h2>
+ <div class="g2" id="speed"></div>
+
+ <h2 id="h-crash">Crashes</h2>
+ <div class="g2 even" id="crash"></div>
+
+ <h2 id="h-works">What works in the game</h2>
+ <div class="card" id="works"></div>
+
+ <h2 id="h-time">Today and next</h2>
+ <div class="g2" id="time"></div>
+
+ <h2 id="h-you">Needs you</h2>
+ <div class="card you" id="you"></div>
+
+ <div class="lg" id="legend"></div>
+ <footer>The numbers on this page reload by themselves every minute. Charts only, drawn from numbers.</footer>
+</main>
+<script>
+const RAW = 'https://raw.githubusercontent.com/majieddd/stoked-status/data/status.json';
+const MAX = 66;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TAGS = {m: ['measured', '●', 'three or more valid runs'], f: ['first look', '◐', 'one or two runs, or builds that differ'], e: ['estimate', '≈', 'calculated']};
+const tag = k => TAGS[k] ? `<span class="tag ${k}"><i aria-hidden="true">${TAGS[k][1]}</i>${TAGS[k][0]}</span>` : '';
+const pct = v => (100 * Math.max(0, Math.min(v, MAX)) / MAX).toFixed(1) + '%';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const span = m => { m = Math.max(5, 5 * Math.round(m / 5)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+const clock = iso => new Date(iso).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+let seen = '', data = null;
+
+function squares(states, total, cls) {
+  let h = '';
+  for (let n = 0; n < total; n++) {
+    const s = states[n] || 'none';
+    const mark = s === 'ok' ? '✓' : s === 'bad' ? '✕' : s === 'air' ? '▶' : String(n + 1);
+    const word = s === 'ok' ? 'finished' : s === 'bad' ? 'did not finish' : s === 'air' ? 'in the air' : 'still to come';
+    h += `<li class="q ${s}" title="Run ${n + 1}: ${word}">${mark}</li>`;
+  }
+  return `<ol class="sq ${cls}">${h}</ol>`;
+}
+
+function head(d) {
+  $('title').textContent = d.title || 'Where we are';
+  $('headline').textContent = d.headline || '';
+  const a = d.auto || {};
+  const chip = $('chip');
+  chip.hidden = false;
+  chip.className = 'chip' + (a.flying ? ' on' : '');
+  chip.innerHTML = `<i aria-hidden="true"></i>${a.flying ? 'A test is in the air' : 'No test in the air right now'}`;
+}
+
+function road(d) {
+  const list = Object.entries(d.road || {});
+  const done = list.filter(([, s]) => s.state === 'done').length;
+  $('h-road').textContent = `The road: ${done} of ${list.length} stages done`;
+  $('road').innerHTML = list.map(([, s], n) => {
+    const st = ['done', 'here', 'started'].includes(s.state) ? s.state : 'todo';
+    const extra = st === 'here' ? '<span class="here-t">WE ARE HERE</span>' : st === 'started' ? '<span class="st-t">STARTED</span>' : '';
+    return `<li class="${st}"><div class="dot" aria-hidden="true">${st === 'done' ? '✓' : n + 1}</div><div class="stxt"><b>${esc(s.name)}</b>${extra}<span>${esc(s.note)}</span></div></li>`;
+  }).join('');
+}
+
+function running(d) {
+  const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {}, n = a.newest;
+  const what = !n ? '' : n.kind === 'screen' ? `speed screening, run ${n.n} of 16` : n.kind === 'crash' ? `crash series, run ${n.n}${n.scene ? ' (' + esc(n.scene.toLowerCase()) + ')' : ''}` : 'a single test run';
+  let top, sub = '';
+  if (a.flying && n && n.state === 'air') { top = `In the air: ${what}`; sub = `It started at ${esc(n.start)}.`; }
+  else if (a.flying) { top = 'The next run is starting'; }
+  else if (n && n.state === 'ok') { top = 'Between runs'; sub = `Last finished: ${what}${n.end ? ', at ' + esc(n.end) : ''}. The next run starts by itself when nobody uses the PC.`; }
+  else if (n) { top = 'No test in the air'; sub = `The last run (${what}) did not finish.`; }
+  else { top = 'No test in the air'; }
+  const st = sc.states || [];
+  let left = '';
+  if (sc.done >= 16) left = '<p>All 16 runs are finished.</p>';
+  else if (sc.left_min != null) left = `<p>About <b>${span(sc.left_min)}</b> of test time left for the other ${16 - sc.done} runs, when nobody uses the PC. ${tag('e')}</p>`;
+  const one = `<div class="card"><div class="now-h${a.flying ? ' on' : ''}"><i aria-hidden="true">${a.flying ? '▶' : '❚❚'}</i><div><b>${top}</b><span class="dim sm">${sub} Seen at ${clock(d.updated)}.</span></div></div>
+   ${d.now_note ? `<p>${esc(d.now_note)}</p>` : ''}
+   <div class="sub"><h3>Speed screening: 16 runs</h3>${squares(st, 16, 's16')}
+   <div class="cnt"><span><b>${sc.done || 0} of 16</b> finished</span></div>${left}
+   <div class="leg"><span>✓ finished</span><span>▶ in the air</span><span>✕ did not finish</span><span>number: still to come</span></div></div></div>`;
+  const cs = cr.states || [];
+  let ctext;
+  if (!cr.started) ctext = '<p class="dim">Not started. These come after the final build, best at night.</p>';
+  else if (cr.crashed) ctext = '<p><b>✕ A run of this series crashed.</b> The series stops there, so the proof is not in yet.</p>';
+  else if (cr.clean >= 59) ctext = '<p><b>✓ All 59 runs were clean.</b></p>';
+  else ctext = cr.left_min != null ? `<p>About <b>${span(cr.left_min)}</b> of test time left for the other ${59 - cr.clean} runs, when nobody uses the PC. ${tag('e')}</p>` : '';
+  const rows = (cr.scenes || []).filter(s => s.fg === 'off');
+  const withfg = (cr.scenes || []).filter(s => s.fg === 'on');
+  let fps = '';
+  if (rows.length) {
+    fps = `<div class="sub"><h3>Frames a second in these runs</h3><div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(40)}">Goal 40</span></div></div>` + rows.map(s =>
+      `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}</div><div class="fb"><i class="goal" style="left:${pct(40)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div><div class="fn dim sm">${plural(s.runs, 'run')}${s.runs > 1 ? `, from ${s.low} to ${s.high}` : ''}</div></div>`).join('') +
+      (withfg.length ? `<p class="dim sm">With frame generation on, real frames a second: ${withfg.map(s => `${esc(s.name.toLowerCase())} ${s.fps} (${plural(s.runs, 'run')})`).join(', ')}.</p>` : '') + '</div>';
+  }
+  const two = `<div class="card"><h3>Crash series: 59 runs in a row</h3>${squares(cs, 59, 's59')}
+   <div class="cnt"><span><b>${cr.clean || 0} of 59</b> clean</span>${cr.void ? `<span class="dim sm">${plural(cr.void, 'run')} did not count</span>` : ''}</div>${ctext}
+   <div class="leg"><span>✓ clean run</span><span>✕ crash</span><span>number: still to come</span></div>${fps}</div>`;
+  $('now').innerHTML = one + two;
+}
+
+function speed(d) {
+  const f = d.flights || {}, p = d.play || {}, g = d.framegen || {};
+  const goal = v => `<div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(v)}">Goal ${v}</span></div></div>`;
+  const one = `<div class="card"><h3>Test flights, frames a second ${tag(f.label)}</h3>
+   <div class="swatch"><span><i class="o-fill"></i>Our old engine</span><span><i class="n-fill"></i>New engine</span></div>${goal(f.goal || 40)}` +
+   (f.rows || []).map(([name, a, b]) => `<div class="fr"><div class="fn">${esc(name)}</div><div class="fb"><i class="goal" style="left:${pct(f.goal || 40)}"></i><div class="bar old" style="width:${pct(a)}" title="Our old engine">${esc(a)}</div><div class="bar new" style="width:${pct(b)}" title="New engine">${esc(b)}</div></div></div>`).join('') +
+   `<p class="dim sm">${esc(f.note)}</p></div>`;
+  const rows = Object.entries(p.rows || {}).map(([, x]) => {
+    const v = (x.runs || []).filter(n => typeof n === 'number'), gl = p.goal || 40;
+    if (!v.length) return `<div class="pr"><div class="ph"><span class="pn">${esc(x.name)}</span><span class="pv"><small>no run yet</small></span></div></div>`;
+    const lo = Math.min(...v), hi = Math.max(...v), a = Math.round(lo), b = Math.round(hi);
+    const where = hi < gl ? '▼ under the goal' : lo < gl ? '◆ around the goal' : '▲ over the goal';
+    return `<div class="pr"><div class="ph"><span class="pn">${esc(x.name)}</span><span class="pv"><b>${a === b ? a : a + ' to ' + b}</b><small>${plural(v.length, 'run')} · ${where}</small></span></div>
+     <div class="pt"><i class="goal" style="left:${pct(gl)}"></i>${x.old != null ? `<span class="om" style="left:${pct(x.old)}"><i></i><em>old engine ${esc(x.old)}</em></span>` : ''}<span class="rng" style="left:${pct(lo)};width:calc(${pct(hi)} - ${pct(lo)})"></span>${v.map(n => `<span class="dm" style="left:${pct(n)}"></span>`).join('')}</div>
+     ${x.note ? `<p class="dim sm" style="margin-top:0">${esc(x.note)}</p>` : ''}</div>`;
+  }).join('');
+  let fg = '';
+  if (g.text) {
+    let boxes = '';
+    for (let n = 1; n <= (g.shown || 0); n++) boxes += `<span class="${n === 1 ? 'real' : ''}">${n}</span>`;
+    fg = `<div class="sub"><p style="margin-top:0"><b>${esc(g.text)}</b> ${tag(g.label)}</p>${boxes ? `<div class="fg" aria-hidden="true">${boxes}<em>1 real frame, ${g.shown - 1} made</em></div>` : ''}</div>`;
+  }
+  const two = `<div class="card"><h3>In play, frames a second ${tag(p.label)}</h3>
+   <div class="swatch"><span>● one run, new engine</span><span>◇ our old engine</span></div>${goal(p.goal || 40)}${rows}
+   <p class="dim sm">${esc(p.note)}</p>${fg}</div>`;
+  $('speed').innerHTML = one + two;
+}
+
+function crashes(d) {
+  const c = d.crashtest || {}, cr = (d.auto || {}).crash || {};
+  const row = x => {
+    if (!x) return '';
+    const st = [];
+    for (let n = 0; n < x.of; n++) st.push(n < x.died ? 'bad' : 'ok');
+    return `<div class="ct"><div class="fn">${esc(x.name)}</div><ol class="sq s6" aria-hidden="true">${st.map(s => `<li class="q ${s}">${s === 'ok' ? '✓' : '✕'}</li>`).join('')}</ol><div class="ctv"><b>${x.died} of ${x.of}</b> runs died</div></div>`;
+  };
+  const one = `<div class="card"><h3>The overload test ${tag(c.label)}</h3><p class="dim sm" style="margin-top:0">${esc(c.intro)}</p>${row(c.without)}${row(c.with)}<p><b>${esc(c.note)}</b></p></div>`;
+  const clean = cr.clean || 0;
+  const state = cr.crashed ? '<p><b>✕ A run of the series crashed.</b> The proof is not in yet.</p>' : '';
+  const two = `<div class="card"><h3>The proof still to come</h3>
+   <div class="cnt"><span><b>${clean} of 59</b> clean runs so far</span></div>
+   <div class="pb" role="img" aria-label="${clean} of 59 clean runs"><i style="width:${(100 * Math.min(clean, 59) / 59).toFixed(1)}%"></i></div>${state}
+   <p>${esc(c.proof)} ${tag(c.proof_label)}</p></div>`;
+  $('crash').innerHTML = one + two;
+}
+
+function works(d) {
+  const W = {works: ['✓', 'works'], fixing: ['…', 'being fixed'], open: ['?', 'not shown yet']};
+  const list = Object.entries(d.works || {}).map(([, x]) => x);
+  const count = k => list.filter(x => x.state === k).length;
+  const sum = ['works', 'fixing', 'open'].map(k => `<span><i class="${k}" aria-hidden="true">${W[k][0]}</i><b>${count(k)}</b> ${W[k][1]}</span>`).join('');
+  $('works').innerHTML = `<div class="sum">${sum}</div><ul class="wl">` + list.map(x => {
+    const k = W[x.state] ? x.state : 'open';
+    return `<li class="w ${k}"><i aria-hidden="true">${W[k][0]}</i><div><b>${esc(x.name)}</b><span class="wst">${W[k][1]}${x.label ? ' ' + tag(x.label) : ''}</span>${x.note ? `<span class="wn">${esc(x.note)}</span>` : ''}</div></li>`;
+  }).join('') + '</ul>';
+}
+
+function timeline(d) {
+  const K = {done: ['✓', 'done'], found: ['◆', 'found out'], problem: ['✕', 'problem'], plan: ['▶', 'started or planned']};
+  const news = d.news || [];
+  const days = [];
+  news.forEach(x => { if (!days.length || days[days.length - 1][0] !== x.day) days.push([x.day, []]); days[days.length - 1][1].push(x); });
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const name = day => { const t = new Date(day + 'T12:00:00'); const s = isNaN(t) ? day : t.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); return day === today ? 'Today, ' + s : s; };
+  const item = x => { const k = K[x.kind] ? x.kind : 'done'; return `<li class="${k}"><span class="tt">${esc(x.at)}</span><i title="${K[k][1]}">${K[k][0]}</i><div>${esc(x.text)}</div></li>`; };
+  const block = ([day, list]) => `<div class="day">${esc(name(day))}</div><ol class="tl">${list.map(item).join('')}</ol>`;
+  const old = days.slice(0, -1), last = days.slice(-1);
+  const one = `<div class="card">${old.length ? `<details><summary>Earlier days (${old.length})</summary>${old.map(block).join('')}</details>` : ''}${last.map(block).join('') || '<p class="dim">No news yet.</p>'}
+   <div class="leg kleg">${['done', 'found', 'problem', 'plan'].map(k => `<span class="${k}"><i aria-hidden="true">${K[k][0]}</i>${K[k][1]}</span>`).join('')}</div></div>`;
+  const two = `<div class="card"><div class="day">Next, in this order</div><ol class="nx">${(d.next || []).map((t, n) => `<li><i aria-hidden="true">${n + 1}</i><div>${esc(t)}</div></li>`).join('')}</ol></div>`;
+  $('time').innerHTML = one + two;
+}
+
+function you(d) {
+  const n = d.needs || {};
+  $('you').innerHTML = `<p style="margin-top:0"><b>${esc(n.lead)}</b> ${esc(n.text)}</p>${n.later ? `<p class="dim">${esc(n.later)}</p>` : ''}`;
+  $('legend').innerHTML = ['m', 'f', 'e'].map(k => `<span>${tag(k)}${TAGS[k][2]}</span>`).join('');
+}
+
+function tick() {
+  if (!data) return;
+  const min = Math.floor((Date.now() - new Date(data.updated).getTime()) / 60000);
+  $('upd').textContent = isNaN(min) ? 'updated: time unknown' : min < 1 ? 'updated just now' : min < 120 ? `updated ${plural(min, 'minute')} ago` : `updated ${plural(Math.floor(min / 60), 'hour')} ago`;
+  const stale = $('stale');
+  stale.hidden = !(min >= 180);
+  if (min >= 180) stale.textContent = `These numbers are ${Math.floor(min / 60)} hours old. The updater may be paused, so newer results can be missing here.`;
+}
+
+function render(d) {
+  [head, road, running, speed, crashes, works, timeline, you].forEach(part => {
+    try { part(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
+  });
+}
+
+async function get(address) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 9000);
+  try {
+    const answer = await fetch(address, {cache: 'no-store', signal: stop.signal});
+    if (!answer.ok) throw new Error('status ' + answer.status);
+    return await answer.text();
+  } finally { clearTimeout(timer); }
+}
+
+async function load() {
+  const minute = Math.floor(Date.now() / 60000);
+  let text = null;
+  try { text = await get(RAW + '?t=' + minute); } catch (err) {
+    try { text = await get('status.json?t=' + minute); } catch (err2) { text = null; }
+  }
+  if (text != null && text !== seen) {
+    try { const d = JSON.parse(text); seen = text; data = d; render(d); } catch (err) { text = null; }
+  }
+  if (!data) { $('upd').textContent = 'no numbers yet'; const s = $('stale'); s.hidden = false; s.textContent = 'The numbers could not be loaded. Try again in a few minutes.'; }
+  tick();
+}
+
+load();
+setInterval(load, 60000);
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

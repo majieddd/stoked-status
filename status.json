@@ -1,0 +1,99 @@
+{
+ "title": "Where we are",
+ "headline": "In test flights the new engine is about 1.8 times as fast as our old one (measured). The crash repair won its test. What is left is proof in real play.",
+ "now_note": "Twelve more speed switches are being tried, in 16 runs. A switch that gains nothing stays as it is.",
+ "road": {
+  "learn": {"name": "Learn", "state": "done", "note": "Done"},
+  "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
+  "move": {"name": "Move to it", "state": "here", "note": "The game runs on it through our launcher. Crash proof and play sessions are still to come."},
+  "cpu": {"name": "Processor speed", "state": "started", "note": "Started. 8 speed switches tested, 12 more being tried."},
+  "picture": {"name": "Picture", "state": "started", "note": "6 of 7 fixes built in. None judged in play yet."},
+  "smooth": {"name": "Smoothness", "state": "todo", "note": "Not started"},
+  "ship": {"name": "Ship", "state": "todo", "note": "Not started. Ends with your play-test."}
+ },
+ "flights": {
+  "label": "m",
+  "goal": 40,
+  "rows": [["Road by the sea", 38.2, 59.9], ["Downtown", 24.6, 44.5], ["Coast", 27.5, 50.5], ["Harbour town", 24.6, 48.7], ["House", 27.5, 48.2]],
+  "note": "Test flights that nobody plays: the camera flies a fixed route. Middle of 3 runs each. The road by the sea is capped at 60. All together: about 1.8 times as fast."
+ },
+ "play": {
+  "label": "f",
+  "goal": 40,
+  "rows": {
+   "driving": {"name": "Driving", "old": 21, "runs": [38.6, 38.2, 39.1, 40.0]},
+   "police": {"name": "Police chase", "old": 24, "runs": [40.2, 47.5]},
+   "standing": {"name": "Standing downtown", "old": null, "runs": [48.2, 47.1]},
+   "busy": {
+    "name": "Parked in a busy street",
+    "old": null,
+    "runs": [33.3, 41.3, 42.2, 40.8],
+    "note": "33 was this morning's run. The three runs since then read 41 to 42."
+   }
+  },
+  "note": "Not final. These come from single runs on builds that differ. Final numbers come from the 59 crash runs and three full play sessions."
+ },
+ "framegen": {"label": "f", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
+ "crashtest": {
+  "label": "m",
+  "intro": "The game used to lose the graphics card and die. We made that happen on purpose, in a test that overloads the PC.",
+  "without": {"name": "Without our repair", "died": 6, "of": 6},
+  "with": {"name": "With our repair", "died": 0, "of": 6},
+  "note": "The repair is on by default now.",
+  "proof": "Still to come: 59 short runs in a row without a crash. 59 clean runs mean fewer than 1 crash in 20 runs, with 95 % confidence.",
+  "proof_label": "e"
+ },
+ "works": {
+  "menu": {"name": "Extra menu", "state": "works"},
+  "teleport": {"name": "Teleport", "state": "works"},
+  "invincible": {"name": "Invincible", "state": "works"},
+  "weather": {"name": "Time of day and weather", "state": "works"},
+  "character": {"name": "Changing the character", "state": "works"},
+  "autodrive": {"name": "Auto drive", "state": "works"},
+  "walk": {"name": "Walking to a place", "state": "works"},
+  "launcher": {"name": "Launcher with preparation and saves", "state": "works"},
+  "framegen": {"name": "Frame generation", "state": "works"},
+  "police": {
+   "name": "\"Clear wanted level\" and \"Police off\"",
+   "state": "fixing",
+   "label": "f",
+   "note": "Repaired today. The screen was clean 5 of 5 times and officers stopped fighting 2 of 2 times. Goes into the next full build."
+  },
+  "punch": {"name": "Plain punch", "state": "open", "note": "Not shown yet. With empty hands our test saw the arm move a little, but no punch."}
+ },
+ "news": [
+  {"day": "2026-12-23", "at": "03:20", "kind": "plan", "text": "Testing starts again."},
+  {"day": "2026-12-23", "at": "morning", "kind": "done", "text": "The new engine is chosen. The game runs on it through our launcher."},
+  {"day": "2026-12-23", "at": "14:40", "kind": "done", "text": "The crash repair wins its test."},
+  {"day": "2026-12-23", "at": "15:20", "kind": "done", "text": "You play the new engine for the first time: 3 min 40 s, no crash."},
+  {
+   "day": "2026-12-23",
+   "at": "16:11",
+   "kind": "found",
+   "text": "Eight speed switches tested. None gains 1 % or more (measured), so they stay as they are."
+  },
+  {"day": "2026-12-23", "at": "16:25", "kind": "done", "text": "Walking to a place works."},
+  {"day": "2026-12-23", "at": "17:04", "kind": "done", "text": "The police clear holds in the street downtown."},
+  {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
+  {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."}
+ ],
+ "next": ["Judge the picture fixes from recorded frames", "Final build", "59 crash runs, best at night", "Three full play sessions: standing, driving, walking, police", "Your play-test"],
+ "needs": {
+  "lead": "Nothing right now.",
+  "text": "The runs wait while someone uses the PC, so a free PC makes everything go faster.",
+  "later": "Later, after the crash runs: one administrator click and a graphics driver update."
+ },
+ "auto": {
+  "flying": true,
+  "newest": {"kind": "screen", "n": 8, "state": "air", "start": "18:15", "end": null},
+  "screen": {
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none", "none", "none", "none", "none", "none"],
+   "done": 7,
+   "total": 16,
+   "run_min": 6.0,
+   "left_min": 54
+  },
+  "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
+ },
+ "updated": "2026-12-24T00:16:26Z"
+}
