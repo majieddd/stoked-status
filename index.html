@@ -312,7 +312,8 @@ function speed(d) {
     const v = (x.runs || []).filter(n => typeof n === 'number'), gl = p.goal || 40;
     if (!v.length) return `<div class="pr"><div class="ph"><span class="pn">${esc(x.name)}</span><span class="pv"><small>no run yet</small></span></div></div>`;
     const lo = Math.min(...v), hi = Math.max(...v), a = Math.round(lo), b = Math.round(hi);
-    const where = hi < gl ? '▼ under the goal' : lo < gl ? '◆ around the goal' : '▲ over the goal';
+    const mid = [...v].sort((m, n) => m - n)[v.length >> 1];   // the middle run decides, as the note under the chart says
+    const where = hi < gl ? '▼ under the goal' : lo >= gl ? '▲ over the goal' : v.length > 2 && mid < gl ? `▼ the middle run is ${Math.round(mid)}, under the goal` : '◆ around the goal';
     return `<div class="pr"><div class="ph"><span class="pn">${esc(x.name)}</span><span class="pv"><b>${a === b ? a : a + ' to ' + b}</b><small>${plural(v.length, 'run')} · ${where}</small></span></div>
      <div class="pt"><i class="goal" style="left:${pct(gl)}"></i>${x.old != null ? `<span class="om" style="left:${pct(x.old)}"><i></i><em>old engine ${esc(x.old)}</em></span>` : ''}<span class="rng" style="left:${pct(lo)};width:calc(${pct(hi)} - ${pct(lo)})"></span>${v.map(n => `<span class="dm" style="left:${pct(n)}"></span>`).join('')}</div>
      ${x.note ? `<p class="dim sm" style="margin-top:0">${esc(x.note)}</p>` : ''}</div>`;
@@ -340,8 +341,8 @@ function crashes(d) {
   const one = `<div class="card"><h3>The overload test ${tag(c.label)}</h3><p class="dim sm" style="margin-top:0">${esc(c.intro)}</p>${row(c.without)}${row(c.with)}<p><b>${esc(c.note)}</b></p></div>`;
   const clean = cr.clean || 0;
   const state = cr.crashed ? '<p><b>✕ A run of the series crashed.</b> The proof is not in yet.</p>' : '';
-  const two = `<div class="card"><h3>The proof still to come</h3>
-   <div class="cnt"><span><b>${clean} of 59</b> clean runs so far</span></div>
+  const two = `<div class="card"><h3>${clean >= 59 && !cr.crashed ? 'The proof' : 'The proof still to come'}</h3>
+   <div class="cnt"><span><b>${clean} of 59</b> clean runs${clean >= 59 ? '' : ' so far'}</span></div>
    <div class="pb" role="img" aria-label="${clean} of 59 clean runs"><i style="width:${(100 * Math.min(clean, 59) / 59).toFixed(1)}%"></i></div>${state}
    <p>${esc(c.proof)} ${tag(c.proof_label)}</p></div>`;
   $('crash').innerHTML = one + two;

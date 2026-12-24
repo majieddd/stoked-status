@@ -1,14 +1,22 @@
 {
  "title": "Where we are",
- "headline": "In test flights the new engine is about 1.8 times as fast as our old one (measured). The crash repair won its test. What is left is proof in real play.",
- "now_note": "All 16 screening runs have flown. The verdict on the twelve speed switches is not in yet.",
+ "headline": "The new engine is about 1.8 times as fast as our old one (measured), and 59 crash runs in a row ended clean. What is left is your play-test.",
+ "now_note": "All planned test runs are done. Your turn: the play-test.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
-  "move": {"name": "Move to it", "state": "here", "note": "The game runs on it through our launcher. Crash proof still to come."},
-  "cpu": {"name": "Processor speed", "state": "started", "note": "Started. 8 speed switches tested. 12 more screened in 16 runs, verdict not in yet."},
-  "picture": {"name": "Picture", "state": "started", "note": "6 of 7 fixes built in. None judged in play yet."},
-  "smooth": {"name": "Smoothness", "state": "todo", "note": "Not started"},
+  "move": {"name": "Move to it", "state": "here", "note": "59 crash runs clean, three full play sessions done. Your play-test is next."},
+  "cpu": {
+   "name": "Processor speed",
+   "state": "started",
+   "note": "Driving, walking and standing are over the goal of 40. Police fights reach 38. The laptop's power limit is the biggest lever left."
+  },
+  "picture": {
+   "name": "Picture",
+   "state": "started",
+   "note": "6 of 7 fixes built in. In one picture her hair was silver. It did not come back in 66 seconds of video, so the search goes on."
+  },
+  "smooth": {"name": "Smoothness", "state": "started", "note": "No frame took longer than a tenth of a second in 22 measured minutes of play."},
   "ship": {"name": "Ship", "state": "todo", "note": "Not started. Ends with your play-test."}
  },
  "flights": {
@@ -19,30 +27,31 @@
   "factor": 1.8
  },
  "play": {
-  "label": "f",
+  "label": "m",
   "goal": 40,
   "rows": {
-   "driving": {"name": "Driving", "old": 21, "runs": [38.6, 38.2, 39.1, 40.0]},
-   "police": {"name": "Police chase", "old": 24, "runs": [40.2, 47.5]},
-   "standing": {"name": "Standing downtown", "old": null, "runs": [48.2, 47.1]},
-   "busy": {
-    "name": "Parked in a busy street",
-    "old": null,
-    "runs": [33.3, 41.3, 42.2, 40.8],
-    "note": "33 was this morning's run. The three runs since then read 41 to 42."
+   "standing": {"name": "Standing", "old": 26, "runs": [49.2, 48.7, 49.7]},
+   "walking": {"name": "Walking", "old": null, "runs": [50.6, 54.3, 49.8]},
+   "driving": {"name": "Driving", "old": 21, "runs": [45.9, 44.9, 45.5]},
+   "calm": {"name": "Police station, calm", "old": 26, "runs": [45.0, 50.8, 43.1]},
+   "police": {
+    "name": "Police fight, five stars",
+    "old": 25,
+    "runs": [37.6, 42.7, 37.0],
+    "note": "It depends on where you look. Facing the open street costs more than facing a wall."
    }
   },
-  "note": "Not final. These come from single runs on builds that differ. Final numbers come from the 59 crash runs and three full play sessions."
+  "note": "Final for this version: three full play sessions of ten minutes, frame generation off. The middle of the three counts."
  },
- "framegen": {"label": "f", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
+ "framegen": {"label": "m", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
  "crashtest": {
   "label": "m",
   "intro": "The game used to lose the graphics card and die. We made that happen on purpose, in a test that overloads the PC.",
   "without": {"name": "Without our repair", "died": 6, "of": 6},
   "with": {"name": "With our repair", "died": 0, "of": 6},
   "note": "The repair is on by default now.",
-  "proof": "Still to come: 59 short runs in a row without a crash. 59 clean runs mean fewer than 1 crash in 20 runs, with 95 % confidence.",
-  "proof_label": "e"
+  "proof": "Done: 59 short runs in a row, 59 clean. That means fewer than 1 crash in 20 runs, with 95 % confidence.",
+  "proof_label": "m"
  },
  "works": {
   "menu": {"name": "Extra menu", "state": "works"},
@@ -51,16 +60,16 @@
   "weather": {"name": "Time of day and weather", "state": "works"},
   "character": {"name": "Changing the character", "state": "works"},
   "autodrive": {"name": "Auto drive", "state": "works"},
-  "walk": {"name": "Walking to a place", "state": "works"},
+  "walk": {"name": "Walking to a place", "state": "open", "note": "She walks, but never reached the place in four tries. Walking with the forward key works."},
   "launcher": {"name": "Launcher with preparation and saves", "state": "works"},
   "framegen": {"name": "Frame generation", "state": "works"},
   "police": {
    "name": "\"Clear wanted level\" and \"Police off\"",
    "state": "fixing",
    "label": "f",
-   "note": "Repaired today. The screen was clean 5 of 5 times and officers stopped fighting 2 of 2 times. Goes into the next full build."
+   "note": "The chase ends every time. A gun in her hand in front of officers used to start a new one, in 2 of 2 tries with officers fighting nearby. The build now keeps the police away for 12 seconds: 0 of 2 so far. Few tries, so still a first look."
   },
-  "punch": {"name": "Plain punch", "state": "open", "note": "Not shown yet. With empty hands our test saw the arm move a little, but no punch."}
+  "punch": {"name": "Plain punch", "state": "open", "note": "Still open. With empty hands, no button we tried throws a punch."}
  },
  "news": [
   {"day": "2026-12-23", "at": "03:20", "kind": "plan", "text": "Testing starts again."},
@@ -78,17 +87,133 @@
   {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
   {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
   {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."},
-  {"day": "2026-12-23", "at": "18:57", "kind": "done", "text": "From now on this page brings itself up to date after every test run."}
+  {"day": "2026-12-23", "at": "18:57", "kind": "done", "text": "From now on this page brings itself up to date after every test run."},
+  {
+   "day": "2026-12-23",
+   "at": "18:13",
+   "kind": "done",
+   "text": "A possible crash while loading, known from another team, is fixed in our engine too. It goes into the next build."
+  },
+  {"day": "2026-12-23", "at": "19:18", "kind": "found", "text": "All 16 speed runs finished without a crash. One switch looks faster, not proven yet."},
+  {
+   "day": "2026-12-23",
+   "at": "19:44",
+   "kind": "problem",
+   "text": "The new build stopped at its own checks. Both faults were in our tests, not in the game or the engine. Repaired, building again."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "19:57",
+   "kind": "done",
+   "text": "The new build passed all its checks and a 7-minute test run without a crash. The picture runs have started."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "20:00",
+   "kind": "problem",
+   "text": "Ending a police chase works, but once a new star came back 18 seconds later. The cause gets its own test tonight."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "21:12",
+   "kind": "found",
+   "text": "The speed switch that looked 9 percent faster was chance. In the stricter test it changed nothing, so it stays off."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "21:20",
+   "kind": "found",
+   "text": "Why a star came back after ending a chase: officers saw the gun in her hand. The next build keeps the police away for 12 seconds."
+  },
+  {"day": "2026-12-23", "at": "21:16", "kind": "found", "text": "The six picture runs are read. No new fault, but no proof for the fixes either."},
+  {
+   "day": "2026-12-23",
+   "at": "22:24",
+   "kind": "found",
+   "text": "The build tuned with real play is not proven faster: the drives differ too much from run to run. It stays out."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "22:38",
+   "kind": "done",
+   "text": "The build that would ship is ready and passed all its checks. The 59 crash runs have started."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "23:56",
+   "kind": "problem",
+   "text": "Our speeds from the crash runs read 1 to 1.5 percent too high until midnight, a counting mistake. The numbers here are corrected."
+  },
+  {
+   "day": "2026-12-23",
+   "at": "23:58",
+   "kind": "found",
+   "text": "The game may be held back by how fast the processor is allowed to run. We now record its speed and power in every run to find out."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "01:00",
+   "kind": "found",
+   "text": "The processor is held at about 80 watts while playing, so its fast cores run at 3.3 GHz of 5.4. We are now looking for work it does for nothing."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "01:15",
+   "kind": "found",
+   "text": "Found what each frame waits for: one stage that prepares the drawing on 6 threads, 61 to 77 percent of the frame. Now testing 8 threads."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "02:40",
+   "kind": "found",
+   "text": "8 threads on the drawing stage made that stage shorter, but not the frame. It stays at 6."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "02:58",
+   "kind": "found",
+   "text": "Proven what sets the frame rate: the game's own job threads. It has 13, a number made for the console. We are now testing 16."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "03:43",
+   "kind": "found",
+   "text": "16 job threads made frames 1.6 percent longer, so the game keeps its 13. The processor sits at its 75 watt limit, and more threads only share it."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "03:57",
+   "kind": "found",
+   "text": "Proven: speed follows the power the processor gets. Loops on idle cores, at the same 75 watts, made frames 13 percent longer."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "05:27",
+   "kind": "done",
+   "text": "All 59 crash runs ended clean. With 95 percent confidence, that puts the crash rate under 5 percent a run."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "06:14",
+   "kind": "done",
+   "text": "Full play sessions done. Real frames a second: walking 51, standing 49, driving 46, police fights 38. The goal is 40."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "06:29",
+   "kind": "problem",
+   "text": "One picture showed her hair silver instead of dark. 66 seconds of video at the same place did not bring it back. Still open."
+  }
  ],
- "next": ["Judge the picture fixes from recorded frames", "Final build", "59 crash runs, best at night", "Three full play sessions: standing, driving, walking, police", "Your play-test"],
+ "next": ["Your play-test", "Measure again with a higher processor power limit, a setting on your laptop", "Next version: small speed savers and picture fixes", "Find places that show the picture fixes"],
  "needs": {
-  "lead": "Nothing right now.",
-  "text": "The runs wait while someone uses the PC, so a free PC makes everything go faster.",
+  "lead": "Two things, whenever you like.",
+  "text": "1. Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. 2. Raise the processor power limit, as described in our chat.",
   "later": "Later, after the crash runs: one administrator click and a graphics driver update."
  },
  "auto": {
   "flying": false,
-  "newest": {"kind": "screen", "n": 16, "state": "ok", "start": "19:11", "end": "19:17"},
+  "newest": {"kind": "single", "state": "ok", "start": "06:24", "end": "06:29"},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -96,7 +221,26 @@
    "run_min": 6.0,
    "left_min": 0
   },
-  "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
+  "crash": {
+   "started": true,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 59,
+   "void": 0,
+   "crashed": false,
+   "total": 59,
+   "run_min": 3.8,
+   "left_min": 0,
+   "scenes": [
+    {"name": "Standing", "fg": "off", "runs": 7, "fps": 44.4, "low": 40.2, "high": 46.0},
+    {"name": "Standing", "fg": "on", "runs": 8, "fps": 41.0, "low": 38.4, "high": 44.4},
+    {"name": "Driving", "fg": "off", "runs": 7, "fps": 40.1, "low": 38.5, "high": 42.6},
+    {"name": "Driving", "fg": "on", "runs": 8, "fps": 37.0, "low": 35.0, "high": 37.7},
+    {"name": "Walking", "fg": "off", "runs": 7, "fps": 45.0, "low": 39.9, "high": 47.2},
+    {"name": "Walking", "fg": "on", "runs": 8, "fps": 42.0, "low": 37.4, "high": 45.0},
+    {"name": "Police", "fg": "off", "runs": 7, "fps": 37.6, "low": 35.8, "high": 39.2},
+    {"name": "Police", "fg": "on", "runs": 7, "fps": 37.0, "low": 34.8, "high": 39.5}
+   ]
+  }
  },
- "updated": "2026-12-24T01:22:10Z"
+ "updated": "2026-12-24T12:50:49Z"
 }
