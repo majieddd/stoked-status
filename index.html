@@ -40,6 +40,12 @@ p{margin:10px 0 0}
 .tag.m{color:var(--ok)}.tag.f{color:var(--warn);border-style:dashed}.tag.e{color:var(--info);border-style:dotted}
 .note{background:var(--note);color:var(--note-fg);border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
 
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.1;font-weight:800}
+.tile>span:not(.tag){display:block;font-size:13.5px;line-height:1.35;color:var(--dim);margin-top:4px}
+.tile .tag{margin:6px 0 0}
+.tile .pb{height:8px;margin-top:8px}
 .road{list-style:none;margin:0;padding:0}
 .road li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:0 0 16px}
 .road li::before{content:"";position:absolute;left:19px;top:46px;bottom:2px;width:6px;border-radius:3px;background:var(--soft)}
@@ -75,6 +81,7 @@ p{margin:10px 0 0}
 .o-fill{background:repeating-linear-gradient(135deg,var(--old) 0 5px,var(--old2) 5px 10px)}.n-fill{background:var(--info)}
 .fr{display:grid;grid-template-columns:1fr;gap:1px;margin-top:9px}
 .fn{font-weight:600;font-size:15px}
+.fn small{display:block;font-weight:400;font-size:13px;color:var(--dim)}
 .fb{position:relative}
 .bar{position:relative;z-index:1;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;margin:3px 0;font-size:13.5px;font-weight:800;min-width:40px}
 .bar.old{background:repeating-linear-gradient(135deg,var(--old) 0 5px,var(--old2) 5px 10px);color:var(--old-i)}
@@ -141,6 +148,7 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
  body{font-size:18px}h1{font-size:50px}.lead{font-size:23px}h2{font-size:27px;margin-top:38px}h3{font-size:20px}
  header{padding:28px 0 30px}.wrap{padding:0 28px}.card{padding:20px 22px}.brand{font-size:20px}.upd{font-size:15px}
  .g2{grid-template-columns:1.25fr 1fr;gap:18px}.g2.even{grid-template-columns:1fr 1fr}
+ .glance{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}.tile{padding:16px 18px}.tile b{font-size:30px}.tile>span:not(.tag){font-size:15px}
  .road{display:grid;grid-template-columns:repeat(7,1fr)}
  .road li{display:block;text-align:center;padding:0 6px}
  .road li::before{left:calc(50% + 36px);top:27px;bottom:auto;width:calc(100% - 72px);height:6px}
@@ -164,6 +172,7 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
 <main class="wrap">
  <noscript><p class="note">This page needs scripts switched on to draw its charts.</p></noscript>
  <p class="note" id="stale" hidden></p>
+ <div class="glance" id="glance" aria-label="At a glance"></div>
 
  <h2 id="h-road">The road</h2>
  <ol class="road" id="road" aria-labelledby="h-road"></ol>
@@ -223,6 +232,19 @@ function head(d) {
   chip.innerHTML = `<i aria-hidden="true"></i>${a.flying ? 'A test is in the air' : 'No test in the air right now'}`;
 }
 
+function glance(d) {
+  const list = Object.entries(d.road || {}).map(([, s]) => s), here = list.findIndex(s => s.state === 'here');
+  const done = list.filter(s => s.state === 'done').length;
+  const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {}, f = d.flights || {};
+  const bar = (n, of) => `<div class="pb" aria-hidden="true"><i style="width:${(100 * Math.min(n, of) / of).toFixed(1)}%"></i></div>`;
+  const t = [];
+  if (here >= 0) t.push(`<div class="tile"><b>Stage ${here + 1} of ${list.length}</b><span>${esc(list[here].name)}</span>${bar(done, list.length)}</div>`);
+  if (f.factor) t.push(`<div class="tile"><b>${esc(f.factor)}×</b><span>as fast as our old engine in test flights</span>${tag(f.label)}</div>`);
+  t.push(`<div class="tile"><b>${sc.done || 0} of 16</b><span>speed screening runs finished</span>${bar(sc.done || 0, 16)}</div>`);
+  t.push(`<div class="tile"><b>${cr.clean || 0} of 59</b><span>crash runs clean${cr.crashed ? ', then ✕ a crash' : ''}</span>${bar(cr.clean || 0, 59)}</div>`);
+  $('glance').innerHTML = t.join('');
+}
+
 function road(d) {
   const list = Object.entries(d.road || {});
   const done = list.filter(([, s]) => s.state === 'done').length;
@@ -241,7 +263,7 @@ function running(d) {
   if (a.flying && n && n.state === 'air') { top = `In the air: ${what}`; sub = `It started at ${esc(n.start)}.`; }
   else if (a.flying) { top = 'The next run is starting'; }
   else if (n && n.state === 'ok') { top = 'Between runs'; sub = `Last finished: ${what}${n.end ? ', at ' + esc(n.end) : ''}. The next run starts by itself when nobody uses the PC.`; }
-  else if (n) { top = 'No test in the air'; sub = `The last run (${what}) did not finish.`; }
+  else if (n) { top = 'No test in the air'; sub = `The last run did not finish: ${what}.`; }
   else { top = 'No test in the air'; }
   const st = sc.states || [];
   let left = '';
@@ -263,7 +285,7 @@ function running(d) {
   let fps = '';
   if (rows.length) {
     fps = `<div class="sub"><h3>Frames a second in these runs</h3><div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(40)}">Goal 40</span></div></div>` + rows.map(s =>
-      `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}</div><div class="fb"><i class="goal" style="left:${pct(40)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div><div class="fn dim sm">${plural(s.runs, 'run')}${s.runs > 1 ? `, from ${s.low} to ${s.high}` : ''}</div></div>`).join('') +
+      `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}<small>${plural(s.runs, 'run')}${s.runs > 1 ? `, ${s.low} to ${s.high}` : ''}</small></div><div class="fb"><i class="goal" style="left:${pct(40)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div></div>`).join('') +
       (withfg.length ? `<p class="dim sm">With frame generation on, real frames a second: ${withfg.map(s => `${esc(s.name.toLowerCase())} ${s.fps} (${plural(s.runs, 'run')})`).join(', ')}.</p>` : '') + '</div>';
   }
   const two = `<div class="card"><h3>Crash series: 59 runs in a row</h3>${squares(cs, 59, 's59')}
@@ -361,7 +383,7 @@ function tick() {
 }
 
 function render(d) {
-  [head, road, running, speed, crashes, works, timeline, you].forEach(part => {
+  [head, glance, road, running, speed, crashes, works, timeline, you].forEach(part => {
     try { part(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
   });
 }

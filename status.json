@@ -1,7 +1,7 @@
 {
  "title": "Where we are",
  "headline": "In test flights the new engine is about 1.8 times as fast as our old one (measured). The crash repair won its test. What is left is proof in real play.",
- "now_note": "Twelve more speed switches are being tried, in 16 runs. A switch that gains nothing stays as it is.",
+ "now_note": "Twelve more speed switches are being tried, in 16 runs. A speed switch is a setting that might make the game faster. One that gains nothing stays as it is.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
@@ -15,7 +15,8 @@
   "label": "m",
   "goal": 40,
   "rows": [["Road by the sea", 38.2, 59.9], ["Downtown", 24.6, 44.5], ["Coast", 27.5, 50.5], ["Harbour town", 24.6, 48.7], ["House", 27.5, 48.2]],
-  "note": "Test flights that nobody plays: the camera flies a fixed route. Middle of 3 runs each. The road by the sea is capped at 60. All together: about 1.8 times as fast."
+  "note": "Test flights that nobody plays: the camera flies a fixed route. Middle of 3 runs each. The road by the sea is capped at 60. All together: about 1.8 times as fast.",
+  "factor": 1.8
  },
  "play": {
   "label": "f",
@@ -76,7 +77,7 @@
   {"day": "2026-12-23", "at": "17:04", "kind": "done", "text": "The police clear holds in the street downtown."},
   {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
   {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
-  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live. It updates itself after every test run."}
+  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."}
  ],
  "next": ["Judge the picture fixes from recorded frames", "Final build", "59 crash runs, best at night", "Three full play sessions: standing, driving, walking, police", "Your play-test"],
  "needs": {
@@ -86,15 +87,15 @@
  },
  "auto": {
   "flying": true,
-  "newest": {"kind": "screen", "n": 11, "state": "air", "start": "18:37", "end": null},
+  "newest": {"kind": "screen", "n": 13, "state": "air", "start": "18:51", "end": null},
   "screen": {
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none", "none", "none"],
-   "done": 10,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none"],
+   "done": 12,
    "total": 16,
    "run_min": 6.0,
-   "left_min": 36
+   "left_min": 24
   },
   "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
  },
- "updated": "2026-12-24T00:37:47Z"
+ "updated": "2026-12-24T00:52:11Z"
 }
