@@ -76,10 +76,10 @@ p{margin:10px 0 0}
 .fr{display:grid;grid-template-columns:1fr;gap:1px;margin-top:9px}
 .fn{font-weight:600;font-size:15px}
 .fb{position:relative}
-.bar{height:22px;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;margin:3px 0;font-size:13.5px;font-weight:800;min-width:40px}
+.bar{position:relative;z-index:1;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;margin:3px 0;font-size:13.5px;font-weight:800;min-width:40px}
 .bar.old{background:repeating-linear-gradient(135deg,var(--old) 0 5px,var(--old2) 5px 10px);color:var(--old-i)}
 .bar.new{background:var(--info);color:var(--info-i);height:26px;font-size:15px}
-.goal{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2.5px dashed var(--goal);z-index:2}
+.goal{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2.5px dashed var(--goal);z-index:0}
 .gh{margin-top:6px}.gh .fb{height:20px}
 .goal-l{position:absolute;top:0;transform:translateX(-50%);color:var(--goal);font-weight:800;font-size:13.5px;white-space:nowrap}
 .pr{padding:10px 0 4px;border-top:1px solid var(--line)}
@@ -106,12 +106,13 @@ p{margin:10px 0 0}
 .pb{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:8px}
 .pb i{display:block;height:100%;background:var(--ok);min-width:0}
 
-.sum{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:6px;font-size:15px}
-.sum b{font-size:20px;font-weight:800}
+.sum{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px;font-size:15px}
+.sum span{display:inline-flex;align-items:center;gap:5px}
+.sum b{font-size:20px;line-height:1;font-weight:800}
 .wl,.tl,.nx{list-style:none;margin:0;padding:0}
 .w{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .w>i,.sum i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;border:2.5px solid var(--ring);color:var(--dim)}
-.sum i{display:inline-grid;width:22px;height:22px;font-size:12px;vertical-align:-4px;margin-right:4px}
+.sum i{width:22px;height:22px;font-size:12px}
 .w.works>i,.sum .works{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}
 .w.fixing>i,.sum .fixing{border-color:var(--warn);color:var(--warn)}
 .w b{font-weight:600}
@@ -198,7 +199,7 @@ const tag = k => TAGS[k] ? `<span class="tag ${k}"><i aria-hidden="true">${TAGS[
 const pct = v => (100 * Math.max(0, Math.min(v, MAX)) / MAX).toFixed(1) + '%';
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const span = m => { m = Math.max(5, 5 * Math.round(m / 5)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
-const clock = iso => new Date(iso).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+const clock = iso => { const t = new Date(iso); return isNaN(t) ? '?' : String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
 let seen = '', data = null;
 
 function squares(states, total, cls) {

@@ -5,7 +5,7 @@
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
-  "move": {"name": "Move to it", "state": "here", "note": "The game runs on it through our launcher. Crash proof and play sessions are still to come."},
+  "move": {"name": "Move to it", "state": "here", "note": "The game runs on it through our launcher. Crash proof still to come."},
   "cpu": {"name": "Processor speed", "state": "started", "note": "Started. 8 speed switches tested, 12 more being tried."},
   "picture": {"name": "Picture", "state": "started", "note": "6 of 7 fixes built in. None judged in play yet."},
   "smooth": {"name": "Smoothness", "state": "todo", "note": "Not started"},
@@ -75,7 +75,8 @@
   {"day": "2026-12-23", "at": "16:25", "kind": "done", "text": "Walking to a place works."},
   {"day": "2026-12-23", "at": "17:04", "kind": "done", "text": "The police clear holds in the street downtown."},
   {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
-  {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."}
+  {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
+  {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live. It updates itself after every test run."}
  ],
  "next": ["Judge the picture fixes from recorded frames", "Final build", "59 crash runs, best at night", "Three full play sessions: standing, driving, walking, police", "Your play-test"],
  "needs": {
@@ -85,15 +86,15 @@
  },
  "auto": {
   "flying": true,
-  "newest": {"kind": "screen", "n": 8, "state": "air", "start": "18:15", "end": null},
+  "newest": {"kind": "screen", "n": 11, "state": "air", "start": "18:37", "end": null},
   "screen": {
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none", "none", "none", "none", "none", "none"],
-   "done": 7,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "air", "none", "none", "none", "none", "none"],
+   "done": 10,
    "total": 16,
    "run_min": 6.0,
-   "left_min": 54
+   "left_min": 36
   },
   "crash": {"started": false, "states": [], "clean": 0, "void": 0, "crashed": false, "total": 59, "run_min": null, "left_min": null, "scenes": []}
  },
- "updated": "2026-12-24T00:16:26Z"
+ "updated": "2026-12-24T00:37:47Z"
 }
