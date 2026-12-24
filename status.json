@@ -1,7 +1,7 @@
 {
  "title": "Where we are",
  "headline": "The new engine is about 1.8 times as fast as our old one (measured), and 59 crash runs in a row ended clean. What is left is your play-test.",
- "now_note": "All planned test runs are done. Your turn: the play-test.",
+ "now_note": "Your turn: the play-test. Meanwhile the next version flies test runs while nobody uses the PC. They stop at once when you start playing.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
@@ -9,12 +9,12 @@
   "cpu": {
    "name": "Processor speed",
    "state": "started",
-   "note": "Driving, walking and standing are over the goal of 40. Police fights reach 38. The laptop's power limit is the biggest lever left."
+   "note": "A Windows power plan with even clocks made police fights about 10 % and driving about 11 % faster in two full tests. One more flight picks between two versions of it. Then you decide with one button in the launcher."
   },
   "picture": {
    "name": "Picture",
    "state": "started",
-   "note": "6 of 7 fixes built in. In one picture her hair was silver. It did not come back in 66 seconds of video, so the search goes on."
+   "note": "Clear reflections work, but cost 7 to 16 % of the frames and once lost the graphics card. They become a choice, off by default. In one picture her hair was silver: more than 800 looks since then, all dark. The coming test runs film her walks."
   },
   "smooth": {"name": "Smoothness", "state": "started", "note": "No frame took longer than a tenth of a second in 22 measured minutes of play."},
   "ship": {"name": "Ship", "state": "todo", "note": "Not started. Ends with your play-test."}
@@ -72,19 +72,6 @@
   "punch": {"name": "Plain punch", "state": "open", "note": "Still open. With empty hands, no button we tried throws a punch."}
  },
  "news": [
-  {"day": "2026-12-23", "at": "03:20", "kind": "plan", "text": "Testing starts again."},
-  {"day": "2026-12-23", "at": "morning", "kind": "done", "text": "The new engine is chosen. The game runs on it through our launcher."},
-  {"day": "2026-12-23", "at": "14:40", "kind": "done", "text": "The crash repair wins its test."},
-  {"day": "2026-12-23", "at": "15:20", "kind": "done", "text": "You play the new engine for the first time: 3 min 40 s, no crash."},
-  {
-   "day": "2026-12-23",
-   "at": "16:11",
-   "kind": "found",
-   "text": "Eight speed switches tested. None gains 1 % or more (measured), so they stay as they are."
-  },
-  {"day": "2026-12-23", "at": "16:25", "kind": "done", "text": "Walking to a place works."},
-  {"day": "2026-12-23", "at": "17:04", "kind": "done", "text": "The police clear holds in the street downtown."},
-  {"day": "2026-12-23", "at": "17:17", "kind": "done", "text": "The police clear holds at the police station too."},
   {"day": "2026-12-23", "at": "17:24", "kind": "plan", "text": "Twelve more speed switches go into 16 runs."},
   {"day": "2026-12-23", "at": "18:37", "kind": "done", "text": "This status page is live."},
   {"day": "2026-12-23", "at": "18:57", "kind": "done", "text": "From now on this page brings itself up to date after every test run."},
@@ -202,18 +189,114 @@
    "day": "2026-12-24",
    "at": "06:29",
    "kind": "problem",
-   "text": "One picture showed her hair silver instead of dark. 66 seconds of video at the same place did not bring it back. Still open."
+   "text": "One picture showed her hair silver instead of dark. 42 seconds of video on the same street and 24 elsewhere did not bring it back."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "07:06",
+   "kind": "found",
+   "text": "A clue to the silver hair: with the engine's hair shadows switched off, it turns grey in the sun. The next version counts how often they fail."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "08:44",
+   "kind": "done",
+   "text": "The launcher no longer holds a strong PC at 30 frames a second. Older settings get one button that says so and changes it."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "09:00",
+   "kind": "found",
+   "text": "A picture feature of your card was never switched on: the one that cleans up mirrored light. A test run compares it now, off against on, in the same places."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "09:02",
+   "kind": "found",
+   "text": "A fault in how hair colours are loaded, real when the game is held at 30 frames a second. The next version repairs it. It is not proven to be the silver hair."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "09:58",
+   "kind": "found",
+   "text": "Clear reflections: signs in shop windows become readable and stone floors mirror the room. Your card could do it all along, it was never switched on. First look: no frames lost."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "09:58",
+   "kind": "done",
+   "text": "A test with all the highest picture settings: 16 % fewer frames while driving and hardly any visible difference. They stay out."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "09:58",
+   "kind": "problem",
+   "text": "The laptop itself slows down to a crawl for one second, seven times in five hours of play. A recorder now looks for the reason."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "10:33",
+   "kind": "problem",
+   "text": "Correction: please do not raise the processor power limit. In 43 test runs the game was not faster with more power. A test of the Windows power plan is running now."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "10:33",
+   "kind": "found",
+   "text": "Another project on this PC starts Linux every ten minutes. More than a third of all stutters in 5.8 hours of play fall into the few seconds around it."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "10:33",
+   "kind": "found",
+   "text": "Changing a picture setting during play makes a lamp's shadow vanish until you leave the place. It is on the repair list."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "12:04",
+   "kind": "found",
+   "text": "Found: with even processor clocks the game runs about 15 % faster in a police fight and while driving, at 60 instead of 75 watts. One test so far. The second one flies with frame generation, as you play."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "13:24",
+   "kind": "done",
+   "text": "Second full test, this time with frame generation as you play. Both tests together: police fights about 10 % faster, driving about 11 % faster, standing about 8 % faster. The slow moments in the drive got shorter too."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "13:24",
+   "kind": "found",
+   "text": "With the new power plan the graphics card sets the pace, not the processor. The card is held back by heat: 85 degrees, 140 of 175 watts."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "13:24",
+   "kind": "found",
+   "text": "Her silver hair: the game draws a box around her hair, and only hair inside it gets its shadow. After a quick turn the curls may fly out of that box. A test flight with a larger box comes next."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "14:40",
+   "kind": "problem",
+   "text": "Correction: clear reflections do cost frames as you play. Standing 48 to 41, driving 42 to 37, police fights 37 to 34 real frames a second. In one of five test runs the graphics card dropped out. So they become a choice in the launcher and stay off by default."
+  },
+  {
+   "day": "2026-12-24",
+   "at": "14:40",
+   "kind": "done",
+   "text": "Five more switches for the processor tested in four full sessions: the best gains 0.6 %. None goes in."
   }
  ],
- "next": ["Your play-test", "Measure again with a higher processor power limit, a setting on your laptop", "Next version: small speed savers and picture fixes", "Find places that show the picture fixes"],
+ "next": ["Your play-test", "Last test of the power plan, then 59 crash runs of the next version", "Next version: small speed savers and picture fixes", "Find places that show the picture fixes"],
  "needs": {
   "lead": "Two things, whenever you like.",
-  "text": "1. Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. 2. Raise the processor power limit, as described in our chat.",
+  "text": "1. Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. 2. Please leave the processor power limit as it is: more power did not make the game faster.",
   "later": "Later, after the crash runs: one administrator click and a graphics driver update."
  },
  "auto": {
   "flying": false,
-  "newest": {"kind": "single", "state": "ok", "start": "06:24", "end": "06:29"},
+  "newest": {"kind": "next", "n": 2, "scene": "Driving", "state": "ok", "start": "15:17", "end": "15:21"},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -240,7 +323,8 @@
     {"name": "Police", "fg": "off", "runs": 7, "fps": 37.6, "low": 35.8, "high": 39.2},
     {"name": "Police", "fg": "on", "runs": 7, "fps": 37.0, "low": 34.8, "high": 39.5}
    ]
-  }
+  },
+  "next": {"started": true, "states": ["ok", "ok"], "clean": 2, "void": 0, "crashed": false, "total": 59, "run_min": 3.8, "left_min": 218}
  },
- "updated": "2026-12-24T12:50:49Z"
+ "updated": "2026-12-24T21:21:45Z"
 }

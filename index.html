@@ -231,7 +231,8 @@ function head(d) {
   $('title').textContent = d.title || 'Where we are';
   $('headline').textContent = d.headline || '';
   const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {};
-  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || (cr.started && !cr.crashed && cr.clean < 59);
+  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59;
+  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || under(cr) || under(nx);
   const chip = $('chip');
   chip.hidden = false;
   chip.className = 'chip' + (a.flying ? ' on' : series ? ' mid' : '');
@@ -246,8 +247,10 @@ function glance(d) {
   const t = [];
   if (here >= 0) t.push(`<div class="tile"><b>Stage ${here + 1} of ${list.length}</b><span>${esc(list[here].name)}</span>${bar(done, list.length)}</div>`);
   if (f.factor) t.push(`<div class="tile"><b>${esc(f.factor)}×</b><span>as fast as our old engine in test flights</span>${tag(f.label)}</div>`);
-  t.push(`<div class="tile"><b>${sc.done || 0} of 16</b><span>speed screening runs finished</span>${bar(sc.done || 0, 16)}</div>`);
-  t.push(`<div class="tile"><b>${cr.clean || 0} of 59</b><span>crash runs clean${cr.crashed ? ', then ✕ a crash' : ''}</span>${bar(cr.clean || 0, 59)}</div>`);
+  const nx = a.next || {};
+  if (!nx.started) t.push(`<div class="tile"><b>${sc.done || 0} of 16</b><span>speed screening runs finished</span>${bar(sc.done || 0, 16)}</div>`);
+  t.push(`<div class="tile"><b>${cr.clean || 0} of 59</b><span>crash runs clean${cr.crashed ? ', then ✕ a crash' : ''}${nx.started ? ': your version' : ''}</span>${bar(cr.clean || 0, 59)}</div>`);
+  if (nx.started) t.push(`<div class="tile"><b>${nx.clean || 0} of 59</b><span>crash runs clean${nx.crashed ? ', then ✕ a crash' : ''}: the next version</span>${bar(nx.clean || 0, 59)}</div>`);
   $('glance').innerHTML = t.join('');
 }
 
@@ -264,8 +267,9 @@ function road(d) {
 
 function running(d) {
   const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {}, n = a.newest;
-  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || (cr.started && !cr.crashed && cr.clean < 59);
-  const what = !n ? '' : n.kind === 'screen' ? `speed screening, run ${n.n} of 16` : n.kind === 'crash' ? `crash series, run ${n.n}${n.scene ? ' (' + esc(n.scene.toLowerCase()) + ')' : ''}` : 'a single test run';
+  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59;
+  const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || under(cr) || under(nx);
+  const what = !n ? '' : n.kind === 'screen' ? `speed screening, run ${n.n} of 16` : n.kind === 'crash' || n.kind === 'next' ? `crash series${n.kind === 'next' ? ' of the next version' : ''}, run ${n.n}${n.scene ? ' (' + esc(n.scene.toLowerCase()) + ')' : ''}` : 'a single test run';
   let top, sub = '';
   if (a.flying && n && n.state === 'air') { top = `In the air: ${what}`; sub = `It started at ${esc(n.start)}.`; }
   else if (a.flying) { top = 'The next run is starting'; }
@@ -276,11 +280,18 @@ function running(d) {
   let left = '';
   if (sc.done >= 16) left = '<p>All 16 runs are finished.</p>';
   else if (sc.left_min != null) left = `<p>About <b>${span(sc.left_min)}</b> of test time left for ${rest(16 - sc.done)}, when nobody uses the PC. ${tag('e')}</p>`;
+  const screen = `<div class="sub"><h3>Speed screening: 16 runs</h3>${squares(st, 16, 's16')}
+   <div class="cnt"><span><b>${sc.done || 0} of 16</b> finished</span></div>${left}
+   <div class="leg"><span>✓ finished</span><span>▶ in the air</span><span>✕ did not finish</span><span>number: still to come</span></div></div>`;
+  const ntext = nx.crashed ? '<p><b>✕ A run of this series crashed.</b> The series stops there. The cause comes first, then a new count.</p>'
+    : nx.clean >= 59 ? '<p><b>✓ All 59 runs were clean.</b></p>'
+      : nx.left_min != null ? `<p>About <b>${span(nx.left_min)}</b> of test time left for ${rest(59 - nx.clean)}, when nobody uses the PC. ${tag('e')}</p>` : '';
+  const next = `<div class="sub"><h3>The next version: 59 crash runs in a row</h3>${squares(nx.states || [], 59, 's59')}
+   <div class="cnt"><span><b>${nx.clean || 0} of 59</b> clean</span>${nx.void ? `<span class="dim sm">${plural(nx.void, 'run')} did not count</span>` : ''}</div>${ntext}
+   <div class="leg"><span>✓ clean run</span><span>✕ crash</span><span>number: still to come</span></div></div>`;
   const one = `<div class="card"><div class="now-h${a.flying ? ' on' : ''}"><i aria-hidden="true">${a.flying ? '▶' : '❚❚'}</i><div><b>${top}</b><span class="dim sm">${sub} Seen at ${clock(d.updated)}.</span></div></div>
    ${d.now_note ? `<p>${esc(d.now_note)}</p>` : ''}
-   <div class="sub"><h3>Speed screening: 16 runs</h3>${squares(st, 16, 's16')}
-   <div class="cnt"><span><b>${sc.done || 0} of 16</b> finished</span></div>${left}
-   <div class="leg"><span>✓ finished</span><span>▶ in the air</span><span>✕ did not finish</span><span>number: still to come</span></div></div></div>`;
+   ${nx.started ? next : screen}</div>`;
   const cs = cr.states || [];
   let ctext;
   if (!cr.started) ctext = '<p class="dim">Not started. These come after the final build, best at night.</p>';
@@ -295,7 +306,7 @@ function running(d) {
       `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}<small>${plural(s.runs, 'run')}${s.runs > 1 ? `, ${s.low} to ${s.high}` : ''}</small></div><div class="fb"><i class="goal" style="left:${pct(40)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div></div>`).join('') +
       (withfg.length ? `<p class="dim sm">With frame generation on, real frames a second: ${withfg.map(s => `${esc(s.name.toLowerCase())} ${s.fps} (${plural(s.runs, 'run')})`).join(', ')}.</p>` : '') + '</div>';
   }
-  const two = `<div class="card"><h3>Crash series: 59 runs in a row</h3>${squares(cs, 59, 's59')}
+  const two = `<div class="card"><h3>${nx.started ? 'The version you play: 59 crash runs in a row' : 'Crash series: 59 runs in a row'}</h3>${squares(cs, 59, 's59')}
    <div class="cnt"><span><b>${cr.clean || 0} of 59</b> clean</span>${cr.void ? `<span class="dim sm">${plural(cr.void, 'run')} did not count</span>` : ''}</div>${ctext}
    <div class="leg"><span>✓ clean run</span><span>✕ crash</span><span>number: still to come</span></div>${fps}</div>`;
   $('now').innerHTML = one + two;
