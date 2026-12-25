@@ -1,27 +1,27 @@
 {
  "title": "Where we are",
- "headline": "The new engine is about 1.8 times as fast as our old one (measured). Your version is ready for the play-test. The next one, with a button for more speed, is in its crash runs.",
- "now_note": "Your turn: the play-test. Meanwhile the next version flies test runs while nobody uses the PC. They stop at once when you start playing. After the crash runs come about 3 hours of other tests.",
+ "headline": "You played this version for over two hours without a crash, and it is saved. The new goal is 60 real frames a second everywhere. In your session it was 40.",
+ "now_note": "Helpers work on what you named: the shadows, the big character's punch, less delay, and more speed. Test runs wait until your game is closed.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
-  "move": {"name": "Move to it", "state": "here", "note": "59 crash runs clean, three full play sessions done. Your play-test is next."},
+  "move": {"name": "Move to it", "state": "done", "note": "Done. You played it for 129 minutes without a crash."},
   "cpu": {
    "name": "Processor speed",
-   "state": "started",
-   "note": "Power button done, in the next version. Over three test flights: police fights 32 to 35, driving 36 to 41 real frames a second."
+   "state": "here",
+   "note": "New goal: 60 everywhere. Your session: 40 on average, 24 at the busiest places, 50 at the quiet ones. A first saving in the game itself is built, not tested yet."
   },
   "picture": {
    "name": "Picture",
    "state": "started",
-   "note": "Clear reflections become a choice, off by default. Her silver hair: seen once, then 1,480 close-ups, all dark."
+   "note": "You saw shadows that glitter a little. They are calm while the camera stands still, so I look for it in motion."
   },
   "smooth": {
    "name": "Smoothness",
    "state": "started",
-   "note": "Your version: no frame over a tenth of a second in 22 measured minutes. The next one: 14 in 23 minutes, while other work ran on this PC."
+   "note": "In the first seven minutes the laptop braked its processor four times for a second. That is most likely the stutter you felt. The next versions are checked for it."
   },
-  "ship": {"name": "Ship", "state": "todo", "note": "Not started. Ends with your play-test."}
+  "ship": {"name": "Ship", "state": "todo", "note": "Not started."}
  },
  "flights": {
   "label": "m",
@@ -73,7 +73,11 @@
    "label": "f",
    "note": "The chase ends every time. A gun in her hand in front of officers used to start a new one, in 2 of 2 tries with officers fighting nearby. The build now keeps the police away for 12 seconds: 0 of 2 so far. Few tries, so still a first look."
   },
-  "punch": {"name": "Plain punch", "state": "open", "note": "Still open. With empty hands, no button we tried throws a punch."},
+  "punch": {
+   "name": "Punch of the big character",
+   "state": "fixing",
+   "note": "It should punch and send cars flying with every press. In your version it only works after a second menu row, and the menu does not say so."
+  },
   "power": {
    "name": "Power button for more speed (next version)",
    "state": "works",
@@ -90,57 +94,14 @@
    "state": "fixing",
    "label": "f",
    "note": "It sometimes disappears until you leave the place. The next test changes a setting 13 times in a row."
+  },
+  "keep": {
+   "name": "The menu remembers your choices",
+   "state": "fixing",
+   "note": "You chose 2x frame generation. The next start goes back to 6x. A repair is being built."
   }
  },
  "news": [
-  {
-   "day": "2026-12-23",
-   "at": "22:38",
-   "kind": "done",
-   "text": "The build that would ship is ready and passed all its checks. The 59 crash runs have started."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "23:56",
-   "kind": "problem",
-   "text": "Our speeds from the crash runs read 1 to 1.5 percent too high until midnight, a counting mistake. The numbers here are corrected."
-  },
-  {
-   "day": "2026-12-23",
-   "at": "23:58",
-   "kind": "found",
-   "text": "The game may be held back by how fast the processor is allowed to run. We now record its speed and power in every run to find out."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "01:00",
-   "kind": "found",
-   "text": "The processor is held at about 80 watts while playing, so its fast cores run at 3.3 GHz of 5.4. We are now looking for work it does for nothing."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "01:15",
-   "kind": "found",
-   "text": "Found what each frame waits for: one stage that prepares the drawing on 6 threads, 61 to 77 percent of the frame. Now testing 8 threads."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "02:40",
-   "kind": "found",
-   "text": "8 threads on the drawing stage made that stage shorter, but not the frame. It stays at 6."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "02:58",
-   "kind": "found",
-   "text": "Proven what sets the frame rate: the game's own job threads. It has 13, a number made for the console. We are now testing 16."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "03:43",
-   "kind": "found",
-   "text": "16 job threads made frames 1.6 percent longer, so the game keeps its 13. The processor sits at its 75 watt limit, and more threads only share it."
-  },
   {
    "day": "2026-12-24",
    "at": "03:57",
@@ -332,17 +293,65 @@
    "at": "17:49",
    "kind": "done",
    "text": "A repair is ready in case changing a picture setting with frame generation on can lose the graphics card. A flight with 13 such changes decides whether the next version needs it."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "05:21",
+   "kind": "done",
+   "text": "Your play-test: 129 minutes without a crash. This version is saved on both drives, so nothing can overwrite it."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "05:21",
+   "kind": "found",
+   "text": "Your session ran at 40 real frames a second on average. At first you had 6x frame generation, then you chose 2x and kept it."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "05:21",
+   "kind": "found",
+   "text": "The stutter in your first minutes: the laptop braked its own processor to an eighth of its speed for about a second, four times. That made 22 of the 53 frames over a tenth of a second."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "05:21",
+   "kind": "problem",
+   "text": "Even with little on screen a frame takes 18 thousandths of a second, and 60 frames a second allow 17. So 60 needs less work in every scene, not only in the busy ones."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "05:21",
+   "kind": "plan",
+   "text": "Five helpers started at 04:39: less work in the engine, the shadows, the punch, less delay, and which parts of the game may stay at 30 steps a second."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "07:37",
+   "kind": "problem",
+   "text": "Corrected: that the laptop's brake was the stutter you felt is likely, not proven. The brakes themselves are measured."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "07:37",
+   "kind": "problem",
+   "text": "Only one of the five helpers has worked since 04:39. The other four were stopped by a usage limit before they began, and started again at 05:36."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "10:28",
+   "kind": "found",
+   "text": "At 60 frames a second the game moves far-away people twice as often as the console does. A switch now keeps the console's pace for them. She and everything near her stay at full pace. Not tested in the game yet."
   }
  ],
- "next": ["Your play-test", "The rest of the 59 crash runs of the next version", "Full play sessions with it: your Windows power plan against the new one", "The lamp's shadow, and 13 changes of a picture setting with frame generation on", "The lost graphics card: up to six long runs that record the reason", "After your play-test: more shader memory and a newer NVIDIA driver, both together"],
+ "next": ["Less work for the processor: the engine, and parts of the game made for 30 frames a second", "Shadows, the punch, and less delay with 2x frame generation", "One build with all of it, then 59 crash runs from the start", "Full play sessions, with your Windows power plan and with the new one", "Your next play-test"],
  "needs": {
-  "lead": "One thing to do and two questions.",
-  "text": "Play: open \"Stoked play-test\" on your desktop and press Enter at the dark screen until the game appears. Please do not update the NVIDIA driver before that, and leave the processor power limit as it is. The questions: may your other project's Linux machine wait while you play? Does the laptop lie flat on the table, or on a stand?",
-  "later": "Later, after your play-test: one administrator click for more shader memory, together with the NVIDIA driver."
+  "lead": "Three things, whenever you are back.",
+  "text": "Close the game that is still in its pause menu, so that the test runs can start. Tell me the colour of the light in the power button: it shows the cooling mode. And say when it suits you to install the newer NVIDIA driver with me, about 10 minutes.",
+  "later": "Later: one administrator click for larger memory pages, which the engine asked for and Windows refused."
  },
  "auto": {
   "flying": false,
-  "newest": {"kind": "next", "n": 27, "scene": "Walking", "state": "ok", "start": "17:53", "end": "17:56"},
+  "newest": {"kind": "next", "n": 31, "scene": "Walking", "state": "ok", "start": "18:14", "end": "18:18"},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -372,14 +381,14 @@
   },
   "next": {
    "started": true,
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
-   "clean": 27,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 31,
    "void": 0,
    "crashed": false,
    "total": 59,
    "run_min": 3.8,
-   "left_min": 122
+   "left_min": 106
   }
  },
- "updated": "2026-12-24T23:56:59Z"
+ "updated": "2026-12-25T18:07:36Z"
 }

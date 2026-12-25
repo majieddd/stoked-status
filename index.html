@@ -141,6 +141,11 @@ details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;color:var(--di
 .nx li::before{content:"";position:absolute;left:13px;top:30px;bottom:0;border-left:4px dotted var(--ring)}
 .nx li:last-child{padding-bottom:0}.nx li:last-child::before{display:none}
 .nx i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;border:2.5px dashed var(--ring);color:var(--fg)}
+.pa{display:grid;grid-template-columns:1fr repeat(4,46px);gap:4px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pa-h{border-top:0;padding:0 0 6px}.pa-h em{font-style:normal;font-size:11px;font-weight:700;color:var(--dim);text-align:center;line-height:1.2}
+.pa b{display:block;font-weight:600}.pa .sm{display:block;line-height:1.35}
+.pa>i{justify-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;border:2.5px solid var(--ring);color:var(--dim)}
+.pa>i.yes{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}.pa>i.half{border-color:var(--warn);color:var(--warn)}
 .you{border:2px solid var(--goal)}
 .lg{display:grid;gap:8px;margin-top:22px;font-size:14.5px;color:var(--dim)}
 .lg .tag{margin-left:0;margin-right:6px}
@@ -158,6 +163,8 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
  .stxt b{font-size:18px}.stxt span{font-size:15px}
  .sq.s16{grid-template-columns:repeat(8,1fr);max-width:420px}.sq.s59{grid-template-columns:repeat(15,1fr)}.q{font-size:13px}
  .fr{grid-template-columns:150px 1fr;align-items:center}
+ .wide{grid-column:1/-1}.wide .fr{grid-template-columns:240px 1fr}
+ .pa{grid-template-columns:1fr repeat(4,92px)}.pa-h em{font-size:15px}
  .wl{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
  .tl li{grid-template-columns:76px 26px 1fr}.tl li::before{left:97px}.tl .tt{font-size:15px}
  .lg{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px}
@@ -179,6 +186,9 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
 
  <h2 id="h-road">The road</h2>
  <ol class="road" id="road" aria-labelledby="h-road"></ol>
+
+ <h2 id="h-parts">In the next version</h2>
+ <div class="card" id="parts"></div>
 
  <h2 id="h-now">Running now</h2>
  <div class="g2 even" id="now"></div>
@@ -231,7 +241,7 @@ function head(d) {
   $('title').textContent = d.title || 'Where we are';
   $('headline').textContent = d.headline || '';
   const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {};
-  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59;
+  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59 && !(x === nx && d.next_stopped);
   const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || under(cr) || under(nx);
   const chip = $('chip');
   chip.hidden = false;
@@ -250,7 +260,7 @@ function glance(d) {
   const nx = a.next || {};
   if (!nx.started) t.push(`<div class="tile"><b>${sc.done || 0} of 16</b><span>speed screening runs finished</span>${bar(sc.done || 0, 16)}</div>`);
   t.push(`<div class="tile"><b>${cr.clean || 0} of 59</b><span>crash runs clean${cr.crashed ? ', then ✕ a crash' : ''}${nx.started ? ': your version' : ''}</span>${bar(cr.clean || 0, 59)}</div>`);
-  if (nx.started) t.push(`<div class="tile"><b>${nx.clean || 0} of 59</b><span>crash runs clean${nx.crashed ? ', then ✕ a crash' : ''}: the next version</span>${bar(nx.clean || 0, 59)}</div>`);
+  if (nx.started) t.push(`<div class="tile"><b>${nx.clean || 0} of 59</b><span>crash runs clean${nx.crashed ? ', then ✕ a crash' : ''}: ${d.next_stopped ? 'the build before the next one' : 'the next version'}</span>${bar(nx.clean || 0, 59)}</div>`);
   $('glance').innerHTML = t.join('');
 }
 
@@ -265,9 +275,18 @@ function road(d) {
   }).join('');
 }
 
+function parts(d) {
+  const q = d.parts || {}, M = {yes: ['✓', 'done'], half: ['◐', 'half'], no: ['', 'not yet']};
+  $('h-parts').hidden = $('parts').hidden = !(q.rows || []).length;
+  if (!(q.rows || []).length) return;
+  $('parts').innerHTML = `<div class="pa pa-h" aria-hidden="true"><span></span>${q.steps.map(x => `<em>${esc(x)}</em>`).join('')}</div>` + q.rows.map(r =>
+    `<div class="pa"><div><b>${esc(r.name)}</b><span class="dim sm">${esc(r.note)}</span></div>${r.steps.map((k, n) => { const m = M[k] || M.no; return `<i class="${M[k] ? k : 'no'}" title="${esc(q.steps[n])}: ${m[1]}">${m[0]}</i>`; }).join('')}</div>`).join('') +
+   `<div class="leg"><span>✓ done</span><span>◐ half</span><span>empty: not yet</span></div>${q.note ? `<p>${esc(q.note)}</p>` : ''}`;
+}
+
 function running(d) {
   const a = d.auto || {}, sc = a.screen || {}, cr = a.crash || {}, n = a.newest;
-  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59;
+  const nx = a.next || {}, under = x => x.started && !x.crashed && x.clean < 59 && !(x === nx && d.next_stopped);
   const series = (sc.done > 0 && sc.done < 16 && (sc.states || []).includes('none')) || under(cr) || under(nx);
   const what = !n ? '' : n.kind === 'screen' ? `speed screening, run ${n.n} of 16` : n.kind === 'crash' || n.kind === 'next' ? `crash series${n.kind === 'next' ? ' of the next version' : ''}, run ${n.n}${n.scene ? ' (' + esc(n.scene.toLowerCase()) + ')' : ''}` : 'a single test run';
   let top, sub = '';
@@ -283,10 +302,10 @@ function running(d) {
   const screen = `<div class="sub"><h3>Speed screening: 16 runs</h3>${squares(st, 16, 's16')}
    <div class="cnt"><span><b>${sc.done || 0} of 16</b> finished</span></div>${left}
    <div class="leg"><span>✓ finished</span><span>▶ in the air</span><span>✕ did not finish</span><span>number: still to come</span></div></div>`;
-  const ntext = nx.crashed ? '<p><b>✕ A run of this series crashed.</b> The series stops there. The cause comes first, then a new count.</p>'
+  const ntext = d.next_stopped ? `<p>${esc(d.next_stopped)}</p>` : nx.crashed ? '<p><b>✕ A run of this series crashed.</b> The series stops there. The cause comes first, then a new count.</p>'
     : nx.clean >= 59 ? '<p><b>✓ All 59 runs were clean.</b></p>'
       : nx.left_min != null ? `<p>About <b>${span(nx.left_min)}</b> of test time left for ${rest(59 - nx.clean)}, when nobody uses the PC. ${tag('e')}</p>` : '';
-  const next = `<div class="sub"><h3>The next version: 59 crash runs in a row</h3>${squares(nx.states || [], 59, 's59')}
+  const next = `<div class="sub"><h3>${d.next_stopped ? 'The build before the next one: crash runs' : 'The next version: 59 crash runs in a row'}</h3>${squares(nx.states || [], 59, 's59')}
    <div class="cnt"><span><b>${nx.clean || 0} of 59</b> clean</span>${nx.void ? `<span class="dim sm">${plural(nx.void, 'run')} did not count</span>` : ''}</div>${ntext}
    <div class="leg"><span>✓ clean run</span><span>✕ crash</span><span>number: still to come</span></div></div>`;
   const one = `<div class="card"><div class="now-h${a.flying ? ' on' : ''}"><i aria-hidden="true">${a.flying ? '▶' : '❚❚'}</i><div><b>${top}</b><span class="dim sm">${sub} Seen at ${clock(d.updated)}.</span></div></div>
@@ -300,10 +319,11 @@ function running(d) {
   else ctext = cr.left_min != null ? `<p>About <b>${span(cr.left_min)}</b> of test time left for ${rest(59 - cr.clean)}, when nobody uses the PC. ${tag('e')}</p>` : '';
   const rows = (cr.scenes || []).filter(s => s.fg === 'off');
   const withfg = (cr.scenes || []).filter(s => s.fg === 'on');
+  const gl = (d.play || {}).goal || 60;
   let fps = '';
   if (rows.length) {
-    fps = `<div class="sub"><h3>Frames a second in these runs</h3><div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(40)}">Goal 40</span></div></div>` + rows.map(s =>
-      `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}<small>${plural(s.runs, 'run')}${s.runs > 1 ? `, ${s.low} to ${s.high}` : ''}</small></div><div class="fb"><i class="goal" style="left:${pct(40)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div></div>`).join('') +
+    fps = `<div class="sub"><h3>Frames a second in these runs</h3><div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(gl)}">Goal ${gl}</span></div></div>` + rows.map(s =>
+      `<div class="fr"><div class="fn">${esc(s.name)} ${tag(s.runs >= 3 ? 'm' : 'f')}<small>${plural(s.runs, 'run')}${s.runs > 1 ? `, ${s.low} to ${s.high}` : ''}</small></div><div class="fb"><i class="goal" style="left:${pct(gl)}"></i><div class="bar new" style="width:${pct(s.fps)}">${s.fps}</div></div></div>`).join('') +
       (withfg.length ? `<p class="dim sm">With frame generation on, real frames a second: ${withfg.map(s => `${esc(s.name.toLowerCase())} ${s.fps} (${plural(s.runs, 'run')})`).join(', ')}.</p>` : '') + '</div>';
   }
   const two = `<div class="card"><h3>${nx.started ? 'The version you play: 59 crash runs in a row' : 'Crash series: 59 runs in a row'}</h3>${squares(cs, 59, 's59')}
@@ -316,11 +336,11 @@ function speed(d) {
   const f = d.flights || {}, p = d.play || {}, g = d.framegen || {};
   const goal = v => `<div class="fr gh"><div class="fn"></div><div class="fb"><span class="goal-l" style="left:${pct(v)}">Goal ${v}</span></div></div>`;
   const one = `<div class="card"><h3>Test flights, frames a second ${tag(f.label)}</h3>
-   <div class="swatch"><span><i class="o-fill"></i>Our old engine</span><span><i class="n-fill"></i>New engine</span></div>${goal(f.goal || 40)}` +
-   (f.rows || []).map(([name, a, b]) => `<div class="fr"><div class="fn">${esc(name)}</div><div class="fb"><i class="goal" style="left:${pct(f.goal || 40)}"></i><div class="bar old" style="width:${pct(a)}" title="Our old engine">${esc(a)}</div><div class="bar new" style="width:${pct(b)}" title="New engine">${esc(b)}</div></div></div>`).join('') +
+   <div class="swatch"><span><i class="o-fill"></i>Our old engine</span><span><i class="n-fill"></i>New engine</span></div>${goal(f.goal || 60)}` +
+   (f.rows || []).map(([name, a, b]) => `<div class="fr"><div class="fn">${esc(name)}</div><div class="fb"><i class="goal" style="left:${pct(f.goal || 60)}"></i><div class="bar old" style="width:${pct(a)}" title="Our old engine">${esc(a)}</div><div class="bar new" style="width:${pct(b)}" title="New engine">${esc(b)}</div></div></div>`).join('') +
    `<p class="dim sm">${esc(f.note)}</p></div>`;
   const rows = Object.entries(p.rows || {}).map(([, x]) => {
-    const v = (x.runs || []).filter(n => typeof n === 'number'), gl = p.goal || 40;
+    const v = (x.runs || []).filter(n => typeof n === 'number'), gl = p.goal || 60;
     if (!v.length) return `<div class="pr"><div class="ph"><span class="pn">${esc(x.name)}</span><span class="pv"><small>no run yet</small></span></div></div>`;
     const lo = Math.min(...v), hi = Math.max(...v), a = Math.round(lo), b = Math.round(hi);
     const mid = [...v].sort((m, n) => m - n)[v.length >> 1];   // the middle run decides, as the note under the chart says
@@ -336,9 +356,12 @@ function speed(d) {
     fg = `<div class="sub"><p style="margin-top:0"><b>${esc(g.text)}</b> ${tag(g.label)}</p>${boxes ? `<div class="fg" aria-hidden="true">${boxes}<em>1 real frame, ${g.shown - 1} made</em></div>` : ''}</div>`;
   }
   const two = `<div class="card"><h3>In play, frames a second ${tag(p.label)}</h3>
-   <div class="swatch"><span>● one run, new engine</span><span>◇ our old engine</span></div>${goal(p.goal || 40)}${rows}
+   <div class="swatch"><span>● one run, new engine</span><span>◇ our old engine</span></div>${goal(p.goal || 60)}${rows}
    <p class="dim sm">${esc(p.note)}</p>${fg}</div>`;
-  $('speed').innerHTML = one + two;
+  const u = d.session || {};
+  const mine = (u.rows || []).length ? `<div class="card wide"><h3>${esc(u.name)} ${tag(u.label)}</h3>${goal(u.goal || 60)}` +
+   u.rows.map(([name, v, small]) => `<div class="fr"><div class="fn">${esc(name)}<small>${esc(small)}</small></div><div class="fb"><i class="goal" style="left:${pct(u.goal || 60)}"></i><div class="bar new" style="width:${pct(v)}">${esc(v)}</div></div></div>`).join('') + `<p class="dim sm">${esc(u.note)}</p></div>` : '';
+  $('speed').innerHTML = mine + one + two;
 }
 
 function crashes(d) {
@@ -407,7 +430,7 @@ function tick() {
 
 function render(d) {
   $('all').hidden = false;
-  [head, glance, road, running, speed, crashes, works, timeline, you].forEach(part => {
+  [head, glance, road, parts, running, speed, crashes, works, timeline, you].forEach(part => {
     try { part(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
   });
 }
