@@ -1,0 +1,3504 @@
+{
+ "title": "Where we are",
+ "headline": "The next version is ready for you, with its own icon on the desktop. It passed 59 crash runs and eight full play sessions. New in it: the monster's punch sends cars flying, frames are 3 to 5 percent shorter, and the slow first minutes after a new version are mostly gone. The goal is 60 real frames a second everywhere. It now reaches 45 in the police fight and 50 to 58 in the other scenes.",
+ "now_note": "In the air: a count of the work the game does for people and cars nobody sees. Then the last two flights for the picture improvements. A new test version with the work of six helpers is being built. Tests stop at once when you open the launcher.",
+ "road": {
+  "learn": {"name": "Learn", "state": "done", "note": "Done"},
+  "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
+  "move": {"name": "Move to it", "state": "done", "note": "Done. You played it for 129 minutes without a crash."},
+  "cpu": {
+   "name": "Processor speed",
+   "state": "here",
+   "note": "Goal: 60 real frames everywhere. The next version with the new power plan reaches 58 at the calm police station, 56 standing, 52 walking, 50 driving and 45 in a five-star police fight. The steps we have in hand could make frames about 7 percent shorter together. That is an estimate, none of it is proven yet. It would mean 60 standing and at the station, 58 walking, 54 driving and about 49 in the fight. For 60 in the five-star fight I know no way yet."
+  },
+  "picture": {
+   "name": "Picture",
+   "state": "started",
+   "note": "Cause found: where light changes fast, such as between her legs, some patches keep the old light while their neighbours already take the new. The best repairs so far take away about 4 in 10 of the dark spots, measured over 40 walks today. Two of them together bring no more than one. What is left shows for a single picture. The next repair smooths exactly that, and it needs a new test version."
+  },
+  "smooth": {
+   "name": "Smoothness",
+   "state": "started",
+   "note": "In eight full play sessions no measured frame took longer than 50 milliseconds. The slow minutes after a new version are repaired in the next version. Open: your controller lost its connection six times, and the repair for that comes one version later."
+  },
+  "ship": {"name": "Ship", "state": "todo", "note": "Not started."}
+ },
+ "flights": {
+  "label": "m",
+  "goal": 60,
+  "rows": [["Road by the sea", 38.2, 59.9], ["Downtown", 24.6, 44.5], ["Coast", 27.5, 50.5], ["Harbour town", 24.6, 48.7], ["House", 27.5, 48.2]],
+  "note": "Test flights that nobody plays: the camera flies a fixed route. Middle of 3 runs each. The road by the sea is capped at 60. All together: about 1.8 times as fast.",
+  "factor": 1.8
+ },
+ "play": {
+  "label": "m",
+  "goal": 60,
+  "rows": {
+   "standing": {"name": "Standing", "old": 26, "runs": [55.9, 55.6, 55.0]},
+   "walking": {"name": "Walking", "old": null, "runs": [51.2, 55.0, 52.3]},
+   "driving": {"name": "Driving", "old": 21, "runs": [50.4, 48.8, 50.0]},
+   "calm": {"name": "Police station, calm", "old": 26, "runs": [57.6, 55.7, 60.0]},
+   "police": {
+    "name": "Police fight, five stars",
+    "old": 25,
+    "runs": [44.9, 43.3, 49.2],
+    "note": "It depends on where you look. Facing the open street costs more than facing a wall."
+   }
+  },
+  "note": "The next version with the new power plan, frame generation off: three full play sessions of ten minutes. The middle of the three counts."
+ },
+ "framegen": {"label": "m", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
+ "crashtest": {
+  "label": "m",
+  "intro": "The game used to lose the graphics card and die. We made that happen on purpose, in a test that overloads the PC.",
+  "without": {"name": "Without our repair", "died": 6, "of": 6},
+  "with": {"name": "With our repair", "died": 0, "of": 6},
+  "note": "The repair is on by default now.",
+  "proof": "Done: 59 short runs in a row, 59 clean. That means fewer than 1 crash in 20 runs, with 95 % confidence.",
+  "proof_label": "m"
+ },
+ "works": {
+  "menu": {"name": "Extra menu", "state": "works"},
+  "teleport": {"name": "Teleport", "state": "works"},
+  "invincible": {"name": "Invincible", "state": "works"},
+  "weather": {"name": "Time of day and weather", "state": "works"},
+  "character": {"name": "Changing the character", "state": "works"},
+  "autodrive": {"name": "Auto drive", "state": "works"},
+  "walk": {"name": "Walking to a place", "state": "open", "note": "She walks, but never reached the place in four tries. Walking with the forward key works."},
+  "launcher": {"name": "Launcher with preparation and saves", "state": "works"},
+  "framegen": {"name": "Frame generation", "state": "works"},
+  "police": {
+   "name": "\"Clear wanted level\" and \"Police off\"",
+   "state": "fixing",
+   "label": "f",
+   "note": "The chase ends every time. A gun in her hand in front of officers used to start a new one, in 2 of 2 tries with officers fighting nearby. The build now keeps the police away for 12 seconds: 0 of 2 so far. Few tries, so still a first look."
+  },
+  "punch": {
+   "name": "Punch of the big character",
+   "state": "works",
+   "note": "Done and shown in the game: every attack press swings, the arm lands with the hit, and cars fly. It comes with the next version."
+  },
+  "power": {
+   "name": "Power button for more speed (next version)",
+   "state": "works",
+   "label": "m",
+   "note": "Tested in three full play sessions: 8 to 10 percent shorter frames in a police fight, while driving and standing. Your own plan came back every time. Off until you press it."
+  },
+  "reflections": {
+   "name": "Clear reflections (next version)",
+   "state": "fixing",
+   "note": "Shop signs become readable, but at 7 to 16 % fewer frames, and the graphics card dropped out once in five runs. Your choice, off by default."
+  },
+  "lamp": {
+   "name": "Lamp shadow after changing a picture setting",
+   "state": "fixing",
+   "label": "f",
+   "note": "It sometimes disappears until you leave the place. The next test changes a setting 13 times in a row."
+  },
+  "keep": {
+   "name": "The menu remembers your choices",
+   "state": "fixing",
+   "note": "Built: what you pick in the menu is still there at the next start. The launcher shows it and can take it back. Not tried in the game yet."
+  }
+ },
+ "news": [
+  {
+   "day": "2026-12-26",
+   "at": "01:22",
+   "kind": "found",
+   "text": "Twelve runs on driver settings are done. Letting the laptop switch the screen to the NVIDIA chip made the parked street a third slower, so that is out. The two hidden settings change nothing."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "01:24",
+   "kind": "done",
+   "text": "One speed repair is proven: frames are 3 to 5 percent shorter with the same picture. Two other ideas did not help and stay off."
+  },
+  {"day": "2026-12-26", "at": "01:36", "kind": "found", "text": "The test for less delay with 2x frame generation shows no difference. It stays off."},
+  {
+   "day": "2026-12-26",
+   "at": "02:13",
+   "kind": "done",
+   "text": "The slow first minutes after a new version are repaired. While driving, frames are 11 percent shorter in that time, 20 percent in the first minute."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "02:52",
+   "kind": "found",
+   "text": "About the glittering shadows: please check them on foot, not in the car. While driving I count more flicker without frame generation than with it, so the car tells us nothing."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "05:43",
+   "kind": "found",
+   "text": "Your build and the new one, filmed on the same four walks by night and day: same picture, shadows whole in both. I was wrong that 2x frame generation explains the glitter everywhere: it only shows on grass."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "07:32",
+   "kind": "done",
+   "text": "The next version passed its 59 crash runs, all clean. One more run did not count, because another test of mine got in its way."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "07:36",
+   "kind": "found",
+   "text": "With the new power plan the game was faster in all eight comparisons of the crash runs, by 6 to 15 percent. The play sessions running now measure it properly."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "07:37",
+   "kind": "problem",
+   "text": "Correction about the shadows: my test only finds single flickering points. Whole patches that vanish for a moment slip through it. Other teams found three faults that can cause exactly that, and our engine may have them too. I test them next."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "09:16",
+   "kind": "done",
+   "text": "The play sessions are done. With the new power plan: 8 percent shorter frames in a five-star police fight, 10 percent while driving. The fight runs at 45 frames a second, so the old goal of 40 is met."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "08:33",
+   "kind": "found",
+   "text": "I think I found your glittering shadows. At every step, where one leg uncovers the other, the shadow on it breaks into dark flakes for a moment. My earlier test could not see it, because it skips everything that moves."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "10:28",
+   "kind": "found",
+   "text": "Correction: seven other settings were tried against the flakes, not eleven. Four were surely on and do not help: two newer upscaler models, Ray Reconstruction and full resolution. The best quality settings of the game itself, set from the start, do not help either."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "09:35",
+   "kind": "done",
+   "text": "The next version has its own icon on your desktop: \"Stoked next version\". Your current version and its save stay as they are."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "09:25",
+   "kind": "found",
+   "text": "Your controller lost its cable connection six times during your play-test, for one to ten seconds. Windows logged it too. Each time the picture stuttered for half a second. Please try another cable or USB port."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "10:19",
+   "kind": "found",
+   "text": "Two suspected causes of the dark flakes are ruled out: six flights of ten equal walks each, and the flakes stay the same."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "10:45",
+   "kind": "found",
+   "text": "The upscaler is not to blame for the dark spots: they are there with DLSS, with FSR, with XeSS and without any of them. They are in the game's own shading, as if a shadow was drawn for only every second pixel and not smoothed yet."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "11:10",
+   "kind": "found",
+   "text": "The step that makes the dark spots is found. The game works out the soft shadow between two surfaces for only every second pixel, from few samples, and shows those pixels raw. It is a weakness of the game itself, not a fault of our engine. A first repair is being tested."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "11:50",
+   "kind": "found",
+   "text": "The first repair for the dark spots was too weak: only 15 to 20 % fewer. But it showed the real reason. The game decides patch by patch whether to keep the old light, and it decides from noisy values. The second repair calms those values before the decision."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "12:50",
+   "kind": "found",
+   "text": "The second repair for the dark spots works, but only by a quarter: 19 walks, repaired and unrepaired in turns. The dots that are left come from the light itself, which the game picks at random for every pixel. The third repair calms that light too. A side effect was found as well: thin edges of buildings change by a hair in a still picture. The next version leaves those alone."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:24",
+   "kind": "found",
+   "text": "Two speed ideas are closed. Coarser cars and wrecks give nothing, and there are no tiny objects to leave out. One worry is gone as well: the sun and its shadows were there in all 46 daytime starts we filmed."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:28",
+   "kind": "problem",
+   "text": "The third repair for the dark spots stayed off in its first test flight, because it did not find the picture it needs. The log said so, so nothing was read wrongly. It is repaired and being built again."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:44",
+   "kind": "problem",
+   "text": "The third repair for the dark spots made the test game lose the graphics card. That was my mistake: it wrote the light in a form the card cannot write. Your versions do not contain this repair. It is corrected, a new test checks for exactly this, and the next build is running."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:09",
+   "kind": "plan",
+   "text": "A big search for new ideas has started: your three links, your bookmarks since 10 December, and a whole hub with 1,367 projects. Nine helpers read the sources. Rule for every idea: more frames with the same picture, a better picture for little cost, or both. Everything else is dropped."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:01",
+   "kind": "found",
+   "text": "One suspect for the stutter in your first minutes is ruled out. A background job that loads shaders took 33 seconds in your session, and only one long frame fell into it. Most came after it, up to minute 6."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:56",
+   "kind": "plan",
+   "text": "The search for new ideas is done: 236 sources, 72 ideas that pass your filter. 21 are open in the new test plan below, 8 builders are at work on them. Every source is in the new list, with what we took from it."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:58",
+   "kind": "found",
+   "text": "One new speed step froze the game twice in our tests, as soon as the city was there. It is out. It was never in a version of yours."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:00",
+   "kind": "found",
+   "text": "Dark spots: calming the light even more did not help further. A helper found why: the game compares brightness in only 4 to 8 steps before it decides. The next repair starts there."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:05",
+   "kind": "found",
+   "text": "The first flight with four picture improvements lost the graphics card. Not because of them: our own builders had used up the memory Windows can give out. Builds and flights now take turns."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:07",
+   "kind": "found",
+   "text": "The best find for the picture came last: a project we did not know has a small change that fits our dark spots exactly. It leaves out one coarse comparison and costs nothing. It is being built for our version now."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:22",
+   "kind": "found",
+   "text": "Correction: only six of the seven picture improvements are being tested right now. The seventh, finer bounced light, was set in the wrong row of a table and did nothing. It flies again on its own after this set."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:24",
+   "kind": "plan",
+   "text": "A find that had been on no plan: every picture of a video on TVs and billboards is copied twice. In your long session that took about 0.9 ms of every frame. The test for it comes when the PC is quiet."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:30",
+   "kind": "plan",
+   "text": "The new idea against the dark spots is in the air. First result at about a quarter to four."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "15:50",
+   "kind": "problem",
+   "text": "The first try of the new idea against the dark spots does not count: its control test went wrong. In the few films we have, the dark patches are gone, so it is repeated properly in the next test version."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "16:06",
+   "kind": "found",
+   "text": "Two of the four flights for the picture improvements are read. In scenes that stand still we see no difference so far, not even in a mirror image in a glass door. Two more flights decide."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "16:05",
+   "kind": "found",
+   "text": "Found out why the control test of the dark spots went wrong: our tool read a few numbers from the wrong place. Repaired, and the test is repeated now."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "16:18",
+   "kind": "found",
+   "text": "The last unread part of the source hunt is done: 263 sources, 85 ideas that pass your filter. One of the six new ideas needs no build and is on the test plan: leaving out pictures that our engine wipes for nothing."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "16:30",
+   "kind": "found",
+   "text": "Correction: the new idea against the dark spots is a help, not the cure. I had written that the patches are gone, from only three films. The repeated test with 20 walks shows about a quarter fewer. The next step limits how fast a single patch may change."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "17:00",
+   "kind": "found",
+   "text": "Dark spots: two stronger repairs each take away about 4 in 10 of them, measured over 10 walks each. In the pictures they mend different halves of the fault. Together they fly next."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "17:16",
+   "kind": "found",
+   "text": "Dark spots: the two best repairs together take away no more than one alone, about 4 in 10. I had expected more than half. What is left shows for one single picture. The next repair smooths exactly that one."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "17:22",
+   "kind": "found",
+   "text": "Correction: a new way of drawing would not bring 60 frames in the police chase. I had called it the big step. Worked out from our own measurements it gives 47 to 48 frames there, 52 at best, because most of the work is the game itself. You do not need to decide anything about it now."
+  }
+ ],
+ "next": ["Your play-test of the next version, whenever you like", "A count of the work the game does for things nobody sees, on its way now", "A new test version with seven small processor savers and eight picture repairs", "Dark spots: a repair for the single picture that is left"],
+ "needs": {
+  "lead": "Two things.",
+  "text": "Before tonight: Windows wants to restart this PC by itself to install updates. That would end the tests of the night, so please pick a time in its notice. And play the next version when you like; where shadows glitter, press F6 and choose SAVE SCREENSHOT. The question about a new way of drawing is off the table for now: worked out for this PC it brings too little.",
+  "later": "Later: restart your internet router once, because this PC sends very slowly and that stops my helpers. And one administrator click for larger memory pages."
+ },
+ "next_stopped": "",
+ "parts": {
+  "steps": ["Cause", "Built", "Checked", "In game"],
+  "rows": [
+   {
+    "name": "The monster's punch",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Done and shown in the game. Every press gives a visible swing, the arm lands with the hit, cars fly 13 to 34 metres, and his own blast no longer hurts him. It comes with the next build."
+   },
+   {
+    "name": "The menu remembers your choices",
+    "steps": ["yes", "yes", "yes", "no"],
+    "note": "Your 2x frame generation is still there at the next start. The launcher shows it and can take it back."
+   },
+   {
+    "name": "Shadows that glitter",
+    "steps": ["half", "yes", "yes", "no"],
+    "note": "Cause found: where the soft shadow between two surfaces changes fast, some patches keep the old light while their neighbours already take the new. The second repair removes a quarter of the dark spots. Not enough yet; the third is being built."
+   },
+   {
+    "name": "Less delay with 2x frame generation",
+    "steps": ["half", "yes", "yes", "no"],
+    "note": "Tested tonight: 1 millisecond more or less, which is nothing. It stays switched off. What shortens the delay is more real frames."
+   },
+   {
+    "name": "Faster reading in the engine",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Proven in 13 runs: frames are 3 to 5 percent shorter, with the same picture. It comes with the next build."
+   },
+   {"name": "Less repeated work in the engine", "steps": ["yes", "yes", "yes", "no"], "note": "13 runs show no clear gain. It stays switched off."},
+   {"name": "Far-away people at the console's pace", "steps": ["yes", "yes", "yes", "no"], "note": "13 runs show no gain. It stays switched off."},
+   {
+    "name": "Stutter at the start",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Proven on a fresh copy of the game: while driving, frames are 11 percent shorter in the first minutes after a new version, 20 percent in the very first one. It comes with the next build."
+   }
+  ],
+  "note": "What is finished here comes with the next version, which has passed its 59 crash runs."
+ },
+ "plan": {
+  "lead": "Every idea passed your filter: more frames with the same picture, or a better picture for little cost. Each one gets a prediction first, then a test that can prove it wrong.",
+  "rows": [
+   {
+    "name": "Dark spots: one coarse comparison left out",
+    "kind": "picture",
+    "why": "Before it keeps old light, the game compares brightness in only 4 to 8 steps. Where a step flips, old and new light stand side by side. A project we did not know leaves out exactly this.",
+    "expect": [0, 0.1],
+    "unit": "ms",
+    "expect_text": "about 4 in 10 fewer spots, measured; hoped for was half",
+    "label": "e",
+    "how": "measured today. Together with the one below it is no better, so what is left has another cause: the raw first value of a point",
+    "state": "next",
+    "from": "P19"
+   },
+   {
+    "name": "Reflections at the game's best level",
+    "kind": "picture",
+    "why": "Today one ray serves two points. The console's own best level is there, just never used.",
+    "expect": [0.4, 1.2],
+    "unit": "ms",
+    "expect_text": "signs in night glass easier to read",
+    "label": "e",
+    "how": "flying now",
+    "state": "running",
+    "from": "V4, P9"
+   },
+   {
+    "name": "Textures loaded for your screen",
+    "kind": "picture",
+    "why": "The game loads them for the small picture it draws, not for the large one you see, and holds back above 100 km/h.",
+    "expect": [0, 0.2],
+    "unit": "ms",
+    "expect_text": "sharper signs and fronts at middle distance",
+    "label": "e",
+    "how": "flying now",
+    "state": "running",
+    "from": "V3, V4"
+   },
+   {
+    "name": "Far shadows for every point of the picture",
+    "kind": "picture",
+    "why": "Today only every fourth point is worked out, the rest is guessed from earlier frames. That fails while you drive.",
+    "expect": [0.2, 0.55],
+    "unit": "ms",
+    "expect_text": "calmer far shadows while driving",
+    "label": "e",
+    "how": "flying now",
+    "state": "running",
+    "from": "N7, V4"
+   },
+   {
+    "name": "Moon and window shadows at full size",
+    "kind": "picture",
+    "why": "At night and indoors the game halves the map its shadows are drawn on.",
+    "expect": [0.1, 0.3],
+    "unit": "ms",
+    "expect_text": "calmer shadow edges at night",
+    "label": "e",
+    "how": "flying now",
+    "state": "running",
+    "from": "P11, V2"
+   },
+   {
+    "name": "Aiming no longer loads the whole street",
+    "kind": "faster",
+    "why": "Another project found that aiming makes the game draw things farther away. Our first two looks do not show that: while she aims, there is 4 to 5 % less to draw, not more.",
+    "expect": [0, 3],
+    "unit": "%",
+    "expect_text": "probably little; the comparison decides",
+    "label": "l",
+    "how": "the last of the four picture flights today compares it",
+    "state": "running",
+    "from": "A2, B2"
+   },
+   {
+    "name": "The small shifts for sharper pictures, in step",
+    "kind": "picture",
+    "why": "DLSS builds its picture from small shifts that repeat every so many pictures. Another project changes how many.",
+    "expect": [0, 0],
+    "unit": "ms",
+    "expect_text": "nothing: the game already uses the number that is right for our picture size",
+    "label": "m",
+    "how": "worked out from a test flight today",
+    "state": "no gain",
+    "from": "P19"
+   },
+   {
+    "name": "Bounced light measured four times as closely",
+    "kind": "picture",
+    "why": "A coarse grid makes edges under roofs and awnings flicker.",
+    "expect": [0.2, 0.6],
+    "unit": "ms",
+    "expect_text": "half the flicker at such edges",
+    "label": "e",
+    "how": "the first try changed the wrong row of a table and did nothing; flies again after the set in the air",
+    "state": "next",
+    "from": "G1"
+   },
+   {
+    "name": "Four small savings in our own engine",
+    "kind": "faster",
+    "why": "Sounds decoded once instead of twice, the keyboard asked less often, shared data counted once, notes kept where they are warm.",
+    "expect": [2, 5],
+    "unit": "%",
+    "expect_text": "3 to 5 % less processor work",
+    "label": "e",
+    "how": "being built, then one flight with all four on and off in turns",
+    "state": "waiting",
+    "from": "B8, V2"
+   },
+   {
+    "name": "Leave out light jobs for materials no ray hits",
+    "kind": "faster",
+    "why": "Every frame about 700 small jobs ask \"did a ray hit this kind of material?\". Most answers are probably no. Found by us, in no other project.",
+    "expect": [1.5, 3],
+    "unit": "%",
+    "expect_text": "up to 3 % less processor work",
+    "label": "e",
+    "how": "being built: first a count of the empty ones",
+    "state": "waiting",
+    "from": "ours"
+   },
+   {
+    "name": "Pictures wiped before anybody needs it",
+    "kind": "faster",
+    "why": "Our engine wipes about 55 pictures to black in every frame before the game uses them again. On this card most of them may not need it.",
+    "expect": [0.2, 0.7],
+    "unit": "ms",
+    "expect_text": "0.2 to 0.7 ms less work for the graphics card; it helps when the card is the limit, as with frame generation",
+    "label": "e",
+    "how": "needs no build: one flight without any of them shows the most it can bring",
+    "state": "next",
+    "from": "V19"
+   },
+   {
+    "name": "Videos on TVs and billboards copied once, not twice",
+    "kind": "faster",
+    "why": "Every picture of a video in the city is copied twice before the card gets it. In your long session that took about 0.9 ms of every frame, on one of the game's threads.",
+    "expect": [0.2, 4],
+    "unit": "%",
+    "expect_text": "up to 1 ms, if that thread sets the pace",
+    "label": "e",
+    "how": "first a flight without any videos: it shows the most this can bring, and needs no build",
+    "state": "next",
+    "from": "B2"
+   },
+   {
+    "name": "The game's own hottest functions, written anew",
+    "kind": "faster",
+    "why": "Another project rewrote them with the same result. They cover two thirds of the hottest places in the game's own code.",
+    "expect": [0.5, 2],
+    "unit": "%",
+    "expect_text": "0.5 to 2 %",
+    "label": "e",
+    "how": "the first four parts are built and checked against the game's own results; they come with the test version after the next",
+    "state": "waiting",
+    "from": "A3"
+   },
+   {
+    "name": "Dark spots: four looks a point, not one",
+    "kind": "picture",
+    "why": "The shading between surfaces is worked out from one random look a point. Four calm it at the source.",
+    "expect": [0.06, 0.3],
+    "unit": "ms",
+    "expect_text": "a help beside the one above: together with the first form of it about 4 in 10 fewer, measured",
+    "label": "m",
+    "how": "measured together: no more than one of them alone",
+    "state": "no gain",
+    "from": "V3, V30"
+   },
+   {
+    "name": "Rest for people and cars nobody sees",
+    "kind": "faster",
+    "why": "People behind your back and parked cars update less often, and at once in full when they matter.",
+    "expect": [0.5, 2.5],
+    "unit": "%",
+    "expect_text": "0.5 to 2.5 %, less than hoped: the game itself already rests much of it",
+    "label": "e",
+    "how": "built; the flight that counts how much there is to save is on its way",
+    "state": "running",
+    "from": "A3, V3"
+   },
+   {
+    "name": "Four times the rays for glass",
+    "kind": "picture",
+    "why": "Windows get one ray for 16 points, everything else one for four.",
+    "expect": [0.05, 0.3],
+    "unit": "ms",
+    "expect_text": "less crawling in shop fronts",
+    "label": "e",
+    "how": "after the reflections test",
+    "state": "next",
+    "from": "P19"
+   },
+   {
+    "name": "Far trees as sharp as the rest, and no pop-up",
+    "kind": "picture",
+    "why": "Far trees miss the sharpening everything else gets, and full trees come in close to the car.",
+    "expect": [0, 0.4],
+    "unit": "ms",
+    "expect_text": "clearer tree lines, fewer trees that appear",
+    "label": "e",
+    "how": "being built",
+    "state": "waiting",
+    "from": "A3, P13"
+   },
+   {
+    "name": "The game's own table of picture numbers",
+    "kind": "picture",
+    "why": "About 57 named numbers for light, haze and shading. Once open, many small improvements need no build.",
+    "expect": null,
+    "unit": "ms",
+    "expect_text": "opens the way for many small tests",
+    "label": "e",
+    "how": "being built",
+    "state": "waiting",
+    "from": "B12"
+   },
+   {
+    "name": "Writing on vans and slanted walls stays sharp",
+    "kind": "picture",
+    "why": "Some surfaces are read with a simple filter that smears at an angle.",
+    "expect": [0.4, 1.0],
+    "unit": "ms",
+    "expect_text": "clear lettering from the side",
+    "label": "e",
+    "how": "being built",
+    "state": "waiting",
+    "from": "V3, B4"
+   },
+   {
+    "name": "Soft sun shadow edges for every point",
+    "kind": "picture",
+    "why": "Today every second point copies its neighbour.",
+    "expect": [0, 0.1],
+    "unit": "ms",
+    "expect_text": "a third less flicker in soft shadow edges",
+    "label": "e",
+    "how": "being built",
+    "state": "waiting",
+    "from": "P14"
+   },
+   {
+    "name": "Things in mirrors keep their colour",
+    "kind": "picture",
+    "why": "Now and then an object in a mirror flashes in another colour for one picture, because its colour is read past the end of a list.",
+    "expect": [0, 0],
+    "unit": "ms",
+    "expect_text": "no more flashes; at most 0.3 % of processor work",
+    "label": "e",
+    "how": "in the next round of builds",
+    "state": "waiting",
+    "from": "P12, B3"
+   },
+   {
+    "name": "Six small repairs",
+    "kind": "picture",
+    "why": "Black squares in sunlight, wrong colours in far windows, a jump in brightness with the phone, grain in bounced light, haze too wide, foam that smears.",
+    "expect": [0, 0.3],
+    "unit": "ms",
+    "expect_text": "each one small, together a cleaner picture",
+    "label": "e",
+    "how": "being built, one switch each",
+    "state": "waiting",
+    "from": "B7, G1, V4, P14"
+   },
+   {
+    "name": "Locks nobody waits for",
+    "kind": "faster",
+    "why": "Our engine locks its lists even where only one thread ever uses them. Each lock costs a little time.",
+    "expect": [1, 1.5],
+    "unit": "%",
+    "expect_text": "1 to 1.5 %",
+    "label": "e",
+    "how": "first a count: how much of the time goes there?",
+    "state": "next",
+    "from": "P19"
+   },
+   {
+    "name": "Ask memory a moment earlier",
+    "kind": "faster",
+    "why": "The processor waits less when the next data is already on its way.",
+    "expect": [0.3, 0.7],
+    "unit": "%",
+    "expect_text": "about 0.5 %",
+    "label": "l",
+    "how": "measured in play today: one of two parts works",
+    "state": "running",
+    "from": "V2"
+   },
+   {
+    "name": "No black walls in reflections",
+    "kind": "picture",
+    "why": "A mirrored wall turns black when its eight light points all miss.",
+    "expect": [0, 0.1],
+    "unit": "ms",
+    "expect_text": "half the black patches in glass",
+    "label": "e",
+    "how": "first a look at films we have",
+    "state": "next",
+    "from": "A3"
+   },
+   {
+    "name": "Calm glow around far lamps",
+    "kind": "picture",
+    "why": "Single bright points make the glow jump from frame to frame at night.",
+    "expect": [0, 0.05],
+    "unit": "ms",
+    "expect_text": "three quarters fewer jumps",
+    "label": "e",
+    "how": "after the ones above",
+    "state": "next",
+    "from": "A3"
+   },
+   {
+    "name": "Send only memory that really changed",
+    "kind": "faster",
+    "why": "The game marks large buffers as new every frame, although little in them differs.",
+    "expect": [0.5, 1],
+    "unit": "%",
+    "expect_text": "0.5 to 1 %",
+    "label": "e",
+    "how": "first a count from one log line, no build",
+    "state": "next",
+    "from": "V28"
+   },
+   {
+    "name": "Draw the game directly instead of translating it",
+    "kind": "faster",
+    "why": "Others got from 59 to 65 frames with it. Worked out for this PC it brings less, because the game's own work stays as it is.",
+    "expect": [0, 9],
+    "unit": "%",
+    "expect_text": "about 5 % is most likely. That is 47 to 48 frames in the chase, and 52 at best",
+    "label": "e",
+    "how": "the plan for a separate test is ready; it waits until our own steps are measured",
+    "state": "waiting",
+    "from": "V5, N7, V3"
+   },
+   {
+    "name": "Look less often for textures to load",
+    "kind": "faster",
+    "why": "Worked in the menu, but the game froze twice as soon as the city was there.",
+    "expect": null,
+    "unit": "%",
+    "expect_text": "withdrawn",
+    "label": "m",
+    "how": "two flights, both froze",
+    "state": "lost",
+    "from": "V2"
+   },
+   {
+    "name": "Dark spots: calm the light before the decision",
+    "kind": "picture",
+    "why": "Four ways tried, the best took away a quarter of the spots. Not enough to ship.",
+    "expect": null,
+    "unit": "ms",
+    "expect_text": "a quarter fewer, half was the bar",
+    "label": "m",
+    "how": "39 walks measured",
+    "state": "no gain",
+    "from": "ours"
+   },
+   {
+    "name": "Leave out things smaller than a point",
+    "kind": "faster",
+    "why": "There are none: 0 of about 1,900 in every scene.",
+    "expect": null,
+    "unit": "%",
+    "expect_text": "nothing to win",
+    "label": "m",
+    "how": "counted in play",
+    "state": "no gain",
+    "from": "V2"
+   },
+   {
+    "name": "Fewer details on far cars",
+    "kind": "faster",
+    "why": "Made no measurable difference here, and pieces of wrecks went missing.",
+    "expect": null,
+    "unit": "%",
+    "expect_text": "nothing to win",
+    "label": "m",
+    "how": "42 turns in one flight",
+    "state": "no gain",
+    "from": "V3"
+   }
+  ],
+  "note": "All ranges are estimates until a flight has measured them. The codes name the source, see the list further down."
+ },
+ "sources": {
+  "lead": "Everything we looked at so far, in groups. Most of it brings nothing new, and that is a result too.",
+  "counts": {"looked_at": 263, "active": 127, "took_from": 70, "being_tested": 27},
+  "groups": [
+   {
+    "name": "Our base and its family",
+    "note": "What our own engine is built on, and builds of the same line. Their repairs fit ours best.",
+    "rows": [
+     {
+      "code": "B2",
+      "good": "The base we stay on: complete, readable, and many users call it calmer than 0.9.",
+      "notes": "",
+      "took": "The whole engine () and 27 of its open proposals: repairs for reflections in glass, far trees, dots in sun shadows and lamp shadows, sharper textures, a sharp window on scaled screens, one crash repair from its second home.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "quiet"
+     },
+     {
+      "code": "B3",
+      "good": "The busiest project of the family: hundreds of small repairs a day, each with a clear text about what was wrong and why.",
+      "notes": "Most of its speed work is already in our engine under other names. Its newest repairs to light, shadows and night scenes are worth testing.",
+      "took": "Half of our crash repair (the picture waits for the right queue). Also its shimmer calmer for shadows, tested and left off, and more room for textures, ready in the test version and off.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "B4",
+      "good": "Explains causes of lost graphics cards better than most and writes its measurements down.",
+      "notes": "It cannot repeat many of the crashes it repairs, so its repairs are good guesses. Strong on Linux and other cards too.",
+      "took": "A warning light for one memory pool of the game; it lit seven times in your 129-minute session (measured).",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "B5",
+      "good": "The version our own base grew out of; it lists where each part came from.",
+      "notes": "It has stood still since 16 December. Its last changes are for AMD and Intel cards and for HDR, and everything else went into our base.",
+      "took": "Everything our base inherited from it; nothing taken directly.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "B6",
+      "good": "Knows many places where the game itself can crash.",
+      "notes": "Its repairs for shadows, clouds, trees and reflections are all in our base. The rest is radio, menus and pads.",
+      "took": "It is the origin of the ten crash guards in our version.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "B7",
+      "good": "Has the sun square repair and the lighting order repairs already fitted to our base.",
+      "notes": "Looked at only for these two repairs. Because it is the same engine as our base, its ratings show how much such ratings scatter: shadows 0.77 against 0.88.",
+      "took": "Many of the same repairs, taken from the original authors.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "B9",
+      "good": "Source of two ideas others took over: drawing shadow maps in another way and copying less data.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "B10",
+      "good": "Many features in one launcher.",
+      "notes": "The author has moved on to the native version. Four good repairs by another player wait there unanswered; one brings back a character's body that is missing in mirrors after a change of settings.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "B11",
+      "good": "The first version of its family; nearly everything of today goes back to it.",
+      "notes": "Taken down on 16 December. Only of interest as history.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "B12",
+      "good": "A speed fork of our own base that opened the game's hidden table of picture numbers.",
+      "notes": "+5.9 % on an RTX 5070 with an unchanged picture, by its own table. The table is used there to lower quality; we would use it to repair the picture.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "B13",
+      "good": "A complete copy of B3 with its newest merges.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "B14",
+      "good": "Our base with less video memory.",
+      "notes": "For 6 GB cards.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "NVIDIA versions",
+    "note": "Other whole versions that run on your kind of card. Good for comparing pictures and speed.",
+    "rows": [
+     {
+      "code": "B1",
+      "good": "Collects good parts of other versions, each with its own switch.",
+      "notes": "Its newest speed parts come from our own base. Its waiting-in-turn change for the game's queues has no number.",
+      "took": "Ten guards against faults of the game itself (seven are on), and a repair that keeps texture memory from being reused too early. Not measured one by one; the version with them passed 59 of 59 crash runs.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "V1",
+      "good": "Fast, steady work on stutter, loading and frame timing, with clear notes.",
+      "notes": "",
+      "took": "The heart of our crash repair: a picture waits until its frame is ready. Without it the graphics card was lost in 6 of 6 overloaded runs, with it in 0 of 6 (measured).",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "V2",
+      "good": "The most careful speed work of all versions we know: every change comes with a number and a way to switch it off.",
+      "notes": "Fastest in the community lab on strong cards (41.9 frames a second; ours 40.0). Its December 23 work makes each drawn object cheaper for the processor, and that part we had never listed.",
+      "took": "Three savers for the game's own update work are ready in the test version and wait for their flight. Leaving out tiny objects brought nothing: there are none (measured).",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "V3",
+      "good": "Careful repairs of the picture, a rich menu, and honest notes on what was measured and what was not.",
+      "notes": "It turns the game into a real Windows program, which our version does not do, so only single ideas carry over. Tonight it took in an optional mode that updates people and cars nobody sees less often: 11 % more frames on one PC.",
+      "took": "Two ideas tested, neither helped: coarser far cars (no gain) and exact ends of memory areas (no difference). Several work savers of our old engine came from here.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "V4",
+      "good": "Explains every repair of the picture in plain words, with what was measured and what was not.",
+      "notes": "Players rate its picture best on NVIDIA cards (0.97), but the lead over our base is within the scatter: a plain copy of our base is rated just as differently. It has the same dark, grainy soft shadows at moving legs as ours and says that the game itself makes ",
+      "took": "A repair for hair colours read too late (at a held 30 frames, 39 of 16,766 readings came late; it is on) and one crash repair. Its shorter-delay switch showed nothing here and is off.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P4",
+      "good": "A friendly first start that sets up the PC and picks settings.",
+      "notes": "Read from its front page and releases only. It needs a separate texture file that it does not include, and gives no speed figures.",
+      "took": "Clear reflections, by way of our base. A choice in the menu, not the default: 7 to 16 percent fewer frames here (measured).",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V5",
+      "good": "Careful fixes for crashes, and since today the first fair speed comparison of an old and a new drawing engine on one PC.",
+      "notes": "The new engine drew 7 to 10 % more pictures a second on their PC (two flights each). It still misses the special light filter and HDR.",
+      "took": "Warnings about driver crashes and several checks; no code.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "V6",
+      "good": "Was the first to use the card's own ray tracing hardware well, on a card like ours.",
+      "notes": "",
+      "took": "For the old engine: repairs for boats that sank, for faces and for parts left unread. Our engine of today has its own ray tracing.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V7",
+      "good": "Exact translation of the hardest drawing programs, and a trainer inside.",
+      "notes": "Its warning about dark rooms was useful for our old engine.",
+      "took": "The exact form for 26 drawing programs, in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V8",
+      "good": "The best tuned settings for RTX cards in November.",
+      "notes": "The first home is gone, this copy by another person still answers.",
+      "took": "Its set of settings and its way of holding on to card memory, in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V9",
+      "good": "Few, well explained changes with honest measurements, also where something brought nothing.",
+      "notes": "Its best find, fewer waiting points inside the lighting programs (6.9 to 6.2 ms on an RTX 4070), is in our engine already. The rest came in through other projects.",
+      "took": "The same idea of fewer waiting points, by way of our base.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "V10",
+      "good": "Saves in the background, so an autosave does not stop the picture.",
+      "notes": "Its best ideas (saving aside, sound that stays clean in long play) are in the family by now.",
+      "took": "Small pieces in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V11",
+      "good": "Small corrections of drawing programs.",
+      "notes": "",
+      "took": "One correction in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V13",
+      "good": "Many small savings for processors with six cores: 21.8 to 25.2 frames a second on an RTX 3060, by its own test.",
+      "notes": "Its savings came all at once, so no single one has a number, and most are in our base already. Its sharper textures at speed are in our test since this afternoon.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V14",
+      "good": "Writes down every switch and every repair in plain words, with the reason.",
+      "notes": "Its own cleaner for reflections is extra work on top of the game's own and has not been run in the game by its makers. It also counts broken points in the picture, which we want to try.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "V15",
+      "good": "Keeps cards with 4 to 12 GB playable when settings are changed in the game.",
+      "notes": "Nearly all of its own work is about full memory, which we do not have. Its savings for the game's own code are in our base already.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V16",
+      "good": "Another complete version with a menu of its own.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V17",
+      "good": "Has a repair for dark squares in sunlight.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V19",
+      "good": "Explains each repair with what was seen in the game, and measures before it switches something on.",
+      "notes": "Two of its repairs lead to our best two ideas of this round: wiping of pictures nobody reads, and far windows drawn too early. Its trial with a second card queue was slower.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "V21",
+      "good": "Collects whatever helps from other versions.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "V22",
+      "good": "Source of speed steps others use, and of a repair for dark squares in sunlight.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "copy"
+     },
+     {
+      "code": "V23",
+      "good": "Prepares the first start well: it knows ahead which drawing programs the game will ask for.",
+      "notes": "Its download is unsigned and was flagged by two virus scanners: we read its source only. Its idea of giving the driver more memory for drawing programs is done on this PC.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "V24",
+      "good": "Joined several early versions into one.",
+      "notes": "On our list since November, never read.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V25",
+      "good": "Easier start program with a role-play add-on.",
+      "notes": "All ten changes concern the start program and downloads. Nothing about picture or speed.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V26",
+      "good": "Sets itself up for the PC it runs on.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V27",
+      "good": "Brings the game to old GTX 10 cards and counts faults start by start.",
+      "notes": "It found the sun missing in 34 of 87 starts. Here it was there in 46 of 46 (measured).",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V28",
+      "good": "Sends only what really changed to the card, and repairs shadows without cutting quality.",
+      "notes": "Honest mirrored measurements: 58 real frames on an RTX 4080 at 1440p in a long flight, 40 in the dense city.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "V29",
+      "good": "Picks single changes from V4, our base and others, with a look of its own.",
+      "notes": "Its raw reflections cost 5 % there. Nothing of its own for speed.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V30",
+      "good": "Very clear notes for players: what is new, what is broken, where to find each setting.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V31",
+      "good": "Two engines in one launcher; careful notes on what was taken back and why.",
+      "notes": "Took its smoothing of the bounced light out again after dark trails behind cars: a warning for our own ideas.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V32",
+      "good": "Many picture options in one menu, sharper sun shadows among them.",
+      "notes": "Big words on the front page and no frame rates to go with them. Read from its front page only, so its claims are unchecked.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V33",
+      "good": "Its own made-up frames, shown on the game's clock, with less smearing at 1.5 ms.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V34",
+      "good": "Repairs faults in the game's own code, one by one, each with a test.",
+      "notes": "Repaired four on 26 December, among them clocks that run 4 % slow at 60 frames. With rays on nothing for speed.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "V35",
+      "good": "Aims at even frames.",
+      "notes": "Tables from a 5090 at the frame limit; no way described that we lack.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V36",
+      "good": "V3's features on G1's start.",
+      "notes": "Stopped on 13 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V37",
+      "good": "About 24 frames at 1440p at the time.",
+      "notes": "Old line.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V38",
+      "good": "Good notes on things that vanish for a blink.",
+      "notes": "Old line, stopped on 7 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V39",
+      "good": "Even frames and clean ray-traced picture.",
+      "notes": "One own speed-up of the bounced light by a changed game program; we do not take those.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V40",
+      "good": "The later build by the same author, with careful video memory handling.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V41",
+      "good": "A tidy Windows launcher.",
+      "notes": "No own work on speed or picture found.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V42",
+      "good": "A launcher that guards saves.",
+      "notes": "58.6 frames on the fast test PC, our base 61 there.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V43",
+      "good": "Launcher with its own engine builds.",
+      "notes": "No measurements.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V44",
+      "good": "Many options in the game, even a headset mode.",
+      "notes": "Weak shadows and reflections in players' reports (0.51 and 0.52). On the same PC 47.5 frames against our base's 61.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V45",
+      "good": "A library for several copies of the game.",
+      "notes": "A launcher project.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V46",
+      "good": "Changes the number of made-up frames while playing.",
+      "notes": "Made-up frames instead of real ones is not our way.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V47",
+      "good": "Research notes beside a light build.",
+      "notes": "Stopped on 17 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V48",
+      "good": "A Russian and English continuation of V14.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V49",
+      "good": "Fewer locks while recording.",
+      "notes": "Small steps without numbers; stopped on 10 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V50",
+      "good": "Described in the private list.",
+      "notes": "60 and 56 frames on the fast test PC, our base 61 there.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V51",
+      "good": "A portable launcher and runtime.",
+      "notes": "No measurements.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V52",
+      "good": "Long, well described hunt for processor time on an RTX 5080.",
+      "notes": "Stopped on 5 December; its number tricks for NVIDIA cards are in our engine. Found that undoing one of the console compiler's loops made the card slower.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V53",
+      "good": "Tables with the real frame rate by place, corrected when they were wrong.",
+      "notes": "41 to 49 real frames in the city and on the road. Repairs for 8 GB laptops.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V54",
+      "good": "A personal build with its own menu and save tool.",
+      "notes": "46.9 frames on the same kind of test PC where our base makes 61; one report.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V55",
+      "good": "26 to 30 frames on an RTX 5070 at the time.",
+      "notes": "Old line, stopped.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V56",
+      "good": "Small clean-ups in many places.",
+      "notes": "No measurements.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V57",
+      "good": "A tidy collection of other projects' repairs up to 15 December.",
+      "notes": "Nothing has moved since 15 December, and its picture repairs all come from projects we follow already.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V58",
+      "good": "Described in the private list.",
+      "notes": "Mostly launcher and presets.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V59",
+      "good": "Ready build with menus.",
+      "notes": "No own work on speed or picture.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {"code": "V60", "good": "Runs well on 6 GB laptops.", "notes": "", "took": "", "effect": "", "label": "", "verdict": "nothing new", "state": "active"},
+     {
+      "code": "V61",
+      "good": "A build with cloud saves, a mod shop and rankings.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V62",
+      "good": "A very full collection: every new NVIDIA option early.",
+      "notes": "86 releases with hundreds of ported parts each; no single measurements.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V63",
+      "good": "An NVIDIA build with radio and home mods.",
+      "notes": "Its recent work is about mods.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V64",
+      "good": "Ports parts one by one with small bench tests.",
+      "notes": "Bench numbers, no game numbers.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V65",
+      "good": "Many options and presets.",
+      "notes": "Stopped on 16 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V66",
+      "good": "A tidy NVIDIA build of the old line.",
+      "notes": "Its 42.7 come from one RTX 4090. On equal PCs it looks about 9 % slower than our base, from few reports.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V67",
+      "good": "G1 with settings for GTX and RTX cards.",
+      "notes": "No own mechanism found.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V68",
+      "good": "Early speed experiments; its author went on with a fork of our base.",
+      "notes": "58 frames on the fast test PC, our base 61 on the same one.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V69",
+      "good": "For cards with 4 to 6 GB.",
+      "notes": "Our card has 24.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V70",
+      "good": "For GTX 16 cards.",
+      "notes": "Lower settings.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V71",
+      "good": "For cards without the new model pipeline (GTX 10).",
+      "notes": "12 frames on a GTX 1070; not our card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V72",
+      "good": "For GTX cards without ray tracing.",
+      "notes": "Not our card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "quiet"
+     },
+     {
+      "code": "V73",
+      "good": "V60 for 8 GB laptops.",
+      "notes": "Lower settings.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V74",
+      "good": "For very old laptops without ray tracing.",
+      "notes": "Honest change log, even about versions that were slower.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V75",
+      "good": "For cards from before RTX.",
+      "notes": "Not our card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V76",
+      "good": "Fixed start files for each kind of PC.",
+      "notes": "39.5 real frames at 1440p in its own table. Stopped on 10 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V77",
+      "good": "A build with its own launcher for NVIDIA cards.",
+      "notes": "No own work on speed or picture found.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V78",
+      "good": "For laptops with 4 to 6 GB of video memory.",
+      "notes": "22 instead of 20 frames on an RTX 4050 laptop. Its savings in processor work are for a way of drawing our base has left behind.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V79",
+      "good": "Picks single changes from B3 and tests them first.",
+      "notes": "Stopped on 15 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V80",
+      "good": "One build for old and new RTX cards, with NVIDIA's ray cleaner.",
+      "notes": "Honest tables, no gain over its base shown. Quiet since 13 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "V81",
+      "good": "Described in the private list.",
+      "notes": "No measurements found.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "V82",
+      "good": "A friendly launcher that sets things up in one click.",
+      "notes": "Mainly launcher work and settings for small PCs.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "Native versions",
+    "note": "Versions that draw the game directly instead of translating it. Perhaps the largest single step, and the most work.",
+    "rows": [
+     {
+      "code": "N5",
+      "good": "Translated all 26,503 drawing programs of the game early on, by a way of its own.",
+      "notes": "",
+      "took": "A small part of the texture unpacking in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "N6",
+      "good": "Worked out how one kind of packed texture is stored.",
+      "notes": "Taken down on 3 December, a copy remains.",
+      "took": "Tables for unpacking one texture kind, in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "N1",
+      "good": "By his own numbers 67 real frames at 4K with DLSS Quality on a desktop RTX 5090 and a 7950X3D.",
+      "notes": "All 3,724 shader programs are written by hand, nothing is translated. Private until finished, no date.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N2",
+      "good": "Claims 4K without DLSS or generated frames.",
+      "notes": "No source and no test by others.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N3",
+      "good": "Turns all 26,503 shader programs into a format that runs on every card.",
+      "notes": "The game does not start in it yet.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N4",
+      "good": "Runs without a translation layer, by its author's word.",
+      "notes": "It holds the game's own code. We do not open or use such sources.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "N7",
+      "good": "Turns the game once into a Windows program, which promises less work for the processor.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "N8",
+      "good": "Explains better than anybody how the game draws a picture and what each step costs on the graphics card.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N9",
+      "good": "The first version that draws the game with ordinary Windows graphics instead of standing in for the console.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N10",
+      "good": "A clean second version of B3 in another programming language, for AMD and NVIDIA.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N11",
+      "good": "A converted form made by one person after another project's example.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N12",
+      "good": "One launcher that brings together what other projects have for upscaling and frame generation.",
+      "notes": "Two uploads and no changes since. We found no picture or speed idea in it that is its own.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "N13",
+      "good": "One download with everything set up, on the fast native engine.",
+      "notes": "Its maker measured 61 frames a second after the change to the native engine and 42 before, on the same route with an RTX 5090, and calls it a rough guide. It is the clearest published hint of what that change is worth on our kind of card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N14",
+      "good": "Lets the player choose how reflections are found: every ray traced, or looked for in the picture first, which is faster.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N15",
+      "good": "A new runtime with very thorough measuring (four runs in mirrored order).",
+      "notes": "51.7 to 56.7 frames by saving processor work while recording. Its own design, so its savings do not fit ours.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N16",
+      "good": "Said to draw the game with 3,724 hand-made card programs and no translation.",
+      "notes": "67 frames at 4K DLSS Quality on an RTX 5090 with a 7950X3D by the author's own pictures. Not released; we did not look for copies.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "N17",
+      "good": "Draws with Vulkan on Windows for NVIDIA cards.",
+      "notes": "Very active and well measured, but no frame rates against others yet.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N18",
+      "good": "An experiment without the usual drawing interface.",
+      "notes": "Not ready to play.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N19",
+      "good": "An easy launcher, now being moved to the native engine with NVIDIA's upscaler.",
+      "notes": "Read from its front page only. No speed or picture figures there.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "N20",
+      "good": "Links the game anew as a Windows program and prepares all card programs beforehand.",
+      "notes": "Very active and playable, with 18 releases. Its page gives no frame rates against other builds.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "N21",
+      "good": "Shows what the native version changed from day to day.",
+      "notes": "It holds five versions more than the page we knew. One of them names a cause for tree leaves that come and go on NVIDIA cards.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "Speed projects",
+    "note": "Projects that mostly save work for the processor. That is what limits your PC.",
+    "rows": [
+     {
+      "code": "S1",
+      "good": "Unpacks game files with less processor work.",
+      "notes": "Others measured about a fifth less work while loading.",
+      "took": "In use through our base (effect here not measured).",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "S2",
+      "good": "Measured where the processor time goes when thousands of objects are drawn, and closed ideas that do not pay.",
+      "notes": "",
+      "took": "Its habit: count first, then build.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S3",
+      "good": "Shows how the console unpacks its textures.",
+      "notes": "Free to use, named in our notices.",
+      "took": "Tables for unpacking textures, in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S4",
+      "good": "Trims many small waits in the work of the processor.",
+      "notes": "No measured gain is given. The work it shortens takes under 2 of our 18 thousandths of a second, on a lane that is not the slowest.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "S5",
+      "good": "Lets the processor write straight into the card's memory.",
+      "notes": "Read when we chose the new engine. Our base does the same and does it on this PC.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S6",
+      "good": "Explains why asking Windows what the game changed in memory is slow.",
+      "notes": "It backed the reason for our change of engine.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S7",
+      "good": "Names a value for how much memory the game may use for loading ahead.",
+      "notes": "Helps small cards; our card has 24 GB.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "quiet"
+     },
+     {
+      "code": "B8",
+      "good": "Rebuilds the part of the game that hands its drawings to the card, and keeps sounds it has already decoded.",
+      "notes": "The rebuild is real code, but nobody has published a number for it, and our engine's makers found their own attempt at it slower. The kept sounds are the best small find here: about half of the sound pieces are the same ones again.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "S8",
+      "good": "Fits the game into cards with 4 GB.",
+      "notes": "Small cards are not our case.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "quiet"
+     },
+     {
+      "code": "S9",
+      "good": "Cuts the console's large model pieces into pieces an NVIDIA card likes.",
+      "notes": "20.0 instead of 14.0 frames in heavy city scenes against its own base on an RTX 3090. 205 own changes, stopped on 16 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "S10",
+      "good": "A stand-in program to measure single steps without the game.",
+      "notes": "A nice idea for tests; no game numbers.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "S11",
+      "good": "Replaces parts of the game's own drawing layer instead of translating its output.",
+      "notes": "First layer (the lists of textures) works with checks against the original; second layer had a white flash and stayed off. Stopped on 29 November.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "S12",
+      "good": "Tests every patch in mirrored runs before it stays.",
+      "notes": "Its mirrored runs show no harm from the patches; it claims no gain either.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S13",
+      "good": "Switches measured live in six rounds each.",
+      "notes": "Old line; its savings are for parts ours does not have.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S14",
+      "good": "One set of changes against waiting processor threads, given out once.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S15",
+      "good": "Keeps recording memory ready for the same thread.",
+      "notes": "The main one is in our base already.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S16",
+      "good": "Step by step from 49 to 33 ms, every step with its runs.",
+      "notes": "For AMD and the old line; good as an example of method.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S17",
+      "good": "Three layers against waiting: textures, lists and locks.",
+      "notes": "Large percentages for single parts, one frame at best for the whole. Stopped on 10 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "S18",
+      "good": "Swaps the game's most costly card programs for its own.",
+      "notes": "Its programs are made from the game's, which we do not take. Stopped on 11 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     }
+    ]
+   },
+   {
+    "name": "Picture projects",
+    "note": "Projects that mostly repair or improve the picture.",
+    "rows": [
+     {
+      "code": "P1",
+      "good": "Players say generated frames come more evenly than with an early version of another project.",
+      "notes": "",
+      "took": "Already the same way here",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "P3",
+      "good": "Seven repairs so that weather and seasons change as they should.",
+      "notes": "",
+      "took": "In use through our base: rain and storms work in the game (seen in a test run, not measured further).",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "quiet"
+     },
+     {
+      "code": "P5",
+      "good": "Describes very well which faults generated frames can have and how to find them.",
+      "notes": "",
+      "took": "Its list of faults, as a checklist for our frame generation tests.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "P2",
+      "good": "Several players with NVIDIA cards call its pictures steadier when there are few real frames.",
+      "notes": "Tests were at 20 to 30 real frames, not at our 45 to 58.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P7",
+      "good": "Cleaner ray-traced shadows of lamps, leaves and fences, and sharper reflections.",
+      "notes": "No description on its page, but the front page explains every picture repair in plain words. Its speed parts all come from projects we already follow.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "P8",
+      "good": "Mission repairs and a tuned picture.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "P9",
+      "good": "Better mirrors, and it says the dark dotted patches beside objects are gone.",
+      "notes": "That patch problem looks like our dark dots. The repair is a finished replacement program we do not open, so only its idea can help.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "P10",
+      "good": "Loads extra picture filters (ReShade) and HDR add-ons.",
+      "notes": "An old base with ports from other projects that we already know. Filters laid over the picture are not what we look for.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "P11",
+      "good": "A build for picture quality on top of V2, with a very complete list of changes.",
+      "notes": "Its list showed us two switches for finer sun and moon shadows at night and indoors.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "V12",
+      "good": "Picture first, made on an RTX 5090, with every repair explained, every one with its own switch, and honest notes on what was never seen in play.",
+      "notes": "Aims at 4K at about 28 real frames a second, so many of its choices are too expensive for our goal. Its list of 25 small programs that must decide for a whole tile of the picture is useful to us.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P12",
+      "good": "Finds the true cause of flickering in reflections, one fault at a time, with recordings and measurements.",
+      "notes": "The best find of this round: the game renews too few of its stored light points in each picture, so walls go dark for a moment. Built and tried on one PC only (RTX 5070 Ti).",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "quiet"
+     },
+     {
+      "code": "P13",
+      "good": "Sharper far trees, steadier sun shadows with DLSS, and good hunting of short stutters.",
+      "notes": "Every fix has a switch and says honestly whether it was seen in the game. The stutter repair is in ours already.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P14",
+      "good": "Careful, measured repairs of the picture at small drawn sizes: finer sun shadows, right haze, less grain, sharp textures while driving.",
+      "notes": "Every change is explained and measured by turns in one run. Made for 8 GB cards, but most of it is true for every NVIDIA card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P15",
+      "good": "Experiments with the newest ray tracing steps and coarse stand-ins for far leaves.",
+      "notes": "Interesting, but the step it speeds up takes only 0.3 to 0.5 ms here.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "P16",
+      "good": "NVIDIA's newest picture generator (DLSS 5) as an add-on.",
+      "notes": "It repaints the picture and takes card time we need; a matter of taste.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "P17",
+      "good": "Fixes for flicker of leaves, shadows and hair.",
+      "notes": "Its mask against ghosts around heads is in our engine as a switch.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "P18",
+      "good": "Large packs of repaired card programs for shadows and reflections.",
+      "notes": "Most of its work lies in changed programs of the game, which we do not take.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "P19",
+      "good": "Steadier ray-traced light and reflections than the game's own, each step explained and measured.",
+      "notes": "The best notes on the game's light we have read. One change hits the cause of our dark patches exactly; 60 real frames at 4K output on an RTX 4090.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "P20",
+      "good": "A Brazilian build with NVIDIA's newest picture generator and softer changes of far trees.",
+      "notes": "The generator repaints the picture and costs card time.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "AMD, Intel and Linux versions",
+    "note": "Made for other cards. Some of their repairs are true for every card.",
+    "rows": [
+     {
+      "code": "A1",
+      "good": "Collected small repairs with a clear note of who made each.",
+      "notes": "",
+      "took": "For the old engine: the repair for the freeze in long sessions and for stretched people.",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "quiet"
+     },
+     {
+      "code": "A2",
+      "good": "Fast programs and frame generation for AMD cards, measured with a benchmark of its own.",
+      "notes": "The graphics part is for AMD cards only. One repair is for everybody: aiming no longer makes the game load and draw much more.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "A3",
+      "good": "The best picture score of all (0.99) and about a fifth more frames than others on the same AMD cards.",
+      "notes": "Runs on Linux only, AMD first; reports marked \"Windows\" are wrongly marked, no Windows version exists. It repairs faults in the game's own picture programs and speeds up the game's own work, and both of these can be carried over to our card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "A4",
+      "good": "Very careful small repairs with exact tests.",
+      "notes": "Most of its work is for Linux and AMD. Its largest speed proposal swaps the game's picture programs for hand-made ones, which we do not take.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "A5",
+      "good": "A fair side by side test: 66.4 against 64.1 frames of G1 on an RX 9070 XT.",
+      "notes": "The gain comes from writing the drawing lists on threads of its own. Our base has that switch; we left it off because it crashed the driver elsewhere.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "A6",
+      "good": "Many small, well described savings for the recording of a frame, by one tester with an RX 7900 XTX.",
+      "notes": "Gone from its home, kept as a read-only copy. Its best one (preparing the view list ahead) is in our base already, switched off.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "A7",
+      "good": "Support for the oldest AMD cards of the RX 5000 line.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A8",
+      "good": "Memory rules for AMD cards.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A9",
+      "good": "One small program that fetches and starts everything, made for a weaker AMD laptop card.",
+      "notes": "Tested by its makers on one AMD card only. Its speed comes from lower picture settings, which is not our way.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "A10",
+      "good": "G1 made to run on AMD cards, with measured before and after numbers.",
+      "notes": "Its newest speed work gave 45.9 to 46.1 frames on their own card, so nothing to see. The rest is for AMD or for small cards.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A11",
+      "good": "Tries to cut waiting between processor threads.",
+      "notes": "Long lists of claims, no measured numbers, tested on one AMD PC.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "A12",
+      "good": "Runs the game on Linux without a Windows layer, also on NVIDIA cards.",
+      "notes": "Explains three picture faults on NVIDIA cards well (white sun flares, black ground, flicker). All three are already handled in our engine.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "A13",
+      "good": "Keeps older test builds of A3.",
+      "notes": "Three days behind the original. Nothing in it that the original lacks.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "A14",
+      "good": "36 to 37 frames in the city on a small RX 7600.",
+      "notes": "Let the recording threads take the two heaviest parts first; we have that and it did not help here.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "A15",
+      "good": "Runs the game on Linux without Wine, for NVIDIA cards.",
+      "notes": "Linux only, so nothing in it can go straight into our Windows version. Read from its front page only.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "A16",
+      "good": "Makes the game run on Intel Arc B cards.",
+      "notes": "Repairs for Intel's own driver. Nothing in it applies to NVIDIA.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A17",
+      "good": "Lets the game itself say when its data changes, so nothing has to be searched and copied.",
+      "notes": "58 frames a second while driving at full 1440p without an upscaler, on one AMD card (its maker's figure). Tested on AMD only, with AMD's upscaler.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {"code": "V18", "good": "Tuned for AMD's newest cards.", "notes": "", "took": "", "effect": "", "label": "", "verdict": "watch", "state": "active"},
+     {
+      "code": "A18",
+      "good": "A3 for Intel Arc cards on Linux, with its own driver.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A19",
+      "good": "Makes the game run on Intel Arc A and B cards, on Windows and Linux.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "V20",
+      "good": "Second best overall score; careful notes that say what was not tested.",
+      "notes": "Its speed ideas are for AMD cards or already in our base. The makers have no NVIDIA card themselves.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "A20",
+      "good": "Even pacing for Intel's made-up frames, up to 6 for each real one.",
+      "notes": "Made for AMD cards. Its even pacing is a clock of its own, because Intel's frames otherwise come in bursts.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A21",
+      "good": "Steadier driving through the city on AMD cards.",
+      "notes": "Now made for Radeon cards only.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A22",
+      "good": "Runs on cards without the new model pipeline.",
+      "notes": "Not our card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "quiet"
+     },
+     {
+      "code": "A23",
+      "good": "For Windows with Radeon cards.",
+      "notes": "Made on and for AMD.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A24",
+      "good": "Even steps between made-up frames on Radeon cards.",
+      "notes": "Showing pictures through AMD's own path gave far more even steps but cost 2.5 to 4 real frames. Its makers have no NVIDIA card.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "A25",
+      "good": "7 to 10 % more frames on Radeon cards, with fixes towards the console's picture.",
+      "notes": "The gain is measured on an RX 6800 only and comes mostly from Radeon settings.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "Mods and tools",
+    "note": "Mods, menus and helpers around the game.",
+    "rows": [
+     {
+      "code": "M1",
+      "good": "Keeps a change only when it beats chance and holds on new cases.",
+      "notes": "A way of working, no game code.",
+      "took": "The rule itself: every change is tested against the unchanged version.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "quiet"
+     },
+     {
+      "code": "M2",
+      "good": "Names of places, animations and things in the game.",
+      "notes": "Read only, nothing of it is shipped.",
+      "took": "Places and animation names for our menu and test routes, such as the big form's strike.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "M3",
+      "good": "Brings the newest Windows graphics parts without a Windows update.",
+      "notes": "Our engine and its tests need it.",
+      "took": "In use through our base.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "M4",
+      "good": "Sharp picture from a smaller one, and the 2x to 6x frame generation.",
+      "notes": "Generated frames are 4 to 27 percent softer than real ones here (measured). We compared four ways and kept the shipped one.",
+      "took": "Upscaling and frame generation in our version.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "M5",
+      "good": "Knows the names of thousands of the game's script commands.",
+      "notes": "We use the list of names, not the program. Its page no longer answers; our copy of the list stays.",
+      "took": "The list of command names in our menu.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "gone"
+     },
+     {
+      "code": "M6",
+      "good": "Shows how a mod can safely give orders to the game's own scripts.",
+      "notes": "Free to use (MIT).",
+      "took": "The way our F6 menu reaches the game: teleport, police, clock, car and strike all go through it.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "M7",
+      "good": "Tells players in plain words why a start failed.",
+      "notes": "",
+      "took": "Ideas for our launcher's messages after a crash.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M8",
+      "good": "Names every version's new release and new address first.",
+      "notes": "Its own engine was given up in December.",
+      "took": "Two pieces for our old engine: keeping finished drawing programs, and a missing console call. Today we use it as a signpost.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M9",
+      "good": "Upscaling that works on every card.",
+      "notes": "Tested against the dark spots on her legs: they stay the same (measured).",
+      "took": "In our version as a choice.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "M10",
+      "good": "Keeps trees from popping in on high tree quality and sharpens roads and signs.",
+      "notes": "",
+      "took": "The sharper textures come from the project we build on, so we have them.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M11",
+      "good": "Documents hidden settings of NVIDIA's upscaler.",
+      "notes": "Used to check our own reading for Frame Warp, a delay cutter we do not ship.",
+      "took": "A cross-check, in our old engine only.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M12",
+      "good": "Another upscaler for every card.",
+      "notes": "In the same test the spots were a little weaker (0.77 and 0.95 of usual), no cure.",
+      "took": "In our version as a choice.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "M13",
+      "good": "Brings a console save into the PC versions.",
+      "notes": "Comes with an example save from chapter 4.",
+      "took": "Our test save came in this way, and one small switch that lets the game accept it.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M14",
+      "good": "Reads and fills up save games.",
+      "notes": "Used as a tool on copies of saves.",
+      "took": "Used to look into our test save.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "P6",
+      "good": "Makes the city at night look lived in: some rooms lit instead of nearly all, and street lamps that light the road from far away.",
+      "notes": "It changes the look on purpose, so it is a matter of taste and not only a repair. One player reports flickering lights in some places with it.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "quiet"
+     },
+     {
+      "code": "M15",
+      "good": "One click from nothing to playing.",
+      "notes": "Its new version copies videos on TVs and billboards only once, an idea we have not tested.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "active"
+     },
+     {
+      "code": "M16",
+      "good": "Two to four players on one PC with a shared camera.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M17",
+      "good": "A mod menu that works on many versions.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M18",
+      "good": "A full mod menu with multiplayer attempts.",
+      "notes": "Its licence is its own, so we only look.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M19",
+      "good": "The place several launchers get their mods from.",
+      "notes": "Without a licence, so nothing may be reused.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M20",
+      "good": "Lets people write mods in simple scripts.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M21",
+      "good": "Turns any unlocked console story save into one a PC version can load.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "M22",
+      "good": "Adds a folder for add-ons beside the program without changing it.",
+      "notes": "Our launcher and menu load mods in their own way. No effect on speed or picture.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M23",
+      "good": "Mouse and keyboard control for the first versions.",
+      "notes": "Our base has its own.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M24",
+      "good": "Comes with a mod menu and controller support for it.",
+      "notes": "Its speed gain (22 to 25 up to 25 to 35 pictures a second) removes a wait that does not happen on our PC: our recordings show 0.0.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M25",
+      "good": "Gives older RTX cards more generated frames.",
+      "notes": "An RTX 50 card has that already, and several crash reports name it.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "active"
+     },
+     {
+      "code": "M26",
+      "good": "Puts the engine's options into the game's own menu.",
+      "notes": "A nice idea for comfort, no change to speed or picture.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "M27",
+      "good": "More lifelike behaviour in story and free play.",
+      "notes": "Changes how the game plays, not how it looks or runs.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M28",
+      "good": "Menus, trainers, radio, clothes, phone apps and launchers.",
+      "notes": "Read by machine by their pages. We found none that improves the speed or the picture while playing.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "M29",
+      "good": "Long exposure and very large pictures in the photo mode.",
+      "notes": "Only for photos, not while playing.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "M30",
+      "good": "A ready set of higher settings.",
+      "notes": "Settings only, all known to us.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "M31",
+      "good": "Free camera, still scene and clean pictures.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "Trackers and measuring",
+    "note": "Pages that compare versions by what players measure, and our own rulers.",
+    "rows": [
+     {
+      "code": "R1",
+      "good": "Thousands of player reports: frame rate, crashes and picture for about 110 versions.",
+      "notes": "Other people's PCs, so it only shows the direction. The first place runs on Linux with AMD cards.",
+      "took": "Helped to choose the two candidates for our new engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "R2",
+      "good": "Flies the same camera routes in every version, so numbers can be compared.",
+      "notes": "Version 1.0 needs an extra start word; we still use the build from 22 December.",
+      "took": "Our ruler: it decided the change of engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "use now",
+      "state": "active"
+     },
+     {
+      "code": "R3",
+      "good": "Lists nearly every public version with its age and what players report.",
+      "notes": "Good for finding projects, not for judging them.",
+      "took": "Our first big list of versions in November.",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "R4",
+      "good": "The map of everything: file formats, viewers, versions.",
+      "notes": "We followed 159 of its links in November.",
+      "took": "Pointers to texture and file notes for our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "R5",
+      "good": "Ranked versions by readiness on one test PC.",
+      "notes": "",
+      "took": "It pointed us to our base of today.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "R6",
+      "good": "An early guide for installing the first versions.",
+      "notes": "Outdated by now.",
+      "took": "Hints for settings in November.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "R7",
+      "good": "Early benchmark table and settings.",
+      "notes": "Outdated by now.",
+      "took": "Values for light settings that we tried in November.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "R8",
+      "good": "A list of versions that launchers can read.",
+      "notes": "Full access needs a key we do not have.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "R9",
+      "good": "Short status pages for single versions.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     },
+     {
+      "code": "R10",
+      "good": "Helps programmers to follow and review proposals from the command line.",
+      "notes": "Nothing for the game itself.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "R11",
+      "good": "A study of what brings a steady 30, including what not to do.",
+      "notes": "Took back its own comparison because it was not like for like.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "R12",
+      "good": "Runs the same benchmark for different builds and saves the results.",
+      "notes": "Uses Intel's public frame counter; no uploads by itself.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "R13",
+      "good": "Compares two versions of a card program in two seconds, without the game.",
+      "notes": "Checks the picture bit by bit and the time by turns. Could shorten our own tests of card programs.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "watch",
+      "state": "active"
+     },
+     {
+      "code": "R14",
+      "good": "A camera flight that is the same on every PC.",
+      "notes": "By its own words written but not yet run from start to end.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "quiet"
+     },
+     {
+      "code": "R15",
+      "good": "A light frame counter over the game.",
+      "notes": "Ours shows the same.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "active"
+     }
+    ]
+   },
+   {
+    "name": "Gone, kept as copies",
+    "note": "Projects whose home is gone. We read the copies.",
+    "rows": [
+     {
+      "code": "G1",
+      "good": "A big archive of ideas: 1,345 proposals were still open when it vanished.",
+      "notes": "572 of them had never been listed by us; now all titles are read. Three picture ideas came out of it: steadier bounced light, trees that do not pop in, right colours in far windows.",
+      "took": "Many small repairs came to us through our base.",
+      "effect": "",
+      "label": "",
+      "verdict": "test",
+      "state": "copy"
+     },
+     {
+      "code": "G2",
+      "good": "Good at tidying up translated drawing programs.",
+      "notes": "Removed from GitHub on 27 November; we saved its full history.",
+      "took": "The start of our very first engine in November.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G3",
+      "good": "Careful, well tested version that our project began with on 1 December.",
+      "notes": "Taken down on 16 December.",
+      "took": "The whole engine of our versions until 23 December (). Nothing of it is in the version of today.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G4",
+      "good": "Exact translation of the hardest drawing programs.",
+      "notes": "",
+      "took": "One translation repair in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G5",
+      "good": "Wakes the game's helpers earlier, against jumps between frames.",
+      "notes": "Taken down in December. The idea itself lives on in our base.",
+      "took": "In use through our base (its wake-up; effect not measured by itself).",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G6",
+      "good": "Found the strongest single setting of November.",
+      "notes": "",
+      "took": "Loading texture detail only when needed: 53 percent shorter frames in our first engine (measured in November). Our base has its own way.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G7",
+      "good": "Rebuilt the processor side for small PCs.",
+      "notes": "Taken down on 1 December.",
+      "took": "Ten work savers in our old engine; the largest cut data copied back to the game (their figure: 27 to 0.5 MB a frame).",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G8",
+      "good": "Good choice of the right DLSS model for each quality level.",
+      "notes": "Taken down; we have our own copy.",
+      "took": "Its automatic choice of the DLSS model, in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G9",
+      "good": "Tuned for one PC and well explained.",
+      "notes": "Taken down on 1 December.",
+      "took": "One repair in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G10",
+      "good": "The very first of its family.",
+      "notes": "Taken down on 1 December.",
+      "took": "The root of our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G11",
+      "good": "Early speed work with test numbers from six PCs.",
+      "notes": "Taken down on 1 December.",
+      "took": "Translator parts in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G12",
+      "good": "Tested its settings on six PCs.",
+      "notes": "Taken down on 1 December, no copy.",
+      "took": "A set of switches in our old engine, most of them off.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G13",
+      "good": "The first good version for NVIDIA cards.",
+      "notes": "",
+      "took": "Many repairs in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G14",
+      "good": "Showed that small cards run well because they do less, not because they do it faster.",
+      "notes": "Taken down, no copy.",
+      "took": "Eight small savers in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G15",
+      "good": "Small, clever memory switches.",
+      "notes": "Not on our watch list any more.",
+      "took": "One switch that cut the wait for the card from 57 to about 23 thousandths of a second a frame in our first engine (measured in November).",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G16",
+      "good": "Found the cause of the freeze in long sessions.",
+      "notes": "",
+      "took": "The repair for that freeze, in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G17",
+      "good": "The last official version of G1.",
+      "notes": "The copy holds the program only, without proposals. Its last version is what all the sister projects below start from.",
+      "took": "Two guards against faults of the game, faint things that no longer flash up, and the first new home of our F6 menu. Not measured one by one.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G18",
+      "good": "A second family beside the first one, with very exact notes.",
+      "notes": "Taken down twice.",
+      "took": "One repair for lighting programs in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G19",
+      "good": "Early work for the largest AMD card.",
+      "notes": "Read through other projects.",
+      "took": "A repair for faces that were missing at first, in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "copy"
+     },
+     {
+      "code": "G20",
+      "good": "A safe way to watch memory that the game shows at two places.",
+      "notes": "Taken down on GitHub, no copy known to us.",
+      "took": "One guard in our old engine.",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "gone"
+     },
+     {
+      "code": "G30",
+      "good": "Testers there preferred NVIDIA's own path for made-up frames.",
+      "notes": "Their preference is a claim without a measurement. That is the path we use; the home of the project is gone.",
+      "took": "Some fixes by way of other projects",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G21",
+      "good": "Early ray tracing work.",
+      "notes": "Read only through other projects.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G22",
+      "good": "A catalogue of what each switch does.",
+      "notes": "Taken down on 1 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G23",
+      "good": "Collects several speed proposals of early December in one place.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G24",
+      "good": "Keeps the releases and proposals from before B3 moved to its own site.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G25",
+      "good": "Safety copies from the days when B3 moved house.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G26",
+      "good": "Claimed 15 to 20 percent more speed.",
+      "notes": "No longer answers. The claim was never checked here.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G27",
+      "good": "Not known.",
+      "notes": "Never answered when we looked.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G28",
+      "good": "Settings for one RTX 3070.",
+      "notes": "Never answered when we looked.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G29",
+      "good": "Runs on small AMD machines and has a careful guard for little memory.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "not for our card",
+      "state": "copy"
+     },
+     {
+      "code": "G31",
+      "good": "Draws with Vulkan and tests its translation on 25,779 programs.",
+      "notes": "Home gone since 22 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G32",
+      "good": "Old state of V3.",
+      "notes": "The current one is read by another helper.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     },
+     {
+      "code": "G33",
+      "good": "Measures in short turns.",
+      "notes": "Old line.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G34",
+      "good": "Careful notes, for example what a virus scanner costs at the start.",
+      "notes": "Home gone. 3.4 ms for each first opened cache file with live scanning on.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G35",
+      "good": "Once the base of many AMD builds.",
+      "notes": "Home gone since 16 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G36",
+      "good": "One installer for story and online.",
+      "notes": "Home gone since 22 December.",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "gone"
+     },
+     {
+      "code": "G37",
+      "good": "Copies of the first version, G1, V3 and others under other names.",
+      "notes": "",
+      "took": "",
+      "effect": "",
+      "label": "",
+      "verdict": "nothing new",
+      "state": "copy"
+     }
+    ]
+   }
+  ],
+  "note": "Names and links are in the list in your private project, under the same codes."
+ },
+ "session": {
+  "label": "f",
+  "name": "Your session, real frames a second",
+  "goal": 60,
+  "rows": [
+   ["Little on screen", 48.8, "under 3,000 objects, 32 min"],
+   ["Some", 42.4, "3,000 to 6,000 objects, 26 min"],
+   ["Much", 38.0, "6,000 to 9,000 objects, 44 min"],
+   ["Very much", 33.6, "9,000 to 12,000 objects, 21 min"],
+   ["The busiest places", 25.9, "over 12,000 objects, 3 min"]
+  ],
+  "note": "Two hours of your play with 2x frame generation. Only real frames count here. Even the quiet places have to get faster."
+ },
+ "auto": {
+  "flying": true,
+  "newest": {"kind": "single", "state": "air", "start": "17:21", "end": null},
+  "screen": {
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "done": 16,
+   "total": 16,
+   "run_min": 6.0,
+   "left_min": 0
+  },
+  "crash": {
+   "started": true,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 59,
+   "void": 0,
+   "crashed": false,
+   "total": 59,
+   "run_min": 3.8,
+   "left_min": 0,
+   "scenes": [
+    {"name": "Standing", "fg": "off", "runs": 7, "fps": 44.4, "low": 40.2, "high": 46.0},
+    {"name": "Standing", "fg": "on", "runs": 8, "fps": 41.0, "low": 38.4, "high": 44.4},
+    {"name": "Driving", "fg": "off", "runs": 7, "fps": 40.1, "low": 38.5, "high": 42.6},
+    {"name": "Driving", "fg": "on", "runs": 8, "fps": 37.0, "low": 35.0, "high": 37.7},
+    {"name": "Walking", "fg": "off", "runs": 7, "fps": 45.0, "low": 39.9, "high": 47.2},
+    {"name": "Walking", "fg": "on", "runs": 8, "fps": 42.0, "low": 37.4, "high": 45.0},
+    {"name": "Police", "fg": "off", "runs": 7, "fps": 37.6, "low": 35.8, "high": 39.2},
+    {"name": "Police", "fg": "on", "runs": 7, "fps": 37.0, "low": 34.8, "high": 39.5}
+   ]
+  },
+  "next": {
+   "started": true,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 59,
+   "void": 1,
+   "crashed": false,
+   "total": 59,
+   "run_min": 3.8,
+   "left_min": 0
+  }
+ },
+ "updated": "2026-12-26T23:23:22Z"
+}
