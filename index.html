@@ -146,6 +146,41 @@ details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;color:var(--di
 .pa b{display:block;font-weight:600}.pa .sm{display:block;line-height:1.35}
 .pa>i{justify-self:center;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;border:2.5px solid var(--ring);color:var(--dim)}
 .pa>i.yes{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}.pa>i.half{border-color:var(--warn);color:var(--warn)}
+.ks{width:24px;height:24px;flex:none;fill:currentColor}.ks.faster{color:var(--info)}.ks.picture{color:var(--goal)}.ks.both{color:var(--fg)}
+.kinds,.pls,.sl{list-style:none;margin:0;padding:0}
+.kinds{display:grid;gap:8px;margin:14px 0 12px}
+.kinds li{display:grid;grid-template-columns:24px auto 1fr;gap:0 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.kinds b{font-size:22px;line-height:1.1;font-weight:800}.kinds div{line-height:1.3;font-weight:600}.kinds small{display:block;font-size:13.5px;font-weight:400;color:var(--dim)}
+.c-fill{background:repeating-linear-gradient(135deg,var(--goal) 0 4px,transparent 4px 7px);outline:1.5px solid var(--goal);outline-offset:-1.5px}
+.pl{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k s" "m m" "x x";gap:6px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.pk{grid-area:k;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--dim)}.pk .ks{width:20px;height:20px}
+.pm{grid-area:m}.pm b{display:block;font-size:17px;line-height:1.3;font-weight:700}.pm span{display:block;font-size:14.5px;line-height:1.4;margin-top:3px}
+.pm .ph2{font-size:13.5px;color:var(--dim)}
+.px{grid-area:x;font-size:14.5px;line-height:1.35}.px>span:not(.tag){display:block;margin-top:4px}
+.ax{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12.5px;color:var(--dim);margin-top:5px;max-width:420px}
+.tr{position:relative;height:14px;border-radius:4px;background:var(--soft)}
+.tr i{position:absolute;top:0;bottom:0;min-width:7px;border-radius:4px}.tr .was{opacity:.45}.tr u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--dim)}
+.st{grid-area:s;justify-self:end;align-self:center;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;line-height:1.3;font-weight:700;border-radius:8px;padding:2px 9px 3px;border:1.5px solid var(--ring);color:var(--fg);text-align:left}
+.st i{font-style:normal}
+.st.running{background:var(--warn);border-color:var(--warn);color:var(--warn-i)}.st.next{border-color:var(--info);color:var(--info)}.st.waiting{border-style:dashed;color:var(--dim)}
+.st.asks{background:var(--goal);border-color:var(--goal);color:var(--card)}.st.won{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}.st.lost{background:var(--bad);border-color:var(--bad);color:var(--bad-i)}
+.past{margin-top:18px}details>summary .less,details[open]>summary .more{display:none}details[open]>summary .less{display:inline}
+.fold{border-top:1px solid var(--line);margin:0}.fold>summary{padding:12px 0;margin:0}
+.fu{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.v{display:inline-grid;place-items:center;width:15px;height:15px;flex:none;font-style:normal;font-weight:800;font-size:12px;line-height:1;color:var(--dim)}
+.v.use{background:var(--ok);color:var(--ok-i);border-radius:4px}
+.v.test::before{content:"";width:11px;height:11px;background:var(--info);transform:rotate(45deg)}
+.v.watch{border:2.5px solid var(--warn);border-radius:50%}.v.watch::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--warn)}
+.v.old::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--dim)}
+.v.off{font-size:14px}.v.other{border:1.5px dashed var(--ring);border-radius:4px;font-size:11px}
+.vl{gap:6px 16px;font-size:14.5px;margin:10px 0 6px}.vl span{display:inline-flex;align-items:center;gap:6px}.vl b{font-size:17px;color:var(--fg)}
+.vg{padding:9px 0;border-top:1px solid var(--line)}.vm{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fold .gn{color:var(--fg);font-weight:700}.fold .gc{display:block;font-weight:400;font-size:14px;margin:1px 0 0 14px}
+.so{display:grid;grid-template-columns:1fr auto;grid-template-areas:"c v" "g g" "t t";gap:4px 12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.sc{grid-area:c;color:var(--dim);font-size:14px}.sc b{color:var(--fg);font-size:15px;margin-right:8px}
+.sv{grid-area:v;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.sg{grid-area:g}.sg b{font-weight:600}.sg span{display:block;font-size:14px;color:var(--dim)}
+.sk{grid-area:t;border-left:3px solid var(--ok);padding-left:10px;font-size:14.5px}.sk>span{display:block}
 .you{border:2px solid var(--goal)}
 .lg{display:grid;gap:8px;margin-top:22px;font-size:14.5px;color:var(--dim)}
 .lg .tag{margin-left:0;margin-right:6px}
@@ -165,6 +200,12 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
  .fr{grid-template-columns:150px 1fr;align-items:center}
  .wide{grid-column:1/-1}.wide .fr{grid-template-columns:240px 1fr}
  .pa{grid-template-columns:1fr repeat(4,92px)}.pa-h em{font-size:15px}
+ .kinds{grid-template-columns:repeat(3,1fr);gap:14px}.kinds li{padding:12px 14px}.kinds b{font-size:26px}.kinds small{font-size:15px}
+ .pl{grid-template-columns:138px 1fr 300px 148px;grid-template-areas:"k m x s";gap:0 20px;align-items:start}.pk{font-size:15px;padding-top:2px}.pm b{font-size:18px}.pm span,.px{font-size:15.5px}.pm .ph2{font-size:14.5px}
+ .st{align-self:start;font-size:14.5px}.ax{font-size:13.5px}
+ .fu{grid-template-columns:150px 1fr;font-size:16px}.vg{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:center}.vm{gap:5px;margin:0}.v{width:19px;height:19px}.vl{font-size:15.5px}
+ .fold .gc{display:inline;font-size:15.5px;margin-left:10px}.so{grid-template-columns:112px 1.15fr 1fr 142px;grid-template-areas:"c g t v";gap:0 20px;align-items:start;font-size:16px}.so.none{grid-template-areas:"c g g v"}
+ .sc,.sv,.sg span,.sk{font-size:15px}.sc b{font-size:16px}
  .wl{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
  .tl li{grid-template-columns:76px 26px 1fr}.tl li::before{left:97px}.tl .tt{font-size:15px}
  .lg{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px}
@@ -190,6 +231,9 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
  <h2 id="h-parts">In the next version</h2>
  <div class="card" id="parts"></div>
 
+ <h2 id="h-plan" hidden>The test plan</h2>
+ <div class="card" id="plan" hidden></div>
+
  <h2 id="h-now">Running now</h2>
  <div class="g2 even" id="now"></div>
 
@@ -201,6 +245,9 @@ footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
 
  <h2 id="h-works">What works in the game</h2>
  <div class="card" id="works"></div>
+
+ <h2 id="h-sources" hidden>Where ideas come from</h2>
+ <div class="card" id="sources" hidden></div>
 
  <h2 id="h-time">Today and next</h2>
  <div class="g2" id="time"></div>
@@ -224,6 +271,10 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const rest = n => n === 1 ? 'the last run' : `the other ${n} runs`;
 const span = m => { m = Math.max(5, 5 * Math.round(m / 5)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
 const clock = iso => { const t = new Date(iso); return isNaN(t) ? '?' : String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+const listed = x => Array.isArray(x) ? x.filter(r => r && typeof r === 'object') : [];
+// A number never stands without its label: a text with a number and no label of its own gets the weakest one.
+const lab = (k, text) => tag(own(TAGS, k) ? k : /\d/.test(text == null ? '' : text) ? 'e' : '');
 let seen = '', data = null;
 
 function squares(states, total, cls) {
@@ -282,6 +333,60 @@ function parts(d) {
   $('parts').innerHTML = `<div class="pa pa-h" aria-hidden="true"><span></span>${q.steps.map(x => `<em>${esc(x)}</em>`).join('')}</div>` + q.rows.map(r =>
     `<div class="pa"><div><b>${esc(r.name)}</b><span class="dim sm">${esc(r.note)}</span></div>${r.steps.map((k, n) => { const m = M[k] || M.no; return `<i class="${M[k] ? k : 'no'}" title="${esc(q.steps[n])}: ${m[1]}">${m[0]}</i>`; }).join('')}</div>`).join('') +
    `<div class="leg"><span>✓ done</span><span>◐ half</span><span>empty: not yet</span></div>${q.note ? `<p>${esc(q.note)}</p>` : ''}`;
+}
+
+// Writes a section only when its text changed, and keeps open what the reader has opened: new numbers come every few minutes.
+const drawn = {};
+function put(id, html) {
+  if (drawn[id] === html) return;
+  const box = $(id), open = [...box.querySelectorAll('details[open]')].map(x => x.id);
+  drawn[id] = html;
+  box.innerHTML = html;
+  open.forEach(k => { const x = $(k); if (x) x.open = true; });
+}
+
+const KIND = {
+  faster: ['Faster', 'more frames, same picture', '<path d="M2 4l9 8-9 8zM12 4l9 8-9 8z"/>'],
+  picture: ['Better picture', 'it may cost a little time', '<path fill-rule="evenodd" d="M1 3h22v18H1zM3.5 5.500v13h17v-13z"/><circle cx="8" cy="9.500" r="2"/><path d="M4.500 17.500l5-5 3 3 3.500-4.500 3.500 6.500z"/>'],
+  both: ['Both', 'more frames and a better picture', '<path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM10.500 6h3v4.500H18v3h-4.500V18h-3v-4.500H6v-3h4.500z"/>']};
+const STEP = {running: ['▶', 'running'], next: ['→', 'next'], waiting: ['…', 'needs a build'], 'asks you': ['?', 'asks you'], won: ['✓', 'won'], lost: ['✕', 'lost'], 'no gain': ['=', 'no gain']};
+const OVER = ['won', 'lost', 'no gain'];
+const num = v => String(+v.toFixed(2)).replace('-', '−');
+// [low, high], or null when nobody knows.
+const range = x => { const v = typeof x === 'number' ? [x, x] : x; return Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) ? [Math.min(...v), Math.max(...v)] : null; };
+const nice = v => { if (!(v > 0)) return 0; const p = 10 ** Math.floor(Math.log10(v)); return ([1, 1.5, 2, 3, 4, 5, 6, 8].find(m => m * p >= v - 1e-9) || 10) * p; };
+
+function plan(d) {
+  const q = d.plan || {}, list = listed(q.rows), MOST = 8;
+  $('h-plan').hidden = $('plan').hidden = !list.length;
+  if (!list.length) return;
+  const sign = k => `<svg class="ks ${k}" viewBox="0 0 24 24" aria-hidden="true">${KIND[k][2]}</svg>`;
+  const over = r => OVER.includes(r.state), cost = r => r.kind === 'picture', unit = r => String(r.unit || (cost(r) ? 'ms' : '%'));
+  // One scale for each unit, over all rows, so that two bars can be held against each other.
+  const scale = new Map();
+  list.forEach(r => { const v = range(r.expect), s = scale.get(unit(r)) || [0, 0]; if (v) scale.set(unit(r), [Math.min(s[0], v[0]), Math.max(s[1], v[1])]); });
+  scale.forEach(s => { s[0] = -nice(-s[0]); s[1] = nice(s[1]); });
+  const expect = r => {
+    const v = range(r.expect), said = r.expect_text ? esc(r.expect_text) : '', text = said ? `<span>${said}</span>` : '';
+    if (!v) return `${over(r) ? '' : '<b class="dim">not known yet</b>'}${said ? `<span>${said}${/\d/.test(r.expect_text) ? lab(r.label, '1') : ''}</span>` : ''}`;
+    const u = unit(r), [a, b] = scale.get(u), at = x => 100 * (x - a) / ((b - a) || 1), many = v[0] === v[1] ? num(v[0]) : `${num(v[0])} to ${num(v[1])}`;
+    // An idea that is over and still has only its estimate: say that it was one.
+    const was = over(r) && (own(TAGS, r.label) ? r.label : 'e') === 'e', words = was ? 'we expected ' : cost(r) ? 'costs ' : own(KIND, r.kind) ? 'saves ' : '';
+    return `<b>${words}${many} ${esc(u)}</b> ${lab(r.label, '1')}<div class="ax" aria-hidden="true"><span>${num(a)}</span><div class="tr"><i class="${cost(r) ? 'c-fill' : 'n-fill'}${was ? ' was' : ''}" style="left:${at(v[0]).toFixed(1)}%;width:${(at(v[1]) - at(v[0])).toFixed(1)}%"></i>${a < 0 ? `<u style="left:${at(0).toFixed(1)}%"></u>` : ''}</div><span>${num(b)} ${esc(u)}</span></div>${text}`;
+  };
+  const row = r => {
+    const k = own(KIND, r.kind), s = own(STEP, r.state), foot = [r.how ? 'Test: ' + r.how : '', r.from === 'ours' ? 'Our own idea' : r.from ? 'Idea from source ' + r.from : ''].filter(Boolean).join(' · ');
+    return `<li class="pl"><span class="pk">${k ? sign(r.kind) + k[0] : esc(r.kind)}</span>${s ? `<span class="st ${r.state.split(' ')[0]}"><i aria-hidden="true">${s[0]}</i>${s[1]}</span>` : r.state ? `<span class="st">${esc(r.state)}</span>` : ''}
+     <div class="pm"><b>${esc(r.name)}</b>${r.why ? `<span>${esc(r.why)}</span>` : ''}${foot ? `<span class="ph2">${esc(foot)}</span>` : ''}</div><div class="px">${expect(r)}</div></li>`;
+  };
+  const open = list.filter(r => !over(r)), past = list.filter(over), rows = x => `<ol class="pls">${x.map(row).join('')}</ol>`;
+  const other = open.filter(r => !own(KIND, r.kind)).length;
+  $('h-plan').textContent = `The test plan: ${plural(open.length, 'idea')} open${past.length ? `, ${past.length} finished` : ''}`;
+  put('plan', `${q.lead ? `<p style="margin-top:0">${esc(q.lead)}</p>` : ''}
+   <ul class="kinds">${Object.keys(KIND).map(k => `<li>${sign(k)}<b>${open.filter(r => r.kind === k).length}</b><div>${KIND[k][0]}<small>${KIND[k][1]}</small></div></li>`).join('')}</ul>${other ? `<p class="dim sm">Of another kind: ${other}</p>` : ''}
+   <div class="swatch" style="margin-bottom:12px"><span><i class="n-fill"></i>time saved, in % of a frame</span><span><i class="c-fill"></i>time it costs, in ms</span><span>At 60 frames a second one frame lasts 16.7 ms.</span></div>
+   ${open.length ? rows(open.slice(0, MOST)) : ''}${open.length > MOST ? `<details class="fold" id="fold-plan"><summary><span class="more">Show all ${open.length} open ideas (${open.length - MOST} more)</span><span class="less">Show fewer</span></summary>${rows(open.slice(MOST))}</details>` : ''}
+   ${past.length ? `<h3 class="past">Finished: what came of them</h3>${rows(past)}` : ''}${q.note ? `<p class="dim sm">${esc(q.note)}</p>` : ''}`);
 }
 
 function running(d) {
@@ -393,6 +498,31 @@ function works(d) {
   }).join('') + '</ul>';
 }
 
+const JUDGED = {'use now': ['use', '✓'], test: ['test', ''], watch: ['watch', ''], 'nothing new': ['old', ''], 'not for our card': ['off', '✕']};
+const LIFE = {active: 'active', quiet: 'quiet', gone: 'gone', copy: 'a copy'};
+
+function sources(d) {
+  const q = d.sources || {}, groups = listed(q.groups).map(g => ({name: g.name, note: g.note, rows: listed(g.rows)})).filter(g => g.rows.length);
+  $('h-sources').hidden = $('sources').hidden = !groups.length;
+  if (!groups.length) return;
+  const all = groups.flatMap(g => g.rows), known = Object.keys(JUDGED), said = r => String(r.verdict == null || r.verdict === '' ? 'no verdict yet' : r.verdict);
+  const verdicts = known.concat([...new Set(all.map(said))].filter(v => !known.includes(v)));   // a verdict this page does not know keeps its own words
+  const mark = (v, title) => { const m = own(JUDGED, v) || ['other', '?']; return `<i class="v ${m[0]}"${title ? ` title="${esc(title)}"` : ' aria-hidden="true"'}>${m[1]}</i>`; };
+  const took = r => r.took && !/^\s*(nothing|none|n\/a)\b/i.test(r.took);
+  const count = (rows, v) => rows.filter(r => said(r) === v).length;
+  const c = q.counts || {}, steps = [['looked_at', 'Looked at'], ['active', 'Still active'], ['took_from', 'We took from'], ['being_tested', 'In test now']].filter(([k]) => Number.isFinite(c[k]));
+  const most = Math.max(1, ...steps.map(([k]) => c[k]));
+  const row = r => `<li class="so${took(r) ? '' : ' none'}"><span class="sc"><b>${esc(r.code)}</b>${esc(own(LIFE, r.state) || r.state)}</span><span class="sv">${mark(said(r))}${esc(said(r))}</span>
+     <div class="sg"><b>${esc(r.good)}</b>${r.notes ? `<span>${esc(r.notes)}</span>` : ''}</div>${took(r) ? `<div class="sk"><b>We took:</b> ${esc(r.took)}${r.effect ? `<span>${esc(r.effect)} ${lab(r.label, r.effect)}</span>` : ''}</div>` : ''}</li>`;
+  put('sources', `${q.lead ? `<p style="margin:0 0 12px">${esc(q.lead)}</p>` : ''}${steps.map(([k, name]) => `<div class="fu"><span>${name}</span><div class="bar new" style="width:${(100 * c[k] / most).toFixed(1)}%">${c[k]}</div></div>`).join('')}
+   <div class="${steps.length ? 'sub' : ''}"><h3>Each mark is one source</h3>
+   <div class="leg vl">${verdicts.map(v => `<span>${mark(v)}<b>${count(all, v)}</b>${esc(v)}</span>`).join('')}</div>
+   ${groups.map(g => `<div class="vg"><div class="fn">${esc(g.name)}<small>${plural(g.rows.length, 'source')}</small></div><div class="vm" role="img" aria-label="${esc(verdicts.filter(v => count(g.rows, v)).map(v => count(g.rows, v) + ' ' + v).join(', '))}">${verdicts.map(v => g.rows.filter(r => said(r) === v).map(r => mark(v, `${r.code || ''}: ${v}`)).join('')).join('')}</div></div>`).join('')}</div>
+   <div class="sub"><h3>The lists: open a group to see its sources</h3>
+   ${groups.map((g, n) => { const t = g.rows.filter(took); return `<details class="fold" id="fold-g${n}"><summary><span class="gn">${esc(g.name)}</span><span class="gc">${plural(g.rows.length, 'source')}${t.length ? `, we took from ${t.length}` : ''}</span></summary>${g.note ? `<p class="dim sm" style="margin:0 0 10px">${esc(g.note)}</p>` : ''}<ul class="sl">${t.concat(g.rows.filter(r => !took(r))).map(row).join('')}</ul></details>`; }).join('')}</div>
+   ${q.note ? `<p class="dim sm">${esc(q.note)}</p>` : ''}`);
+}
+
 function timeline(d) {
   const K = {done: ['✓', 'done'], found: ['◆', 'found out'], problem: ['✕', 'problem'], plan: ['▶', 'started or planned']};
   const news = d.news || [];
@@ -430,7 +560,7 @@ function tick() {
 
 function render(d) {
   $('all').hidden = false;
-  [head, glance, road, parts, running, speed, crashes, works, timeline, you].forEach(part => {
+  [head, glance, road, parts, plan, running, speed, crashes, works, sources, timeline, you].forEach(part => {
     try { part(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
   });
 }

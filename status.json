@@ -1,7 +1,7 @@
 {
  "title": "Where we are",
- "headline": "You played this version for over two hours without a crash, and it is saved. The new goal is 60 real frames a second everywhere. In your session it was 40.",
- "now_note": "Helpers work on what you named: the shadows, the big character's punch, less delay, and more speed. Test runs wait until your game is closed.",
+ "headline": "The next version is ready for you, with its own icon on the desktop. It passed 59 crash runs and eight full play sessions. New in it: the monster's punch sends cars flying, frames are 3 to 5 percent shorter, and the slow first minutes after a new version are mostly gone. The goal is 60 real frames a second everywhere. It now reaches 45 in the police fight and 50 to 58 in the other scenes.",
+ "now_note": "The next version is ready to play. Test flights for the third repair of the dark spots are running now, then three small speed steps. Beside that nine helpers search other projects for ideas. Tests stop at once when you open the launcher.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
@@ -9,43 +9,43 @@
   "cpu": {
    "name": "Processor speed",
    "state": "here",
-   "note": "New goal: 60 everywhere. Your session: 40 on average, 24 at the busiest places, 50 at the quiet ones. A first saving in the game itself is built, not tested yet."
+   "note": "Goal: 60 real frames everywhere. The next version with the new power plan reaches 58 at the calm police station, 56 standing, 52 walking, 50 driving and 45 in a five-star police fight. The fight still needs a quarter less work per frame. The small steps in hand give 2 percent at most. The makers of our engine brought out a new form of it today that could be the big step. Testing it needs your yes."
   },
   "picture": {
    "name": "Picture",
    "state": "started",
-   "note": "You saw shadows that glitter a little. They are calm while the camera stands still, so I look for it in motion."
+   "note": "Cause found: the game works out the soft shadow between two surfaces from few samples. Where it changes fast, such as between her legs, some patches keep the old light while their neighbours already take the new. The second repair removes a quarter of the dark spots, measured over 19 walks. The third one also calms the light itself. It has not had a valid test flight yet."
   },
   "smooth": {
    "name": "Smoothness",
    "state": "started",
-   "note": "In the first seven minutes the laptop braked its processor four times for a second. That is most likely the stutter you felt. The next versions are checked for it."
+   "note": "In eight full play sessions no measured frame took longer than 50 milliseconds. The slow minutes after a new version are repaired in the next version. Open: your controller lost its connection six times, and the repair for that comes one version later."
   },
   "ship": {"name": "Ship", "state": "todo", "note": "Not started."}
  },
  "flights": {
   "label": "m",
-  "goal": 40,
+  "goal": 60,
   "rows": [["Road by the sea", 38.2, 59.9], ["Downtown", 24.6, 44.5], ["Coast", 27.5, 50.5], ["Harbour town", 24.6, 48.7], ["House", 27.5, 48.2]],
   "note": "Test flights that nobody plays: the camera flies a fixed route. Middle of 3 runs each. The road by the sea is capped at 60. All together: about 1.8 times as fast.",
   "factor": 1.8
  },
  "play": {
   "label": "m",
-  "goal": 40,
+  "goal": 60,
   "rows": {
-   "standing": {"name": "Standing", "old": 26, "runs": [49.2, 48.7, 49.7]},
-   "walking": {"name": "Walking", "old": null, "runs": [50.6, 54.3, 49.8]},
-   "driving": {"name": "Driving", "old": 21, "runs": [45.9, 44.9, 45.5]},
-   "calm": {"name": "Police station, calm", "old": 26, "runs": [45.0, 50.8, 43.1]},
+   "standing": {"name": "Standing", "old": 26, "runs": [55.9, 55.6, 55.0]},
+   "walking": {"name": "Walking", "old": null, "runs": [51.2, 55.0, 52.3]},
+   "driving": {"name": "Driving", "old": 21, "runs": [50.4, 48.8, 50.0]},
+   "calm": {"name": "Police station, calm", "old": 26, "runs": [57.6, 55.7, 60.0]},
    "police": {
     "name": "Police fight, five stars",
     "old": 25,
-    "runs": [37.6, 42.7, 37.0],
+    "runs": [44.9, 43.3, 49.2],
     "note": "It depends on where you look. Facing the open street costs more than facing a wall."
    }
   },
-  "note": "Final for this version: three full play sessions of ten minutes, frame generation off. The middle of the three counts."
+  "note": "The next version with the new power plan, frame generation off: three full play sessions of ten minutes. The middle of the three counts."
  },
  "framegen": {"label": "m", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
  "crashtest": {
@@ -75,14 +75,14 @@
   },
   "punch": {
    "name": "Punch of the big character",
-   "state": "fixing",
-   "note": "It should punch and send cars flying with every press. In your version it only works after a second menu row, and the menu does not say so."
+   "state": "works",
+   "note": "Done and shown in the game: every attack press swings, the arm lands with the hit, and cars fly. It comes with the next version."
   },
   "power": {
    "name": "Power button for more speed (next version)",
    "state": "works",
-   "label": "f",
-   "note": "One flight in the real game: on after 4 seconds, your own plan back at the end. Off until you press it."
+   "label": "m",
+   "note": "Tested in three full play sessions: 8 to 10 percent shorter frames in a police fight, while driving and standing. Your own plan came back every time. Off until you press it."
   },
   "reflections": {
    "name": "Clear reflections (next version)",
@@ -98,260 +98,307 @@
   "keep": {
    "name": "The menu remembers your choices",
    "state": "fixing",
-   "note": "You chose 2x frame generation. The next start goes back to 6x. A repair is being built."
+   "note": "Built: what you pick in the menu is still there at the next start. The launcher shows it and can take it back. Not tried in the game yet."
   }
  },
  "news": [
   {
-   "day": "2026-12-24",
-   "at": "03:57",
-   "kind": "found",
-   "text": "Proven: speed follows the power the processor gets. Loops on idle cores, at the same 75 watts, made frames 13 percent longer."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "05:27",
+   "day": "2026-12-25",
+   "at": "21:38",
    "kind": "done",
-   "text": "All 59 crash runs ended clean. With 95 percent confidence, that puts the crash rate under 5 percent a run."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "06:14",
-   "kind": "done",
-   "text": "Full play sessions done. Real frames a second: walking 51, standing 49, driving 46, police fights 38. The goal is 40."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "06:29",
-   "kind": "problem",
-   "text": "One picture showed her hair silver instead of dark. 42 seconds of video on the same street and 24 elsewhere did not bring it back."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "07:06",
-   "kind": "found",
-   "text": "A clue to the silver hair: with the engine's hair shadows switched off, it turns grey in the sun. The next version counts how often they fail."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "08:44",
-   "kind": "done",
-   "text": "The launcher no longer holds a strong PC at 30 frames a second. Older settings get one button that says so and changes it."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "09:00",
-   "kind": "found",
-   "text": "A picture feature of your card was never switched on: the one that cleans up mirrored light. A test run compares it now, off against on, in the same places."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "09:02",
-   "kind": "found",
-   "text": "A fault in how hair colours are loaded, real when the game is held at 30 frames a second. The next version repairs it. It is not proven to be the silver hair."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "09:58",
-   "kind": "found",
-   "text": "Clear reflections: signs in shop windows become readable and stone floors mirror the room. Your card could do it all along, it was never switched on. First look: no frames lost."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "09:58",
-   "kind": "done",
-   "text": "A test with all the highest picture settings: 16 % fewer frames while driving and hardly any visible difference. They stay out."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "09:58",
-   "kind": "problem",
-   "text": "The laptop itself slows down to a crawl for one second, seven times in five hours of play. A recorder now looks for the reason."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "10:33",
-   "kind": "problem",
-   "text": "Correction: please do not raise the processor power limit. In 43 test runs the game was not faster with more power. A test of the Windows power plan is running now."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "10:33",
-   "kind": "found",
-   "text": "Another project on this PC starts Linux every ten minutes. More than a third of all stutters in 5.8 hours of play fall into the few seconds around it."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "10:33",
-   "kind": "found",
-   "text": "Changing a picture setting during play makes a lamp's shadow vanish until you leave the place. It is on the repair list."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "12:04",
-   "kind": "found",
-   "text": "Found: with even processor clocks the game runs about 15 % faster in a police fight and while driving, at 60 instead of 75 watts. One test so far. The second one flies with frame generation, as you play."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "13:24",
-   "kind": "done",
-   "text": "Second full test, this time with frame generation as you play. Both tests together: police fights about 10 % faster, driving about 11 % faster, standing about 8 % faster. The slow moments in the drive got shorter too."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "13:24",
-   "kind": "found",
-   "text": "With the new power plan the graphics card sets the pace, not the processor. The card is held back by heat: 85 degrees, 140 of 175 watts."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "13:24",
-   "kind": "found",
-   "text": "Her silver hair: the game draws a box around her hair, and only hair inside it gets its shadow. After a quick turn the curls may fly out of that box. A test flight with a larger box comes next."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "14:40",
-   "kind": "problem",
-   "text": "Correction: clear reflections do cost frames as you play. Standing 48 to 41, driving 42 to 37, police fights 37 to 34 real frames a second. In one of five test runs the graphics card dropped out. So they become a choice in the launcher and stay off by default."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "14:40",
-   "kind": "done",
-   "text": "Five more switches for the processor tested in four full sessions: the best gains 0.6 %. None goes in."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "15:22",
-   "kind": "done",
-   "text": "The power plan is decided. Over three test flights: police fights 32 to 35, driving 36 to 41 real frames a second, and the processor takes 66 watts instead of 76. The button for it in the launcher is being tested."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "15:22",
-   "kind": "problem",
-   "text": "A lamp at the police station loses its shadow after you change a picture setting. The first try to record why slowed the game to one frame a second, so that test does not count. A lighter one follows."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "15:22",
-   "kind": "done",
-   "text": "The next version now flies its own 59 crash runs, half of them with the new power plan."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "15:47",
-   "kind": "found",
-   "text": "The lamp again: two flights show that a change of a picture setting does not always take its shadow, and my first explanation was wrong. A flight with 13 changes in a row comes after the crash runs."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "16:13",
-   "kind": "found",
-   "text": "Why the game stutters for two seconds every ten minutes on this PC: another project starts a Linux machine that takes half the processor. A higher priority for the game does not help, I tested it. The new power plan does: in the same bursts 4 of 1,511 frames were long, with your plan 230 of 1,280."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "16:53",
-   "kind": "done",
-   "text": "The power button is finished. I tested it on your Windows: your own plan came back after a normal end and after the launcher was killed. It comes with the next version and stays off until you press it."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "16:53",
-   "kind": "found",
-   "text": "Where the graphics card spends its time: it is finished with a frame in 15 to 18 milliseconds and then waits for the processor. So more speed in police fights has to come from the processor side."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "17:43",
-   "kind": "found",
-   "text": "I had the code read for the lost graphics card. No cause is proven, but most suspects are ruled out. Two things are left that the engine asks for and this PC does not have: more shader memory and a newer NVIDIA driver. We do that together after your play-test."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "17:49",
-   "kind": "problem",
-   "text": "Correction: the graphics card sets the pace only with frame generation on, and not in police fights. There it is still the processor."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "17:49",
-   "kind": "problem",
-   "text": "Correction: the new power plan kept frames short in a test with artificial bursts. Whether it helps against the stutter every ten minutes in real play is still open: only 3 cases so far."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "17:49",
-   "kind": "found",
-   "text": "Her silver hair: quick turns are ruled out as the cause, and 160 screenshots did not bring it back. 1,480 close-ups since that one picture, all dark."
-  },
-  {
-   "day": "2026-12-24",
-   "at": "17:49",
-   "kind": "done",
-   "text": "A repair is ready in case changing a picture setting with frame generation on can lose the graphics card. A flight with 13 such changes decides whether the next version needs it."
+   "text": "The punch ignored the first press after a minute without input. Repaired. A new build with it is being made."
   },
   {
    "day": "2026-12-25",
-   "at": "05:21",
+   "at": "21:59",
    "kind": "done",
-   "text": "Your play-test: 129 minutes without a crash. This version is saved on both drives, so nothing can overwrite it."
+   "text": "The newer NVIDIA driver is installed, and the shader memory is as large as the engine asks for. Thank you for the click."
   },
   {
    "day": "2026-12-25",
-   "at": "05:21",
+   "at": "22:01",
    "kind": "found",
-   "text": "Your session ran at 40 real frames a second on average. At first you had 6x frame generation, then you chose 2x and kept it."
+   "text": "The laptop's own screen gets every frame through a second graphics chip. That costs some speed and adds delay. The laptop can switch by itself when our game starts. I will test it."
   },
   {
    "day": "2026-12-25",
-   "at": "05:21",
+   "at": "22:02",
    "kind": "found",
-   "text": "The stutter in your first minutes: the laptop braked its own processor to an eighth of its speed for about a second, four times. That made 22 of the 53 frames over a tenth of a second."
+   "text": "The driver gives known games settings for less processor work. Ours gets none, because the driver does not know it. I will test that too."
   },
   {
    "day": "2026-12-25",
-   "at": "05:21",
-   "kind": "problem",
-   "text": "Even with little on screen a frame takes 18 thousandths of a second, and 60 frames a second allow 17. So 60 needs less work in every scene, not only in the busy ones."
+   "at": "22:17",
+   "kind": "found",
+   "text": "The first press after a pause strikes now, tested in the game. His arm still does not swing. The cause is found: my animation pushes the game's own punch away."
   },
   {
    "day": "2026-12-25",
-   "at": "05:21",
-   "kind": "plan",
-   "text": "Five helpers started at 04:39: less work in the engine, the shadows, the punch, less delay, and which parts of the game may stay at 30 steps a second."
+   "at": "22:27",
+   "kind": "found",
+   "text": "By day the shadows do not glitter, not even while she walks. I looked at them enlarged, frame by frame. Next I compare night, street lamps and indoors, your build against the new one."
   },
   {
    "day": "2026-12-25",
+   "at": "22:45",
+   "kind": "found",
+   "text": "Correction: I wrote that my animation pushes the game's own punch away. That is not the reason. With my part switched off he does not punch either. The heavy swing does show on him when it is repeated, so the next test is about how it is started."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "23:04",
+   "kind": "found",
+   "text": "Kyle's arm swings now. I had given the game a wrong unit for one time value, so every swing was over before it could be seen. Filmed in a test build tonight. The next flight checks that the arm lands at the same moment as the hit."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "23:13",
+   "kind": "found",
+   "text": "The glittering shadows: I looked by day, at night, indoors and with 2x frame generation, and could not find them. I need the place from you, or a photo of the screen, at your next session."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "23:24",
+   "kind": "found",
+   "text": "The glitter is most likely the made-up frames of 2x frame generation. They are a little softer than the real ones, so grass and shadow edges flicker. I am now comparing three ways to make those frames."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "23:27",
+   "kind": "done",
+   "text": "The punch works: every press swings, and the arm lands with the hit. One fault left, his own blast can kill him. The repair is being tested tonight."
+  },
+  {
+   "day": "2026-12-25",
+   "at": "23:43",
+   "kind": "found",
+   "text": "I compared four ways to make the extra frames of 2x. My idea for making them sharper did not hold in the test. We keep the current way."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "00:04",
+   "kind": "done",
+   "text": "Thank you for the click. Three test copies now use driver settings that known games get. Twelve runs tonight show whether they help."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "00:12",
+   "kind": "done",
+   "text": "The monster's punch is finished and shown in the game: swing, impact and flying car fit together."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "00:06",
+   "kind": "found",
+   "text": "First speed run: one repair in the engine makes frames about 5 percent shorter. Twelve more runs tonight check it."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "00:40",
+   "kind": "found",
+   "text": "You said it stuttered at first and then became much better. Found: after every new version, Windows and the graphics driver rework the shaders in the background for five to six minutes. In that time the game is 30 to 70 percent slower. A repair is written and flies tonight."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "01:22",
+   "kind": "found",
+   "text": "Twelve runs on driver settings are done. Letting the laptop switch the screen to the NVIDIA chip made the parked street a third slower, so that is out. The two hidden settings change nothing."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "01:24",
+   "kind": "done",
+   "text": "One speed repair is proven: frames are 3 to 5 percent shorter with the same picture. Two other ideas did not help and stay off."
+  },
+  {"day": "2026-12-26", "at": "01:36", "kind": "found", "text": "The test for less delay with 2x frame generation shows no difference. It stays off."},
+  {
+   "day": "2026-12-26",
+   "at": "02:13",
+   "kind": "done",
+   "text": "The slow first minutes after a new version are repaired. While driving, frames are 11 percent shorter in that time, 20 percent in the first minute."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "02:52",
+   "kind": "found",
+   "text": "About the glittering shadows: please check them on foot, not in the car. While driving I count more flicker without frame generation than with it, so the car tells us nothing."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "05:43",
+   "kind": "found",
+   "text": "Your build and the new one, filmed on the same four walks by night and day: same picture, shadows whole in both. I was wrong that 2x frame generation explains the glitter everywhere: it only shows on grass."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "07:32",
+   "kind": "done",
+   "text": "The next version passed its 59 crash runs, all clean. One more run did not count, because another test of mine got in its way."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "07:36",
+   "kind": "found",
+   "text": "With the new power plan the game was faster in all eight comparisons of the crash runs, by 6 to 15 percent. The play sessions running now measure it properly."
+  },
+  {
+   "day": "2026-12-26",
    "at": "07:37",
    "kind": "problem",
-   "text": "Corrected: that the laptop's brake was the stutter you felt is likely, not proven. The brakes themselves are measured."
+   "text": "Correction about the shadows: my test only finds single flickering points. Whole patches that vanish for a moment slip through it. Other teams found three faults that can cause exactly that, and our engine may have them too. I test them next."
   },
   {
-   "day": "2026-12-25",
-   "at": "07:37",
-   "kind": "problem",
-   "text": "Only one of the five helpers has worked since 04:39. The other four were stopped by a usage limit before they began, and started again at 05:36."
+   "day": "2026-12-26",
+   "at": "09:16",
+   "kind": "done",
+   "text": "The play sessions are done. With the new power plan: 8 percent shorter frames in a five-star police fight, 10 percent while driving. The fight runs at 45 frames a second, so the old goal of 40 is met."
   },
   {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
+   "at": "08:33",
+   "kind": "found",
+   "text": "I think I found your glittering shadows. At every step, where one leg uncovers the other, the shadow on it breaks into dark flakes for a moment. My earlier test could not see it, because it skips everything that moves."
+  },
+  {
+   "day": "2026-12-26",
    "at": "10:28",
    "kind": "found",
-   "text": "At 60 frames a second the game moves far-away people twice as often as the console does. A switch now keeps the console's pace for them. She and everything near her stay at full pace. Not tested in the game yet."
+   "text": "Correction: seven other settings were tried against the flakes, not eleven. Four were surely on and do not help: two newer upscaler models, Ray Reconstruction and full resolution. The best quality settings of the game itself, set from the start, do not help either."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "09:35",
+   "kind": "done",
+   "text": "The next version has its own icon on your desktop: \"Stoked next version\". Your current version and its save stay as they are."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "09:25",
+   "kind": "found",
+   "text": "Your controller lost its cable connection six times during your play-test, for one to ten seconds. Windows logged it too. Each time the picture stuttered for half a second. Please try another cable or USB port."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "10:19",
+   "kind": "found",
+   "text": "Two suspected causes of the dark flakes are ruled out: six flights of ten equal walks each, and the flakes stay the same."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "10:45",
+   "kind": "found",
+   "text": "The upscaler is not to blame for the dark spots: they are there with DLSS, with FSR, with XeSS and without any of them. They are in the game's own shading, as if a shadow was drawn for only every second pixel and not smoothed yet."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "11:10",
+   "kind": "found",
+   "text": "The step that makes the dark spots is found. The game works out the soft shadow between two surfaces for only every second pixel, from few samples, and shows those pixels raw. It is a weakness of the game itself, not a fault of our engine. A first repair is being tested."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "11:50",
+   "kind": "found",
+   "text": "The first repair for the dark spots was too weak: only 15 to 20 % fewer. But it showed the real reason. The game decides patch by patch whether to keep the old light, and it decides from noisy values. The second repair calms those values before the decision."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "12:50",
+   "kind": "found",
+   "text": "The second repair for the dark spots works, but only by a quarter: 19 walks, repaired and unrepaired in turns. The dots that are left come from the light itself, which the game picks at random for every pixel. The third repair calms that light too. A side effect was found as well: thin edges of buildings change by a hair in a still picture. The next version leaves those alone."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:24",
+   "kind": "found",
+   "text": "Two speed ideas are closed. Coarser cars and wrecks give nothing, and there are no tiny objects to leave out. One worry is gone as well: the sun and its shadows were there in all 46 daytime starts we filmed."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:28",
+   "kind": "problem",
+   "text": "The third repair for the dark spots stayed off in its first test flight, because it did not find the picture it needs. The log said so, so nothing was read wrongly. It is repaired and being built again."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "13:44",
+   "kind": "problem",
+   "text": "The third repair for the dark spots made the test game lose the graphics card. That was my mistake: it wrote the light in a form the card cannot write. Your versions do not contain this repair. It is corrected, a new test checks for exactly this, and the next build is running."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:09",
+   "kind": "plan",
+   "text": "A big search for new ideas has started: your three links, your bookmarks since 10 December, and a whole hub with 1,367 projects. Nine helpers read the sources. Rule for every idea: more frames with the same picture, a better picture for little cost, or both. Everything else is dropped."
+  },
+  {
+   "day": "2026-12-26",
+   "at": "14:01",
+   "kind": "found",
+   "text": "One suspect for the stutter in your first minutes is ruled out. A background job that loads shaders took 33 seconds in your session, and only one long frame fell into it. Most came after it, up to minute 6."
   }
  ],
- "next": ["Less work for the processor: the engine, and parts of the game made for 30 frames a second", "Shadows, the punch, and less delay with 2x frame generation", "One build with all of it, then 59 crash runs from the start", "Full play sessions, with your Windows power plan and with the new one", "Your next play-test"],
+ "next": ["Your play-test of the next version, whenever you like", "The third repair for the dark spots: one build, then three test flights", "One test flight for three small speed steps in the game's own work"],
  "needs": {
-  "lead": "Three things, whenever you are back.",
-  "text": "Close the game that is still in its pause menu, so that the test runs can start. Tell me the colour of the light in the power button: it shows the cooling mode. And say when it suits you to install the newer NVIDIA driver with me, about 10 minutes.",
-  "later": "Later: one administrator click for larger memory pages, which the engine asked for and Windows refused."
+  "lead": "Two things.",
+  "text": "Play the next version when you like. Where shadows glitter, press F6 and choose SAVE SCREENSHOT. And one yes or no: may I test the new form of our engine in a folder of its own? Your versions and your saves stay as they are.",
+  "later": "Later: restart your internet router once, because this PC sends very slowly and that stops my helpers. And one administrator click for larger memory pages."
+ },
+ "next_stopped": "",
+ "parts": {
+  "steps": ["Cause", "Built", "Checked", "In game"],
+  "rows": [
+   {
+    "name": "The monster's punch",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Done and shown in the game. Every press gives a visible swing, the arm lands with the hit, cars fly 13 to 34 metres, and his own blast no longer hurts him. It comes with the next build."
+   },
+   {
+    "name": "The menu remembers your choices",
+    "steps": ["yes", "yes", "yes", "no"],
+    "note": "Your 2x frame generation is still there at the next start. The launcher shows it and can take it back."
+   },
+   {
+    "name": "Shadows that glitter",
+    "steps": ["half", "yes", "yes", "no"],
+    "note": "Cause found: where the soft shadow between two surfaces changes fast, some patches keep the old light while their neighbours already take the new. The second repair removes a quarter of the dark spots. Not enough yet; the third is being built."
+   },
+   {
+    "name": "Less delay with 2x frame generation",
+    "steps": ["half", "yes", "yes", "no"],
+    "note": "Tested tonight: 1 millisecond more or less, which is nothing. It stays switched off. What shortens the delay is more real frames."
+   },
+   {
+    "name": "Faster reading in the engine",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Proven in 13 runs: frames are 3 to 5 percent shorter, with the same picture. It comes with the next build."
+   },
+   {"name": "Less repeated work in the engine", "steps": ["yes", "yes", "yes", "no"], "note": "13 runs show no clear gain. It stays switched off."},
+   {"name": "Far-away people at the console's pace", "steps": ["yes", "yes", "yes", "no"], "note": "13 runs show no gain. It stays switched off."},
+   {
+    "name": "Stutter at the start",
+    "steps": ["yes", "yes", "yes", "yes"],
+    "note": "Proven on a fresh copy of the game: while driving, frames are 11 percent shorter in the first minutes after a new version, 20 percent in the very first one. It comes with the next build."
+   }
+  ],
+  "note": "What is finished here comes with the next version, which has passed its 59 crash runs."
+ },
+ "session": {
+  "label": "f",
+  "name": "Your session, real frames a second",
+  "goal": 60,
+  "rows": [
+   ["Little on screen", 48.8, "under 3,000 objects, 32 min"],
+   ["Some", 42.4, "3,000 to 6,000 objects, 26 min"],
+   ["Much", 38.0, "6,000 to 9,000 objects, 44 min"],
+   ["Very much", 33.6, "9,000 to 12,000 objects, 21 min"],
+   ["The busiest places", 25.9, "over 12,000 objects, 3 min"]
+  ],
+  "note": "Two hours of your play with 2x frame generation. Only real frames count here. Even the quiet places have to get faster."
  },
  "auto": {
-  "flying": false,
-  "newest": {"kind": "next", "n": 31, "scene": "Walking", "state": "ok", "start": "18:14", "end": "18:18"},
+  "flying": true,
+  "newest": {"kind": "single", "state": "air", "start": "14:11", "end": null},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -381,14 +428,14 @@
   },
   "next": {
    "started": true,
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
-   "clean": 31,
-   "void": 0,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 59,
+   "void": 1,
    "crashed": false,
    "total": 59,
    "run_min": 3.8,
-   "left_min": 106
+   "left_min": 0
   }
  },
- "updated": "2026-12-25T18:07:36Z"
+ "updated": "2026-12-26T20:15:06Z"
 }
