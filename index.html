@@ -373,7 +373,7 @@ function glance(d) {
   const proof = listed((d.timeline || {}).phases).find(p => p.clock && p.left_runs);
   if (!proof) t.push(`<div class="tile"><b>${cr.clean || 0} of 59</b><span>crash runs clean${cr.crashed ? ', then ✕ a crash' : ''}${nx.started ? ': your version' : ''}</span>${bar(cr.clean || 0, 59)}</div>`);
   if (nx.started) t.push(`<div class="tile"><b>${nx.clean || 0} of 59</b><span>crash runs clean${nx.crashed ? ', then ✕ a crash' : ''}: ${d.next_stopped ? 'the build before the next one' : 'the next version'}</span>${bar(nx.clean || 0, 59)}</div>`);
-  if (proof) t.push(`<div class="tile"><b>${proof.left_runs} left</b><span>test runs until your next version, about ${hm(proof.left_min)}. <a href="timeline.html#ph-${esc(proof.id)}">See when</a></span>${tag('e')}</div>`);
+  if (proof) t.push(`<div class="tile"><b>${proof.left_runs} left</b><span>${esc(proof.until || 'test runs until your next version')}, about ${hm(proof.left_min)}. <a href="timeline.html#ph-${esc(proof.id)}">See when</a></span>${tag('e')}</div>`);
   $('glance').innerHTML = t.join('');
 }
 

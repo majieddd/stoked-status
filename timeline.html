@@ -236,8 +236,8 @@ function glance(d, when) {
   if (now) tiles.push(`<div class="tile"><b>${runs(now) > 1 ? `${now.done} of ${runs(now)}` : 'Now'}</b><span>${esc(now.name)}${runs(now) > 1 ? ', running now' : ''}</span>${runs(now) > 1 ? `<div class="pb" aria-hidden="true"><i style="width:${(100 * now.done / runs(now)).toFixed(1)}%"></i></div>` : ''}</div>`);
   if (p) {
     const w = when['/' + p.id];
-    tiles.push(`<div class="tile"><b>${p.left_runs} left</b><span>test runs until your next version, about ${hm(p.left_min)} of free PC time</span>${tag('e')}</div>`);
-    tiles.push(`<div class="tile"><b>${clock(w.to)} to ${clock(w.late)}</b><span>your next version is ready, if nobody uses the PC until then</span>${tag('e')}</div>`);
+    tiles.push(`<div class="tile"><b>${p.left_runs} left</b><span>${esc(p.until || 'test runs until your next version')}, about ${hm(p.left_min)} of free PC time</span>${tag('e')}</div>`);
+    tiles.push(`<div class="tile"><b>${clock(w.to)} to ${clock(w.late)}</b><span>${esc(p.ready || 'your next version is ready')}, if nobody uses the PC until then</span>${tag('e')}</div>`);
   }
   const f = (d.timeline || {}).flown;
   if (f) tiles.push(`<div class="tile"><b>${esc(f)}</b><span>test flights with the new engine since December 23</span>${tag('m')}</div>`);

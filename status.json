@@ -1,7 +1,7 @@
 {
  "title": "Where we are",
- "headline": "Your next version is built and in its proof tonight. New in it: clean skin without dark spots, frames 3 percent shorter, and three repairs. The goal is 60 real frames a second everywhere. The version on your desktop reaches 50 to 58, and 38 to 45 in the five-star fight.",
- "now_note": "Your next version is in its proof. The tests wait while you use the PC, and they stop at once when you open the launcher.",
+ "headline": "Your next version is ready, with its own icon on your desktop: \"Stoked next version\". 59 of 59 crash runs were clean. New since you last played: cars fly when the monster punches, clean skin without dark spots, more speed, and a menu that remembers your choices. With the new power plan it reaches 56 frames a second standing, 48 to 50 driving, and 40 to 48 in the five-star fight. The goal is 60 everywhere.",
+ "now_note": "Your next version is ready to play. The tests go on with the repairs that come after it. They wait while you use the PC.",
  "road": {
   "learn": {"name": "Learn", "state": "done", "note": "Done"},
   "choose": {"name": "Choose the engine", "state": "done", "note": "Done"},
@@ -9,10 +9,10 @@
   "cpu": {
    "name": "Processor speed",
    "state": "here",
-   "note": "50 to 58 frames, and 38 to 45 in the five-star fight. The goal is 60. Your next version makes frames 3 percent shorter."
+   "note": "With the new power plan: 47 to 60 frames, and 40 to 48 in the five-star fight. The goal is 60. For the fight I know no way there yet."
   },
   "picture": {"name": "Picture", "state": "started", "note": "The dark spots on her skin are solved. More repairs are built and wait for their tests."},
-  "smooth": {"name": "Smoothness", "state": "started", "note": "No frame over 50 milliseconds in eight sessions. Open: your controller that drops out."},
+  "smooth": {"name": "Smoothness", "state": "started", "note": "One frame over 50 milliseconds in nine full sessions. Open: your controller that drops out."},
   "ship": {"name": "Ship", "state": "todo", "note": "Not started."}
  },
  "flights": {
@@ -26,18 +26,18 @@
   "label": "m",
   "goal": 60,
   "rows": {
-   "standing": {"name": "Standing", "old": 26, "runs": [55.9, 55.6, 55.0]},
-   "walking": {"name": "Walking", "old": null, "runs": [51.2, 55.0, 52.3]},
-   "driving": {"name": "Driving", "old": 21, "runs": [50.4, 48.8, 50.0]},
-   "calm": {"name": "Police station, calm", "old": 26, "runs": [57.6, 55.7, 60.0]},
+   "standing": {"name": "Standing", "old": 26, "runs": [55.6, 56.2, 55.8, 56.0, 55.2]},
+   "walking": {"name": "Walking", "old": null, "runs": [53.4, 59.3, 51.4, 55.4, 58.0]},
+   "driving": {"name": "Driving", "old": 21, "runs": [48.3, 49.6, 47.9, 48.9]},
+   "calm": {"name": "Police station, calm", "old": 26, "runs": [47.2, 60.0, 59.5, 60.0, 57.5]},
    "police": {
     "name": "Police fight, five stars",
     "old": 25,
-    "runs": [44.9, 43.3, 49.2],
+    "runs": [39.9, 48.1, 44.2, 45.0, 42.9],
     "note": "It depends on where you look. With the open street in view it is 38 to 40."
    }
   },
-  "note": "The version on your desktop with the new power plan, frame generation off: three full play sessions of ten minutes. The middle of the three counts."
+  "note": "Your next version with the new power plan, frame generation off: full play sessions of ten minutes, flown tonight. The middle run counts."
  },
  "framegen": {"label": "m", "shown": 4, "text": "Frame generation works: 4 pictures on screen for each real frame. Only while the game window is in front."},
  "crashtest": {
@@ -94,24 +94,6 @@
   }
  },
  "news": [
-  {
-   "day": "2026-12-26",
-   "at": "14:01",
-   "kind": "found",
-   "text": "One suspect for the stutter in your first minutes is ruled out. A background job that loads shaders took 33 seconds in your session, and only one long frame fell into it. Most came after it, up to minute 6."
-  },
-  {
-   "day": "2026-12-26",
-   "at": "14:56",
-   "kind": "plan",
-   "text": "The search for new ideas is done: 236 sources, 72 ideas that pass your filter. 21 are open in the new test plan below, 8 builders are at work on them. Every source is in the new list, with what we took from it."
-  },
-  {
-   "day": "2026-12-26",
-   "at": "14:58",
-   "kind": "found",
-   "text": "One new speed step froze the game twice in our tests, as soon as the city was there. It is out. It was never in a version of yours."
-  },
   {
    "day": "2026-12-26",
    "at": "15:00",
@@ -333,11 +315,29 @@
    "at": "01:06",
    "kind": "done",
    "text": "New on this site: a timeline with every test, and a changelog. The test list on your PC reads the same timeline, so it decides what comes next."
+  },
+  {
+   "day": "2026-12-27",
+   "at": "05:19",
+   "kind": "done",
+   "text": "Your next version is ready. All of its tests have passed, and its icon is on your desktop."
+  },
+  {
+   "day": "2026-12-27",
+   "at": "05:19",
+   "kind": "found",
+   "text": "At first the new version looked a little slower than the one before it. So I flew both in the same night: the new one is ahead, standing by 3.2 and driving by 2.6 percent. It was the PC that had become slower since yesterday."
+  },
+  {
+   "day": "2026-12-27",
+   "at": "05:19",
+   "kind": "found",
+   "text": "Why the PC is slower: since the graphics driver was reset yesterday at 13:42, Windows itself takes 2 to 3 percent of the graphics card, and the same picture costs more work. A restart of Windows should give 3 to 4 percent back. That is an estimate, and the next test after your restart checks it."
   }
  ],
  "needs": {
-  "lead": "Nothing tonight.",
-  "text": "Leave the laptop on and plugged in, and please do not restart Windows until the tests are over. When you use the PC they wait, and they go on by themselves two minutes after you stop. Then it is your turn: play your next version. Where shadows look broken, press F6 and choose SAVE SCREENSHOT.",
+  "lead": "Your turn: play the next version.",
+  "text": "The icon is \"Stoked next version\". Please restart Windows first. It wants to update anyway, and I expect the game to run 3 to 4 percent faster after it (an estimate). In the launcher, press \"Use it\" once: it switches on the new power plan, and that alone is worth 8 to 11 percent. Worth trying: a punch, bare legs while walking, a long fight with sound, and the first minutes. Where shadows look broken, press F6 and choose SAVE SCREENSHOT.",
   "later": "When you have a minute: a yes or no to Windows Developer Mode for one test, another cable or USB port for your controller, one restart of your internet router, and one administrator click for larger memory pages."
  },
  "next_stopped": "",
@@ -370,7 +370,7 @@
     "note": "Our repair read the wrong mark in your save. It reads the right one now."
    }
   ],
-  "note": "You get this version when every test on the timeline has passed."
+  "note": "This version is ready. Every test of its proof has passed."
  },
  "plan": {
   "lead": "Every idea passed your filter: more frames with the same picture, or a better picture for little cost. Each one gets a prediction first, then a test that can prove it wrong.",
@@ -3523,7 +3523,7 @@
  "timeline": {
   "lead": "Every test of this project: what it is for, how long it takes, and what comes next. The test list on your PC reads the same file, so nothing runs that is not on this page.",
   "note": "Tests only run when nobody uses the PC, so the clock times move when you play or write to me.",
-  "flown": 440,
+  "flown": 480,
   "phases": [
    {
     "id": "d23",
@@ -4317,11 +4317,9 @@
    },
    {
     "id": "proof",
-    "name": "Tonight: the proof of your next version",
-    "what": "Your next version is built. These tests decide whether you get it.",
-    "clock": true,
-    "spare": 48,
-    "open": true,
+    "name": "The night to December 27: the proof of your next version",
+    "what": "59 crash runs, eight full sessions and three flights through everything. It passed.",
+    "open": false,
     "tests": [
      {
       "id": "gate",
@@ -4370,65 +4368,83 @@
       "id": "crash-next",
       "name": "59 crash runs in a row",
       "for": "59 clean runs in a row mean fewer than 1 crash in 20 runs, with 95 percent confidence.",
-      "state": "running",
+      "state": "done",
       "runs": 59,
       "each": 4.2,
       "how": "Short runs: standing, driving, walking and a police fight, in turns. Half of them with frame generation.",
       "pass": "All 59 clean, in a row.",
       "fail": "The first crash ends the series. The cause comes first, then a new count from zero.",
+      "minutes": 225,
       "start": "2026-12-27T04:48:39Z",
-      "done": 31,
-      "air": true,
-      "left": 28
+      "end": "2026-12-27T09:01:38Z",
+      "result": "59 of 59 clean. No crash, no lost graphics card, no hang, and nothing about it in Windows' own log either.",
+      "label": "m",
+      "done": 59,
+      "left": 0
      },
      {
       "id": "sess-next",
       "name": "Full play sessions",
       "for": "Is it at least as fast as the version on your desktop, in every scene?",
-      "state": "next",
-      "runs": 6,
+      "state": "done",
+      "runs": 8,
       "each": 12,
       "how": "Ten minutes each of standing, walking, police station, five-star fight and driving. Three with your power plan, three with the new one.",
       "pass": "Three valid sessions with each power plan. Not more than 4 percent slower in the fight or while driving.",
       "fail": "You do not get it before the cause is known.",
       "note": "Up to ten, when one does not count.",
-      "done": 0,
-      "left": 6
+      "minutes": 90,
+      "start": "2026-12-27T09:01:58Z",
+      "end": "2026-12-27T10:33:49Z",
+      "result": "All eight clean, three valid ones with each power plan. Nothing is more than 4 percent slower than before. The new power plan makes frames 9 to 11 percent shorter while standing, walking and driving.",
+      "label": "m",
+      "done": 8,
+      "left": 0
      },
      {
       "id": "func-off",
       "name": "The same flight, without frame generation",
       "for": "The flight through everything once more, with frame generation off.",
-      "state": "next",
+      "state": "done",
       "runs": 1,
       "each": 9,
       "pass": "It ends by itself, without an error, and every new part says it is on.",
       "fail": "The list stops, and I look at it first.",
-      "done": 0,
-      "left": 1
+      "minutes": 7,
+      "start": "2026-12-27T10:34:08Z",
+      "end": "2026-12-27T10:41:13Z",
+      "result": "Passed. No errors, all ten savings on, the chase ends, pictures whole.",
+      "label": "f",
+      "done": 1,
+      "left": 0
      },
      {
       "id": "warm",
       "name": "Warm-up in your own folder",
       "for": "The first start of a new version is rough for some minutes. This flight takes them, so that you do not get them.",
-      "state": "next",
+      "state": "done",
       "runs": 1,
       "each": 12,
       "how": "One full session from the folder you will play from, with your settings and a copy of your save. After it the icon goes on your desktop.",
       "pass": "It ends by itself, without an error.",
       "fail": "No icon until it does.",
-      "done": 0,
-      "left": 1
+      "minutes": 12,
+      "start": "2026-12-27T11:06:47Z",
+      "end": "2026-12-27T11:18:51Z",
+      "result": "Passed. Your own folder is warmed up, and the icon opens the launcher.",
+      "label": "f",
+      "done": 1,
+      "left": 0
      }
     ],
-    "state": "running",
-    "left_min": 211,
-    "left_runs": 36
+    "state": "done",
+    "left_min": 0,
+    "left_runs": 0
    },
    {
     "id": "you",
     "name": "Your turn",
-    "what": "",
+    "what": "The version is ready. Its icon is \"Stoked next version\".",
     "open": true,
     "tests": [
      {
@@ -4437,7 +4453,7 @@
       "for": "Only you can say whether it feels right.",
       "state": "you",
       "runs": 1,
-      "how": "As long as you like, half an hour already helps. Worth trying: a punch, bare legs while walking, the sound in a long fight, and the first minutes.",
+      "how": "As long as you like, half an hour already helps. Best after a restart of Windows. Worth trying: a punch, bare legs while walking, the sound in a long fight, and the first minutes.",
       "done": 0,
       "left": 0
      }
@@ -4451,7 +4467,38 @@
     "name": "Next: repairs that are ready to test",
     "what": "Built and switched off. What wins goes into the version after yours.",
     "open": true,
+    "clock": true,
+    "spare": 20,
+    "until": "test runs until these repairs are judged",
+    "ready": "these repairs are judged",
     "tests": [
+     {
+      "id": "old-new",
+      "name": "Old against new, in one night",
+      "for": "The full play sessions say the next version drives a little slower than the one on your desktop. Is it the version, or was the PC slower tonight?",
+      "state": "running",
+      "runs": 5,
+      "each": 12,
+      "how": "The same full session with both versions in turns, in the same night. The third flight of the new version also uses the complete list of prepared programs, as your own folder has it now.",
+      "pass": "The next version is not slower than yours, and it starts and runs as well with the complete list.",
+      "fail": "Then I repair that first and tell you.",
+      "start": "2026-12-27T10:41:36Z",
+      "done": 2,
+      "air": true,
+      "left": 3
+     },
+     {
+      "id": "restart",
+      "name": "The same version after a restart of Windows",
+      "for": "Tonight the PC was 3 to 4 percent slower than yesterday morning, with the same version. Since yesterday noon Windows itself takes a part of the graphics card. Does a restart give it back?",
+      "state": "you",
+      "runs": 1,
+      "how": "You restart Windows when it suits you. Then one full session flies by itself.",
+      "pass": "Nothing of the graphics card goes to Windows any more, and frames are 3 to 4 percent shorter.",
+      "fail": "Then it is something else, and I keep looking.",
+      "done": 0,
+      "left": 0
+     },
      {
       "id": "pf-phone",
       "name": "The phone and trees that pop up",
@@ -4585,9 +4632,9 @@
       "left": 1
      }
     ],
-    "state": "ahead",
-    "left_min": 78,
-    "left_runs": 11
+    "state": "running",
+    "left_min": 114,
+    "left_runs": 14
    },
    {
     "id": "save",
@@ -4876,7 +4923,7 @@
    },
    {
     "id": "last",
-    "name": "And then: the proof of the version after next",
+    "name": "And then: the proof of the version after it",
     "what": "",
     "tests": [
      {
@@ -4986,24 +5033,24 @@
    }
   ]
  },
- "next": ["59 crash runs in a row", "Full play sessions", "The same flight, without frame generation", "Warm-up in your own folder", "You play the next version", "The phone and trees that pop up"],
+ "next": ["Old against new, in one night", "You play the next version", "The same version after a restart of Windows", "The phone and trees that pop up", "Writing on vans and slanted walls", "Glass and far windows at night"],
  "changes": {
   "lead": "What changed, version by version. Every update adds its lines here.",
   "versions": [
    {
     "id": "next",
     "name": "Your next version",
-    "state": "in its proof",
+    "state": "ready to play",
     "when": "December 27",
-    "note": "Built, and in its proof tonight. You get it when every test on the timeline has passed.",
+    "note": "Its icon is called \"Stoked next version\". 59 of 59 crash runs clean, and every other test passed. It holds everything of the version that was waiting there, too.",
     "open": true
    },
    {
     "id": "desk",
-    "name": "The version on your desktop",
-    "state": "ready to play",
+    "name": "The version before it",
+    "state": "replaced",
     "when": "December 26",
-    "note": "Its icon is called \"Stoked next version\". 59 of 59 crash runs clean, and eight full sessions.",
+    "note": "It had the icon until today, and you had not played it yet. Everything in it is in your next version too. A copy is kept. 59 of 59 crash runs clean, and eight full sessions.",
     "open": true
    },
    {
@@ -5013,16 +5060,17 @@
     "when": "December 24",
     "note": "59 of 59 crash runs clean. You played it for 129 minutes without a crash. A copy is kept on both drives."
    },
-   {
-    "id": "after",
-    "name": "The version after your next one",
-    "state": "being made",
-    "when": "",
-    "note": "Written or being written. Nothing here is proven yet."
-   },
+   {"id": "after", "name": "The version after it", "state": "being made", "when": "", "note": "Written or being written. Nothing here is proven yet."},
    {"id": "tools", "name": "This site and my test tools", "state": "", "when": "", "note": "Nothing here changes the game."}
   ],
   "items": [
+   {
+    "at": "2026-12-27 05:19",
+    "in": "next",
+    "kind": "new",
+    "text": "Your next version is ready to play. It passed 59 crash runs, eight full sessions and three flights through everything.",
+    "label": "m"
+   },
    {
     "at": "2026-12-27 01:06",
     "in": "tools",
@@ -5197,7 +5245,7 @@
  },
  "auto": {
   "flying": true,
-  "newest": {"kind": "next", "n": 32, "scene": "Police", "state": "air", "start": "01:06", "end": null},
+  "newest": {"kind": "single", "state": "air", "start": "05:24", "end": null},
   "screen": {
    "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
    "done": 16,
@@ -5227,14 +5275,14 @@
   },
   "next": {
    "started": true,
-   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
-   "clean": 31,
+   "states": ["ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok"],
+   "clean": 59,
    "void": 0,
    "crashed": false,
    "total": 59,
    "run_min": 3.8,
-   "left_min": 107
+   "left_min": 0
   }
  },
- "updated": "2026-12-27T07:07:10Z"
+ "updated": "2026-12-27T11:24:13Z"
 }
