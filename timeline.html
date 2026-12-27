@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Stoked: timeline</title>
+<link rel="icon" href="data:,">
+<style>
+/* base */
+:root{color-scheme:dark light;
+ --bg:#0c1024;--card:#151b36;--line:#28305a;--fg:#f3f5ff;--dim:#b2bbdc;--soft:#222a52;--ring:#4a5590;
+ --ok:#35e0a1;--ok-i:#062a1d;--warn:#ffc04d;--warn-i:#2b1b00;--bad:#ff5a6e;--bad-i:#2a0008;--info:#58c8ff;--info-i:#04202f;
+ --old:#5d6aa8;--old2:#4c5892;--old-i:#ffffff;--goal:#ff6fa3;--note:#2c2612;--note-fg:#f1e6c4}
+@media (prefers-color-scheme:light){:root{
+ --bg:#f3f4fb;--card:#ffffff;--line:#d3d8ec;--fg:#141a36;--dim:#4a5376;--soft:#e6e9f6;--ring:#8f99c4;
+ --ok:#0b7d58;--ok-i:#ffffff;--warn:#a86200;--warn-i:#ffffff;--bad:#c62839;--bad-i:#ffffff;--info:#1273b0;--info-i:#ffffff;
+ --old:#5a6699;--old2:#4a5585;--old-i:#ffffff;--goal:#c2185b;--note:#fff4d6;--note-fg:#4a3500}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(rgba(12,16,36,.3),rgba(12,16,36,.3)),linear-gradient(100deg,#7a3cff 0%,#ff4d8d 52%,#ff9a4d 100%);color:#fff;padding:18px 0 22px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px}
+.upd,.chip{background:rgba(12,16,36,.74);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+h1{font-size:34px;line-height:1.08;margin:12px 0 0;font-weight:800;letter-spacing:-.5px}
+.lead{font-size:18px;line-height:1.35;font-weight:600;margin:10px 0 0;max-width:900px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;padding:7px 14px}
+.chip i{width:12px;height:12px;border-radius:50%;border:2.5px solid #b2bbdc;flex:none}
+.chip.on i{background:#35e0a1;border-color:#35e0a1}
+.chip.mid i{background:#ffc04d;border-color:#ffc04d}
+h2{font-size:22px;line-height:1.2;margin:30px 0 12px;font-weight:750}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dim{color:var(--dim)}.sm{font-size:14px}
+.g2{display:grid;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;font-weight:700;border-radius:999px;padding:1px 9px 2px;border:1.5px solid currentColor;white-space:nowrap;vertical-align:2px;margin-left:4px}
+.tag i{font-style:normal}
+.tag.m{color:var(--ok)}.tag.f{color:var(--warn);border-style:dashed}.tag.e{color:var(--info);border-style:dotted}
+.note{background:var(--note);color:var(--note-fg);border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.1;font-weight:800}
+.tile>span:not(.tag){display:block;font-size:13.5px;line-height:1.35;color:var(--dim);margin-top:4px}
+.tile .tag{margin:6px 0 0}
+.tile .pb{height:8px;margin-top:8px}
+.pb{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.pb i{display:block;height:100%;background:var(--ok);min-width:0}
+.lg{display:grid;gap:8px;margin-top:22px;font-size:14.5px;color:var(--dim)}
+.lg .tag{margin-left:0;margin-right:6px}
+footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;border-radius:999px;padding:7px 16px;border:2px solid rgba(255,255,255,.7);background:rgba(12,16,36,.5)}
+.nav a[aria-current]{background:#fff;color:#2b1650;border-color:#fff}
+main a{color:var(--info);font-weight:600}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:8px}
+@media (min-width:860px){
+ body{font-size:18px}h1{font-size:50px}.lead{font-size:23px}h2{font-size:27px;margin-top:38px}h3{font-size:20px}
+ header{padding:28px 0 30px}.wrap{padding:0 28px}.card{padding:20px 22px}.brand{font-size:20px}.upd{font-size:15px}
+ .glance{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}.tile{padding:16px 18px}.tile b{font-size:30px}.tile>span:not(.tag){font-size:15px}
+ .lg{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px}
+}
+/* end of base */
+
+.gt{margin-top:18px}
+.gr{display:grid;grid-template-columns:1fr;gap:2px;padding:7px 0;border-top:1px solid var(--line)}
+.gn{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;line-height:1.3;font-weight:600}
+.gn span{color:var(--dim);font-weight:600;white-space:nowrap}
+.gb{position:relative;height:20px;border-radius:5px;background:var(--soft);overflow:hidden}
+.gb i{position:absolute;top:0;bottom:0;min-width:4px;border-radius:3px}
+.b-done{background:var(--ok)}.b-run{background:var(--warn)}
+.b-rest{background:repeating-linear-gradient(135deg,var(--warn) 0 4px,transparent 4px 8px);outline:1.5px solid var(--warn);outline-offset:-1.5px}
+.b-next{background:repeating-linear-gradient(135deg,var(--info) 0 4px,transparent 4px 8px);outline:1.5px solid var(--info);outline-offset:-1.5px}
+.gb u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--fg)}
+.gx{position:relative;height:20px;font-size:12.5px;font-weight:600;color:var(--dim)}
+.gx span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sw{display:inline-block;width:18px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;position:static}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:13.5px;color:var(--dim)}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 12px}
+.tools button{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--card);border:2px solid var(--ring);border-radius:999px;padding:7px 16px;cursor:pointer}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.ph.running{border:2px solid var(--warn)}.ph.mine{border:2px solid var(--goal)}
+.ph>summary{display:grid;grid-template-columns:1fr auto 22px;gap:4px 12px;align-items:center;padding:14px 16px}
+.ph>summary b{display:block;font-size:18px;line-height:1.25;font-weight:750}
+.ph>summary small{display:block;font-size:14px;color:var(--dim);margin-top:3px}
+.ar{width:12px;height:12px;border-right:3px solid var(--dim);border-bottom:3px solid var(--dim);transform:rotate(45deg);justify-self:center;margin-top:-6px}
+details[open]>summary>.ar{transform:rotate(225deg);margin-top:6px}
+.in{padding:0 16px 14px}.in>p{margin:0 0 10px;color:var(--dim)}
+.ts{list-style:none;margin:0;padding:0}
+.ts li{position:relative;border-top:1px solid var(--line)}
+.ts li::before{content:"";position:absolute;left:13px;top:44px;bottom:-12px;width:4px;border-radius:2px;background:var(--soft)}
+.ts li:last-child::before{display:none}.ts li.done::before{background:var(--ok);opacity:.55}
+.t>summary{display:grid;grid-template-columns:30px 1fr 14px;gap:2px 12px;align-items:start;padding:12px 0}
+.t>summary>i{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;border:2.5px solid var(--ring);background:var(--card);color:var(--fg)}
+.done>.t>summary>i{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}
+.running>.t>summary>i{background:var(--warn);border-color:var(--warn);color:var(--warn-i)}
+.next>.t>summary>i{border-color:var(--info);color:var(--info)}.build>.t>summary>i{border-style:dashed}
+.you>.t>summary>i,.asks>.t>summary>i{background:var(--goal);border-color:var(--goal);color:var(--card)}
+.closed>.t>summary>i{color:var(--dim)}
+.t .ar{width:9px;height:9px;border-width:0 2.5px 2.5px 0;margin-top:8px}.t[open]>summary>.ar{margin-top:13px}
+.tn{min-width:0}.tn b{display:block;font-size:16.5px;line-height:1.3;font-weight:700}
+.tn em{display:block;font-style:normal;font-size:14.5px;line-height:1.4;color:var(--dim);margin-top:2px}
+.tn small{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.4;font-weight:600;margin-top:4px}
+.tn .pb{height:8px;margin-top:6px;max-width:420px}.tn .pb i{background:var(--warn)}
+.more{margin:0 0 14px 42px;display:grid;gap:9px;font-size:15px;line-height:1.45}
+.more>div>b{display:block;font-size:13.5px;color:var(--dim);font-weight:700}
+.more .res{border-left:4px solid var(--ok);padding-left:12px}
+.closed .res{border-color:var(--ring)}
+.ids{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:7px}
+.ids li{border:0;display:grid;grid-template-columns:74px 1fr;gap:8px}.ids li::before{display:none}
+.v{justify-self:start;align-self:start;font-size:12.5px;line-height:1.3;font-weight:800;border-radius:6px;padding:2px 7px;border:1.5px solid var(--ring)}
+.v.won{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}.v.lost{background:var(--bad);border-color:var(--bad);color:var(--bad-i)}
+@media (min-width:860px){
+ .gr{grid-template-columns:330px 1fr;gap:16px;align-items:center}.gn{font-size:16px}.gx{margin-left:346px}
+ .ph>summary{padding:18px 22px}.ph>summary b{font-size:22px}.ph>summary small{font-size:16px}
+ .in{padding:0 22px 18px}.tn b{font-size:18.5px}.tn em{font-size:16.5px}.tn small{font-size:15.5px}
+ .more{grid-template-columns:1fr 1fr;gap:12px 34px;font-size:16.5px}.more .all{grid-column:1/-1}.more>div>b{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="brand">Stoked</span><span class="upd" id="upd">Loading the numbers</span></div>
+ <nav class="nav" aria-label="Pages"><a href="./">Status</a><a href="timeline.html" aria-current="page">Timeline</a><a href="changelog.html">Changelog</a></nav>
+ <h1>Timeline</h1>
+ <p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap">
+ <noscript><p class="note">This page needs scripts switched on to draw its charts.</p></noscript>
+ <p class="note" id="stale" hidden></p>
+ <div id="all" hidden>
+ <div class="glance" id="glance" aria-label="At a glance"></div>
+ <h2 id="h-night" hidden></h2>
+ <div class="card" id="night" hidden></div>
+ <h2>All tests, from the first to the last</h2>
+ <p class="dim" style="margin:0">Tap a line to open it. ≈ stands for an estimate. Times of finished tests are measured.</p>
+ <div class="tools"><button type="button" id="open-all">Open everything</button><button type="button" id="close-all">Close everything</button><button type="button" id="to-now">What runs now</button></div>
+ <div id="line"></div>
+ <p class="dim sm" id="note"></p>
+ <div class="lg" id="legend"></div>
+ </div>
+ <footer>The numbers on this page reload by themselves every minute.</footer>
+</main>
+<script>
+// base
+const RAW = 'https://raw.githubusercontent.com/majieddd/stoked-status/data/status.json';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TAGS = {m: ['measured', '●', 'three or more valid runs'], f: ['first look', '◐', 'one or two runs, or builds that differ'], e: ['estimate', '≈', 'calculated']};
+const tag = k => TAGS[k] ? `<span class="tag ${k}"><i aria-hidden="true">${TAGS[k][1]}</i>${TAGS[k][0]}</span>` : '';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const span = m => { m = Math.max(5, 5 * Math.round(m / 5)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+const clock = iso => { const t = new Date(iso); return isNaN(t) ? '?' : String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+const listed = x => Array.isArray(x) ? x.filter(r => r && typeof r === 'object') : [];
+// A number never stands without its label: a text with a number and no label of its own gets the weakest one.
+const lab = (k, text) => tag(own(TAGS, k) ? k : /\d/.test(text == null ? '' : text) ? 'e' : '');
+let seen = '', data = null;
+const hm = m => { m = Math.round(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+
+// Writes a section only when its text changed, and keeps open what the reader has opened: new numbers come every few minutes.
+const drawn = {};
+function put(id, html) {
+  if (drawn[id] === html) return;
+  const box = $(id), open = [...box.querySelectorAll('details[open]')].map(x => x.id);
+  drawn[id] = html;
+  box.innerHTML = html;
+  open.forEach(k => { const x = $(k); if (x) x.open = true; });
+}
+
+function tick() {
+  if (!data) return;
+  const min = Math.floor((Date.now() - new Date(data.updated).getTime()) / 60000);
+  $('upd').textContent = isNaN(min) ? 'updated: time unknown' : min < 1 ? 'updated just now' : min < 120 ? `updated ${plural(min, 'minute')} ago` : `updated ${plural(Math.floor(min / 60), 'hour')} ago`;
+  const stale = $('stale');
+  stale.hidden = !(min >= 180);
+  if (min >= 180) stale.textContent = `These numbers are ${Math.floor(min / 60)} hours old. The updater may be paused, so newer results can be missing here.`;
+}
+
+async function get(address) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 9000);
+  try {
+    const answer = await fetch(address, {cache: 'no-store', signal: stop.signal});
+    if (!answer.ok) throw new Error('status ' + answer.status);
+    return await answer.text();
+  } finally { clearTimeout(timer); }
+}
+
+async function load() {
+  const minute = Math.floor(Date.now() / 60000);
+  let text = null;
+  try { text = await get(RAW + '?t=' + minute); } catch (err) {
+    try { text = await get('status.json?t=' + minute); } catch (err2) { text = null; }
+  }
+  if (text != null && text !== seen) {
+    try { const d = JSON.parse(text); seen = text; data = d; render(d); } catch (err) { text = null; }
+  }
+  if (!data) { $('upd').textContent = 'no numbers yet'; const s = $('stale'); s.hidden = false; s.textContent = 'The numbers could not be loaded. Try again in a few minutes.'; }
+  tick();
+}
+
+load();
+setInterval(load, 60000);
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+// end of base
+const SIGN = {done: ['✓', 'done'], running: ['▶', 'running'], next: ['→', 'ready'], build: ['…', 'needs a build first'], you: ['!', 'your turn'], asks: ['?', 'needs your yes'], closed: ['✕', 'closed']};
+const at = iso => { const t = typeof iso === 'number' ? iso : Date.parse(iso); return isNaN(t) ? null : t; };
+const num = v => String(+v.toFixed(2)).replace('-', '−');
+const runs = x => x.runs || 1;
+const total = x => x.minutes || Math.round(runs(x) * (x.each || 0));
+
+// When each test of the version in proof will begin and end: one behind the other, from the last look at this PC. Only while nobody uses it.
+function times(d) {
+  const base = at(d.updated) || Date.now(), out = {};
+  listed((d.timeline || {}).phases).filter(p => p.clock).forEach(p => {
+    let t = base;
+    listed(p.tests).forEach(x => {
+      if (x.left && x.each) { const from = at(x.start) || t; t += x.left * x.each * 60000; out[x.id] = {from, to: t}; }
+      else if (x.start) out[x.id] = {from: at(x.start), to: at(x.end) || base};
+    });
+    out['/' + p.id] = {from: base, to: t, late: t + (p.spare || 0) * 60000};
+  });
+  return out;
+}
+
+function glance(d, when) {
+  const all = listed((d.timeline || {}).phases), p = all.find(x => x.clock && x.left_runs), tiles = [];
+  const now = all.flatMap(x => listed(x.tests)).find(x => x.state === 'running');
+  if (now) tiles.push(`<div class="tile"><b>${runs(now) > 1 ? `${now.done} of ${runs(now)}` : 'Now'}</b><span>${esc(now.name)}${runs(now) > 1 ? ', running now' : ''}</span>${runs(now) > 1 ? `<div class="pb" aria-hidden="true"><i style="width:${(100 * now.done / runs(now)).toFixed(1)}%"></i></div>` : ''}</div>`);
+  if (p) {
+    const w = when['/' + p.id];
+    tiles.push(`<div class="tile"><b>${p.left_runs} left</b><span>test runs until your next version, about ${hm(p.left_min)} of free PC time</span>${tag('e')}</div>`);
+    tiles.push(`<div class="tile"><b>${clock(w.to)} to ${clock(w.late)}</b><span>your next version is ready, if nobody uses the PC until then</span>${tag('e')}</div>`);
+  }
+  const f = (d.timeline || {}).flown;
+  if (f) tiles.push(`<div class="tile"><b>${esc(f)}</b><span>test flights with the new engine since December 23</span>${tag('m')}</div>`);
+  $('glance').innerHTML = tiles.join('');
+}
+
+// One line for each test of the night on one common clock.
+function night(d, when) {
+  const p = listed((d.timeline || {}).phases).find(x => x.clock);
+  $('h-night').hidden = $('night').hidden = !p;
+  if (!p) return;
+  const rows = listed(p.tests).filter(x => when[x.id]);
+  if (!rows.length) { $('h-night').hidden = $('night').hidden = true; return; }
+  const a = Math.min(...rows.map(x => when[x.id].from)), end = Math.max(...rows.map(x => when[x.id].to)), b = p.left_runs ? Math.max(end, when['/' + p.id].late) : end;
+  const x100 = t => (100 * (Math.max(a, Math.min(b, t)) - a) / Math.max(1, b - a)), now = Math.max(a, Math.min(b, Date.now()));
+  const bar = (from, to, cls) => to > from ? `<i class="${cls}" style="left:${x100(from).toFixed(2)}%;width:${(x100(to) - x100(from)).toFixed(2)}%"></i>` : '';
+  const line = x => {
+    const w = when[x.id], seen = at(d.updated) || Date.now();
+    const bars = x.state === 'done' ? bar(w.from, w.to, 'b-done') : x.state === 'running' ? bar(w.from, seen, 'b-run') + bar(Math.max(seen, w.from), w.to, 'b-rest') : bar(w.from, w.to, 'b-next');
+    const said = x.state === 'done' ? `${clock(w.from)} to ${clock(w.to)}` : x.state === 'running' ? `until ≈ ${clock(w.to)}` : `≈ ${clock(w.from)} to ${clock(w.to)}`;
+    return `<div class="gr"><div class="gn">${esc(x.name)}<span>${said}</span></div><div class="gb">${bars}${p.left_runs ? `<u style="left:${x100(now).toFixed(2)}%"></u>` : ''}</div></div>`;
+  };
+  const hours = [], step = (b - a) > 5 * 3600000 ? 2 : 1, first = new Date(a);
+  first.setMinutes(0, 0, 0);
+  for (let t = first.getTime() + 3600000; t < b; t += 3600000) if (new Date(t).getHours() % step === 0) hours.push(t);
+  $('h-night').textContent = p.name;
+  put('night', `<p style="margin-top:0">${esc(p.what)}</p><div class="gt">${rows.map(line).join('')}<div class="gx" aria-hidden="true">${hours.map(t => `<span style="left:${x100(t).toFixed(2)}%">${clock(t)}</span>`).join('')}</div></div>
+   <div class="leg"><span><i class="sw b-done"></i>done</span>${p.left_runs ? '<span><i class="sw b-run"></i>running</span><span><i class="sw b-next"></i>to come, ≈ estimate</span><span>line: now</span>' : ''}</div>
+   ${p.spare && p.left_runs ? `<p class="dim sm">The end can come ${hm(p.spare)} later, when some sessions have to be repeated.</p>` : ''}`);
+}
+
+function length(x, w) {
+  const out = [];
+  if (x.rides) return [`rides along with ${esc(x.rides)}`];
+  if (x.state === 'done') {
+    if (runs(x) > 1) out.push(plural(runs(x), 'run'));
+    if (total(x)) out.push(hm(total(x)));
+    if (x.start && x.end) out.push(`${clock(x.start)} to ${clock(x.end)}`);
+  } else if (x.state === 'running') {
+    out.push(`${x.done} of ${runs(x)} runs done`);
+    if (x.each) out.push(`≈ ${num(x.each)} min each`);
+    if (w) out.push(`since ${clock(w.from)}, until ≈ ${clock(w.to)}`);
+  } else if (x.each) {
+    out.push(runs(x) > 1 ? `${plural(runs(x), 'run')}, ≈ ${num(x.each)} min each` : `≈ ${hm(x.each)}`);
+    if (w) out.push(`≈ ${clock(w.from)} to ${clock(w.to)}`);
+  }
+  if (x.bad) out.push(`✕ ${plural(x.bad, 'run')} did not finish`);
+  return out;
+}
+
+const expected = i => {
+  const v = Array.isArray(i.expect) ? i.expect : null, many = v ? (v[0] === v[1] ? num(v[0]) : `${num(v[0])} to ${num(v[1])}`) + ' ' + esc(i.unit || '%') : '';
+  const text = [many && (i.kind === 'picture' ? `costs ${many}` : `saves ${many} of a frame`), esc(i.expect_text)].filter(Boolean).join('; ');
+  return text ? `${text} ${tag(i.elabel || 'e')}` : '';
+};
+
+function test(x, w) {
+  const k = SIGN[x.state] ? x.state : 'next', part = (name, text, cls) => text ? `<div class="${cls || ''}"><b>${name}</b>${text}</div>` : '';
+  const body = part('How', esc(x.how)) + part('It passes when', esc(x.pass)) + part('If not', esc(x.fail)) + part('What it should bring', x.kind && !x.verdict ? expected(x) : '') + part('Good to know', esc(x.note))
+    + (x.result ? `<div class="res all"><b>What came of it</b>${esc(x.result)} ${tag(x.label)}</div>` : '')
+    + (listed(x.ideas).length ? `<div class="all"><b>Ideas it decided</b><ul class="ids">${listed(x.ideas).map(i => `<li><span class="v ${esc(String(i.verdict).split(' ')[0])}">${esc(i.verdict)}</span><span>${esc(i.name)}${expected(i) ? ': ' + expected(i) : ''}</span></li>`).join('')}</ul></div>` : '')
+    + part('Where the idea comes from', x.from && x.from !== 'ours' ? `source ${esc(x.from)}, see the list on the status page` : x.from ? 'our own' : '');
+  const sign = `<i title="${SIGN[k][1]}">${SIGN[k][0]}</i>`, meta = [x.state === 'done' ? '' : SIGN[k][1]].concat(length(x, w)).filter(Boolean);
+  return `<li class="${k}"><details class="t" id="t-${esc(x.id)}"><summary>${sign}<span class="tn"><b>${esc(x.name)}</b><em>${esc(x.for)}</em><small>${meta.map(m => `<span>${m}</span>`).join('')}</small>${x.state === 'running' && runs(x) > 1 ? `<div class="pb" aria-hidden="true"><i style="width:${(100 * x.done / runs(x)).toFixed(1)}%"></i></div>` : ''}</span><span class="ar" aria-hidden="true"></span></summary><div class="more">${body || '<div>Nothing more to say yet.</div>'}</div></details></li>`;
+}
+
+// What the reader opened or closed stays so when new numbers come; the first time each phase says itself whether it is open.
+let mine = null;
+function line(d, when) {
+  const box = $('line');
+  const html = listed((d.timeline || {}).phases).map(p => {
+    const list = listed(p.tests), over = list.filter(x => x.state === 'done' || x.state === 'closed').length, flown = list.filter(x => x.state === 'done'), min = flown.reduce((n, x) => n + total(x), 0);
+    const said = p.state === 'done' ? [plural(list.length, 'test'), flown.length ? plural(flown.reduce((n, x) => n + runs(x), 0), 'run') : '', min ? hm(min) : ''] : [over ? `${over} of ${list.length} tests done` : plural(list.length, 'test'), p.left_runs ? `${plural(p.left_runs, 'run')} left, ≈ ${hm(p.left_min)}` : ''];
+    if (p.state !== 'done' && !p.left_runs) { const m = list.reduce((n, x) => n + (['build', 'asks'].includes(x.state) ? runs(x) * (x.each || 0) : 0), 0); if (m) said.push(`≈ ${hm(m)} of PC time`); }
+    const cls = p.state === 'running' ? 'running' : list.some(x => ['you', 'asks'].includes(x.state)) ? 'mine' : '';
+    return `<details class="ph ${cls}" id="ph-${esc(p.id)}"${p.open ? ' open' : ''}><summary><span><b>${esc(p.name)}</b><small>${said.filter(Boolean).join(' · ')}</small></span><span>${p.state === 'done' ? '✓' : p.state === 'running' ? '▶' : ''}</span><span class="ar" aria-hidden="true"></span></summary><div class="in">${p.what ? `<p>${esc(p.what)}</p>` : ''}<ol class="ts">${list.map(x => test(x, when[x.id])).join('')}</ol></div></details>`;
+  }).join('');
+  if (drawn.line === html) return;
+  const was = mine ? Object.fromEntries([...box.querySelectorAll('details')].map(x => [x.id, x.open])) : null;
+  drawn.line = html;
+  box.innerHTML = html;
+  if (was) box.querySelectorAll('details').forEach(x => { if (x.id in was) x.open = was[x.id]; });
+  if (!mine) { mine = true; go(location.hash.slice(1)); }
+}
+
+function go(id) {
+  const x = id && $(id);
+  if (!x) return;
+  for (let k = x; k; k = k.parentElement) if (k.tagName === 'DETAILS') k.open = true;
+  x.scrollIntoView({block: 'start'});
+}
+const every = open => $('line').querySelectorAll('details').forEach(x => { x.open = open; });
+$('open-all').addEventListener('click', () => every(true));
+$('close-all').addEventListener('click', () => every(false));
+$('to-now').addEventListener('click', () => { const x = $('line').querySelector('li.running>details') || $('line').querySelector('li.next>details'); if (x) go(x.id); });
+window.addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+function render(d) {
+  $('all').hidden = false;
+  const tl = d.timeline || {}, when = times(d);
+  $('lead').textContent = tl.lead || '';
+  $('note').textContent = tl.note || '';
+  $('legend').innerHTML = ['m', 'f', 'e'].map(k => `<span>${tag(k)}${TAGS[k][2]}</span>`).join('');
+  [glance, night, line].forEach(part => {
+    try { part(d, when); } catch (err) { window.drawFaults = (window.drawFaults || []).concat(part.name + ': ' + err); }
+  });
+}
+</script>
+</body>
+</html>

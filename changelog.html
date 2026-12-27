@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Stoked: changelog</title>
+<link rel="icon" href="data:,">
+<style>
+/* base */
+:root{color-scheme:dark light;
+ --bg:#0c1024;--card:#151b36;--line:#28305a;--fg:#f3f5ff;--dim:#b2bbdc;--soft:#222a52;--ring:#4a5590;
+ --ok:#35e0a1;--ok-i:#062a1d;--warn:#ffc04d;--warn-i:#2b1b00;--bad:#ff5a6e;--bad-i:#2a0008;--info:#58c8ff;--info-i:#04202f;
+ --old:#5d6aa8;--old2:#4c5892;--old-i:#ffffff;--goal:#ff6fa3;--note:#2c2612;--note-fg:#f1e6c4}
+@media (prefers-color-scheme:light){:root{
+ --bg:#f3f4fb;--card:#ffffff;--line:#d3d8ec;--fg:#141a36;--dim:#4a5376;--soft:#e6e9f6;--ring:#8f99c4;
+ --ok:#0b7d58;--ok-i:#ffffff;--warn:#a86200;--warn-i:#ffffff;--bad:#c62839;--bad-i:#ffffff;--info:#1273b0;--info-i:#ffffff;
+ --old:#5a6699;--old2:#4a5585;--old-i:#ffffff;--goal:#c2185b;--note:#fff4d6;--note-fg:#4a3500}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(rgba(12,16,36,.3),rgba(12,16,36,.3)),linear-gradient(100deg,#7a3cff 0%,#ff4d8d 52%,#ff9a4d 100%);color:#fff;padding:18px 0 22px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px}
+.upd,.chip{background:rgba(12,16,36,.74);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+h1{font-size:34px;line-height:1.08;margin:12px 0 0;font-weight:800;letter-spacing:-.5px}
+.lead{font-size:18px;line-height:1.35;font-weight:600;margin:10px 0 0;max-width:900px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;padding:7px 14px}
+.chip i{width:12px;height:12px;border-radius:50%;border:2.5px solid #b2bbdc;flex:none}
+.chip.on i{background:#35e0a1;border-color:#35e0a1}
+.chip.mid i{background:#ffc04d;border-color:#ffc04d}
+h2{font-size:22px;line-height:1.2;margin:30px 0 12px;font-weight:750}
+h3{font-size:17px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{margin:10px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dim{color:var(--dim)}.sm{font-size:14px}
+.g2{display:grid;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;font-weight:700;border-radius:999px;padding:1px 9px 2px;border:1.5px solid currentColor;white-space:nowrap;vertical-align:2px;margin-left:4px}
+.tag i{font-style:normal}
+.tag.m{color:var(--ok)}.tag.f{color:var(--warn);border-style:dashed}.tag.e{color:var(--info);border-style:dotted}
+.note{background:var(--note);color:var(--note-fg);border:2px solid var(--warn);border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.1;font-weight:800}
+.tile>span:not(.tag){display:block;font-size:13.5px;line-height:1.35;color:var(--dim);margin-top:4px}
+.tile .tag{margin:6px 0 0}
+.tile .pb{height:8px;margin-top:8px}
+.pb{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.pb i{display:block;height:100%;background:var(--ok);min-width:0}
+.lg{display:grid;gap:8px;margin-top:22px;font-size:14.5px;color:var(--dim)}
+.lg .tag{margin-left:0;margin-right:6px}
+footer{margin:18px 0 34px;color:var(--dim);font-size:13.5px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;border-radius:999px;padding:7px 16px;border:2px solid rgba(255,255,255,.7);background:rgba(12,16,36,.5)}
+.nav a[aria-current]{background:#fff;color:#2b1650;border-color:#fff}
+main a{color:var(--info);font-weight:600}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--warn);outline-offset:2px;border-radius:8px}
+@media (min-width:860px){
+ body{font-size:18px}h1{font-size:50px}.lead{font-size:23px}h2{font-size:27px;margin-top:38px}h3{font-size:20px}
+ header{padding:28px 0 30px}.wrap{padding:0 28px}.card{padding:20px 22px}.brand{font-size:20px}.upd{font-size:15px}
+ .glance{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}.tile{padding:16px 18px}.tile b{font-size:30px}.tile>span:not(.tag){font-size:15px}
+ .lg{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px}
+}
+/* end of base */
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.tools button{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--card);border:2px solid var(--ring);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--info);border-color:var(--info);color:var(--info-i)}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.vs{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.vs.first{border:2px solid var(--ok)}
+.vs>summary{display:grid;grid-template-columns:1fr 22px;gap:4px 12px;align-items:center;padding:14px 16px}
+.vs>summary b{font-size:19px;line-height:1.25;font-weight:750}
+.vs>summary small{display:block;font-size:14px;color:var(--dim);margin-top:3px}
+.ar{width:12px;height:12px;border-right:3px solid var(--dim);border-bottom:3px solid var(--dim);transform:rotate(45deg);justify-self:center;margin-top:-6px}
+details[open]>summary>.ar{transform:rotate(225deg);margin-top:6px}
+.in{padding:0 16px 14px}.in>p{margin:0 0 10px;color:var(--dim)}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:1fr;gap:4px;padding:11px 0;border-top:1px solid var(--line)}
+.k{justify-self:start;align-self:start;font-size:12.5px;line-height:1.35;font-weight:800;border-radius:6px;padding:2px 9px;border:1.5px solid var(--ring)}
+.k.faster{background:var(--info);border-color:var(--info);color:var(--info-i)}.k.picture{background:var(--goal);border-color:var(--goal);color:var(--card)}
+.k.fix{background:var(--ok);border-color:var(--ok);color:var(--ok-i)}.k.new{background:var(--warn);border-color:var(--warn);color:var(--warn-i)}
+.cl small{display:block;font-size:13.5px;color:var(--dim);margin-top:3px}
+.sum{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+@media (min-width:860px){
+ .vs>summary{padding:18px 22px}.vs>summary b{font-size:23px}.vs>summary small{font-size:16px}.in{padding:0 22px 18px}
+ .cl li{grid-template-columns:104px 1fr;gap:16px}.cl small{font-size:15px}.k{font-size:13.5px;margin-top:2px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><span class="brand">Stoked</span><span class="upd" id="upd">Loading the numbers</span></div>
+ <nav class="nav" aria-label="Pages"><a href="./">Status</a><a href="timeline.html">Timeline</a><a href="changelog.html" aria-current="page">Changelog</a></nav>
+ <h1>Changelog</h1>
+ <p class="lead" id="lead"></p>
+</div></header>
+<main class="wrap">
+ <noscript><p class="note">This page needs scripts switched on to draw its lists.</p></noscript>
+ <p class="note" id="stale" hidden></p>
+ <div id="all" hidden>
+ <div class="tools" role="group" aria-label="Order of the list"><button type="button" id="by-version" aria-pressed="true">By version</button><button type="button" id="by-day" aria-pressed="false">By day</button></div>
+ <div id="list"></div>
+ <div class="lg" id="legend"></div>
+ </div>
+ <footer>The numbers on this page reload by themselves every minute.</footer>
+</main>
+<script>
+// base
+const RAW = 'https://raw.githubusercontent.com/majieddd/stoked-status/data/status.json';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TAGS = {m: ['measured', '●', 'three or more valid runs'], f: ['first look', '◐', 'one or two runs, or builds that differ'], e: ['estimate', '≈', 'calculated']};
+const tag = k => TAGS[k] ? `<span class="tag ${k}"><i aria-hidden="true">${TAGS[k][1]}</i>${TAGS[k][0]}</span>` : '';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const span = m => { m = Math.max(5, 5 * Math.round(m / 5)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+const clock = iso => { const t = new Date(iso); return isNaN(t) ? '?' : String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+const listed = x => Array.isArray(x) ? x.filter(r => r && typeof r === 'object') : [];
+// A number never stands without its label: a text with a number and no label of its own gets the weakest one.
+const lab = (k, text) => tag(own(TAGS, k) ? k : /\d/.test(text == null ? '' : text) ? 'e' : '');
+let seen = '', data = null;
+const hm = m => { m = Math.round(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+
+// Writes a section only when its text changed, and keeps open what the reader has opened: new numbers come every few minutes.
+const drawn = {};
+function put(id, html) {
+  if (drawn[id] === html) return;
+  const box = $(id), open = [...box.querySelectorAll('details[open]')].map(x => x.id);
+  drawn[id] = html;
+  box.innerHTML = html;
+  open.forEach(k => { const x = $(k); if (x) x.open = true; });
+}
+
+function tick() {
+  if (!data) return;
+  const min = Math.floor((Date.now() - new Date(data.updated).getTime()) / 60000);
+  $('upd').textContent = isNaN(min) ? 'updated: time unknown' : min < 1 ? 'updated just now' : min < 120 ? `updated ${plural(min, 'minute')} ago` : `updated ${plural(Math.floor(min / 60), 'hour')} ago`;
+  const stale = $('stale');
+  stale.hidden = !(min >= 180);
+  if (min >= 180) stale.textContent = `These numbers are ${Math.floor(min / 60)} hours old. The updater may be paused, so newer results can be missing here.`;
+}
+
+async function get(address) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 9000);
+  try {
+    const answer = await fetch(address, {cache: 'no-store', signal: stop.signal});
+    if (!answer.ok) throw new Error('status ' + answer.status);
+    return await answer.text();
+  } finally { clearTimeout(timer); }
+}
+
+async function load() {
+  const minute = Math.floor(Date.now() / 60000);
+  let text = null;
+  try { text = await get(RAW + '?t=' + minute); } catch (err) {
+    try { text = await get('status.json?t=' + minute); } catch (err2) { text = null; }
+  }
+  if (text != null && text !== seen) {
+    try { const d = JSON.parse(text); seen = text; data = d; render(d); } catch (err) { text = null; }
+  }
+  if (!data) { $('upd').textContent = 'no numbers yet'; const s = $('stale'); s.hidden = false; s.textContent = 'The numbers could not be loaded. Try again in a few minutes.'; }
+  tick();
+}
+
+load();
+setInterval(load, 60000);
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+// end of base
+const WORD = {faster: 'FASTER', picture: 'PICTURE', fix: 'FIXED', new: 'NEW', out: 'REMOVED'};
+const chip = (k, n) => `<span class="k ${own(WORD, k) ? k : ''}">${esc(own(WORD, k) || k)}${n ? ' ' + n : ''}</span>`;
+const day = text => { const t = new Date(String(text).slice(0, 10) + 'T12:00:00'); return isNaN(t) ? esc(text) : t.toLocaleDateString('en-US', {month: 'long', day: 'numeric'}); };
+const row = (x, more) => `<li>${chip(x.kind)}<div>${esc(x.text)} ${tag(x.label)}<small>${more}</small></div></li>`;
+let order = 'version';
+
+function list(d) {
+  const q = d.changes || {}, items = listed(q.items), versions = listed(q.versions);
+  const counts = own_ => Object.keys(WORD).map(k => [k, own_.filter(x => x.kind === k).length]).filter(([, n]) => n).map(([k, n]) => chip(k, n)).join('');
+  const fold = (id, cls, name, small, note, mine, more, open) => `<details class="vs ${cls}" id="${id}"${open ? ' open' : ''}><summary><span><b>${name}</b><small>${small}</small><span class="sum">${counts(mine)}</span></span><span class="ar" aria-hidden="true"></span></summary><div class="in">${note ? `<p>${note}</p>` : ''}<ul class="cl">${mine.map(x => row(x, more(x))).join('')}</ul></div></details>`;
+  let html = '';
+  if (order === 'version') {
+    html = versions.map((v, n) => { const mine = items.filter(x => x.in === v.id); return mine.length ? fold('v-' + esc(v.id), n ? '' : 'first', esc(v.name), [esc(v.when), esc(v.state), plural(mine.length, 'change')].filter(Boolean).join(' · '), esc(v.note), mine, x => `${day(x.at)}, ${esc(String(x.at).slice(11, 16))}`, v.open) : ''; }).join('');
+  } else {
+    const days = [...new Set(items.map(x => String(x.at).slice(0, 10)))], name = Object.fromEntries(versions.map(v => [v.id, v.name]));
+    html = days.map((t, n) => { const mine = items.filter(x => String(x.at).startsWith(t)); return fold('d-' + esc(t), n ? '' : 'first', day(t), plural(mine.length, 'change'), '', mine, x => `${esc(String(x.at).slice(11, 16))}, ${esc(name[x.in] || '')}`, n < 2); }).join('');
+  }
+  const box = $('list'), was = Object.fromEntries([...box.querySelectorAll('details')].map(x => [x.id, x.open]));
+  if (drawn.list === html) return;
+  drawn.list = html;
+  box.innerHTML = html || '<p>No changes yet.</p>';
+  box.querySelectorAll('details').forEach(x => { if (x.id in was) x.open = was[x.id]; });
+}
+
+const turn = to => { order = to; $('by-version').setAttribute('aria-pressed', to === 'version'); $('by-day').setAttribute('aria-pressed', to === 'day'); if (data) list(data); };
+$('by-version').addEventListener('click', () => turn('version'));
+$('by-day').addEventListener('click', () => turn('day'));
+
+function render(d) {
+  $('all').hidden = false;
+  $('lead').textContent = (d.changes || {}).lead || '';
+  $('legend').innerHTML = ['m', 'f', 'e'].map(k => `<span>${tag(k)}${TAGS[k][2]}</span>`).join('');
+  try { list(d); } catch (err) { window.drawFaults = (window.drawFaults || []).concat('list: ' + err); }
+}
+</script>
+</body>
+</html>
